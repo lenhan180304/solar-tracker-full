@@ -1,0 +1,14 @@
+# Bi mat: KHONG BAO GIO dua len
+src/cloud_defaults.h
+.env
+.env.*
+!.env.example
+*.bin
+.mcp.json
+# Build / thu vien
+.pio/
+node_modules/
+__pycache__/
+slprj/
+.vscode/
+*.log

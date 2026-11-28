@@ -1,0 +1,1279 @@
+ERC report (2026-10-21T14:23:44, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[label_dangling]: Label not connected
+    ; error
+    @(25.00 mm, 48.73 mm): Label '+12V_BAT'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 50.00 mm): Symbol J_BAT Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 52.54 mm): Symbol J_BAT Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 132.46 mm): Symbol J_LDR_TL Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 135.00 mm): Symbol J_LDR_TL Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 137.54 mm): Symbol J_LDR_TL Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 140.08 mm): Symbol J_LDR_TL Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 157.46 mm): Symbol J_LDR_TR Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 160.00 mm): Symbol J_LDR_TR Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 162.54 mm): Symbol J_LDR_TR Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 165.08 mm): Symbol J_LDR_TR Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 182.46 mm): Symbol J_LDR_BL Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 185.00 mm): Symbol J_LDR_BL Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 187.54 mm): Symbol J_LDR_BL Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 190.08 mm): Symbol J_LDR_BL Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 207.46 mm): Symbol J_LDR_BR Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 210.00 mm): Symbol J_LDR_BR Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 212.54 mm): Symbol J_LDR_BR Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(34.92 mm, 215.08 mm): Symbol J_LDR_BR Pin 4 [Pin_4, Passive, Line]
+[label_dangling]: Label not connected
+    ; error
+    @(50.00 mm, 48.73 mm): Label '+12V_BAT'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(59.92 mm, 50.00 mm): Symbol SW1 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(59.92 mm, 52.54 mm): Symbol SW1 Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(89.92 mm, 47.46 mm): Symbol U_BUCK Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(89.92 mm, 50.00 mm): Symbol U_BUCK Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(89.92 mm, 52.54 mm): Symbol U_BUCK Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(89.92 mm, 55.08 mm): Symbol U_BUCK Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(99.92 mm, 175.00 mm): Symbol SW_RST Pin 1 [1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(110.08 mm, 175.00 mm): Symbol SW_RST Pin 2 [2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.92 mm, 50.00 mm): Symbol SW2 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.92 mm, 52.54 mm): Symbol SW2 Pin 2 [Pin_2, Passive, Line]
+[label_dangling]: Label not connected
+    ; error
+    @(155.00 mm, 48.73 mm): Label 'PV_POS'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(164.92 mm, 50.00 mm): Symbol J_PV Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(164.92 mm, 52.54 mm): Symbol J_PV Pin 2 [Pin_2, Passive, Line]
+[label_dangling]: Label not connected
+    ; error
+    @(180.00 mm, 58.89 mm): Label 'PV_POS'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 49.92 mm): Symbol J_INA1 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 52.46 mm): Symbol J_INA1 Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 55.00 mm): Symbol J_INA1 Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 57.54 mm): Symbol J_INA1 Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 60.08 mm): Symbol J_INA1 Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(189.92 mm, 62.62 mm): Symbol J_INA1 Pin 6 [Pin_6, Passive, Line]
+[label_dangling]: Label not connected
+    ; error
+    @(210.00 mm, 58.89 mm): Label '+12V_BAT'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 49.92 mm): Symbol J_INA2 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 52.46 mm): Symbol J_INA2 Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 55.00 mm): Symbol J_INA2 Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 57.54 mm): Symbol J_INA2 Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 60.08 mm): Symbol J_INA2 Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(219.92 mm, 62.62 mm): Symbol J_INA2 Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 47.38 mm): Symbol DRV1_L Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 49.92 mm): Symbol DRV1_L Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 52.46 mm): Symbol DRV1_L Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 55.00 mm): Symbol DRV1_L Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 57.54 mm): Symbol DRV1_L Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 60.08 mm): Symbol DRV1_L Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 62.62 mm): Symbol DRV1_L Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 65.16 mm): Symbol DRV1_L Pin 8 [Pin_8, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 77.38 mm): Symbol DRV2_L Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 79.92 mm): Symbol DRV2_L Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 82.46 mm): Symbol DRV2_L Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 85.00 mm): Symbol DRV2_L Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 87.54 mm): Symbol DRV2_L Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 90.08 mm): Symbol DRV2_L Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 92.62 mm): Symbol DRV2_L Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(264.92 mm, 95.16 mm): Symbol DRV2_L Pin 8 [Pin_8, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 47.38 mm): Symbol DRV1_R Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 49.92 mm): Symbol DRV1_R Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 52.46 mm): Symbol DRV1_R Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 55.00 mm): Symbol DRV1_R Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 57.54 mm): Symbol DRV1_R Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 60.08 mm): Symbol DRV1_R Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 62.62 mm): Symbol DRV1_R Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 65.16 mm): Symbol DRV1_R Pin 8 [Pin_8, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 77.38 mm): Symbol DRV2_R Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 79.92 mm): Symbol DRV2_R Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 82.46 mm): Symbol DRV2_R Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 85.00 mm): Symbol DRV2_R Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 87.54 mm): Symbol DRV2_R Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 90.08 mm): Symbol DRV2_R Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 92.62 mm): Symbol DRV2_R Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 95.16 mm): Symbol DRV2_R Pin 8 [Pin_8, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 164.76 mm): Symbol J_TFT Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 167.30 mm): Symbol J_TFT Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 169.84 mm): Symbol J_TFT Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 172.38 mm): Symbol J_TFT Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 174.92 mm): Symbol J_TFT Pin 5 [Pin_5, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 177.46 mm): Symbol J_TFT Pin 6 [Pin_6, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 180.00 mm): Symbol J_TFT Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 182.54 mm): Symbol J_TFT Pin 8 [Pin_8, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 185.08 mm): Symbol J_TFT Pin 9 [Pin_9, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 187.62 mm): Symbol J_TFT Pin 10 [Pin_10, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 190.16 mm): Symbol J_TFT Pin 11 [Pin_11, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 192.70 mm): Symbol J_TFT Pin 12 [Pin_12, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 195.24 mm): Symbol J_TFT Pin 13 [Pin_13, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(289.92 mm, 197.78 mm): Symbol J_TFT Pin 14 [Pin_14, Passive, Line]
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 51.27 mm): Label 'M1_1B'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 53.81 mm): Label 'M1_1A'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 56.35 mm): Label 'M1_2A'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 58.89 mm): Label 'M1_2B'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 81.27 mm): Label 'M2_1B'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 83.81 mm): Label 'M2_1A'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 86.35 mm): Label 'M2_2A'
+[label_dangling]: Label not connected
+    ; error
+    @(305.00 mm, 88.89 mm): Label 'M2_2B'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 51.27 mm): Label 'M1_1B'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 53.81 mm): Label 'M1_1A'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 56.35 mm): Label 'M1_2A'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 58.89 mm): Label 'M1_2B'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 81.27 mm): Label 'M2_1B'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 83.81 mm): Label 'M2_1A'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 86.35 mm): Label 'M2_2A'
+[label_dangling]: Label not connected
+    ; error
+    @(320.00 mm, 88.89 mm): Label 'M2_2B'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 52.46 mm): Symbol J_MOT1 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 55.00 mm): Symbol J_MOT1 Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 57.54 mm): Symbol J_MOT1 Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 60.08 mm): Symbol J_MOT1 Pin 4 [Pin_4, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 82.46 mm): Symbol J_MOT2 Pin 1 [Pin_1, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 85.00 mm): Symbol J_MOT2 Pin 2 [Pin_2, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 87.54 mm): Symbol J_MOT2 Pin 3 [Pin_3, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(329.92 mm, 90.08 mm): Symbol J_MOT2 Pin 4 [Pin_4, Passive, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(370.00 mm, 50.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(370.00 mm, 70.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(370.00 mm, 70.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(370.00 mm, 90.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(370.00 mm, 90.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(370.00 mm, 110.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(370.00 mm, 110.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(25.00 mm, 138.81 mm): Label 'LDR_TL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(25.00 mm, 163.81 mm): Label 'LDR_TR'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(25.00 mm, 188.81 mm): Label 'LDR_BL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(25.00 mm, 213.81 mm): Label 'LDR_BR'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 50.00 mm): Symbol J_BAT Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 131.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 131.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 132.46 mm): Symbol J_LDR_TL Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 133.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 133.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 136.27 mm): Horizontal Wire, length 6.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 136.27 mm): Horizontal Wire, length 6.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 138.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 138.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 156.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 156.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 157.46 mm): Symbol J_LDR_TR Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 158.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 158.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 161.27 mm): Horizontal Wire, length 6.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 161.27 mm): Horizontal Wire, length 6.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 163.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 163.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 181.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 181.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 182.46 mm): Symbol J_LDR_BL Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 183.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 183.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 186.27 mm): Horizontal Wire, length 6.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 186.27 mm): Horizontal Wire, length 6.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 188.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 188.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 206.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 206.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 207.46 mm): Symbol J_LDR_BR Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 208.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 208.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 211.27 mm): Horizontal Wire, length 6.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 211.27 mm): Horizontal Wire, length 6.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(34.92 mm, 213.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(34.92 mm, 213.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(59.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(59.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(59.92 mm, 50.00 mm): Symbol SW1 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(59.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(59.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(75.00 mm, 51.27 mm): Label '+12V_SYS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(82.00 mm, 46.19 mm): Label '+12V_SYS'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(89.92 mm, 46.19 mm): Horizontal Wire, length 7.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(89.92 mm, 46.19 mm): Horizontal Wire, length 7.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(89.92 mm, 47.46 mm): Symbol U_BUCK Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(89.92 mm, 48.73 mm): Horizontal Wire, length 7.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(89.92 mm, 48.73 mm): Horizontal Wire, length 7.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(89.92 mm, 51.27 mm): Horizontal Wire, length 18.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(89.92 mm, 51.27 mm): Horizontal Wire, length 18.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(89.92 mm, 53.81 mm): Horizontal Wire, length 18.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(89.92 mm, 53.81 mm): Horizontal Wire, length 18.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(99.92 mm, 175.00 mm): Symbol SW_RST Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(99.92 mm, 212.46 mm): Symbol J_DHT11 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(99.92 mm, 212.46 mm): Horizontal Wire, length 7.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(99.92 mm, 215.00 mm): Horizontal Wire, length 7.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(99.92 mm, 217.54 mm): Horizontal Wire, length 7.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 146.19 mm): Symbol R_RST Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 146.19 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 153.81 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 171.19 mm): Vertical Wire, length 6.19 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(105.00 mm, 171.19 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 178.81 mm): Vertical Wire, length 6.19 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(105.00 mm, 178.81 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 231.19 mm): Symbol R_DHT Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 231.19 mm): Vertical Wire, length 5.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(105.00 mm, 238.81 mm): Vertical Wire, length 4.19 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(114.00 mm, 48.73 mm): Label '+12V_SYS'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(119.92 mm, 48.73 mm): Horizontal Wire, length 5.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(119.92 mm, 48.73 mm): Horizontal Wire, length 5.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(119.92 mm, 50.00 mm): Symbol SW2 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(119.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(119.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 164.76 mm): Label 'EN'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 167.30 mm): Label 'LDR_TL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 169.84 mm): Label 'LDR_TR'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 177.46 mm): Label 'LDR_BL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 180.00 mm): Label 'LDR_BR'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 182.54 mm): Label 'M1_STEP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 185.08 mm): Label 'M2_STEP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 187.62 mm): Label 'TFT_BL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(132.00 mm, 190.16 mm): Label 'M1_DIR'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 162.22 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 162.22 mm): Symbol U1_L Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 164.76 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 167.30 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 169.84 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 172.38 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 174.92 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 177.46 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 180.00 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 182.54 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 185.08 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 187.62 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 190.16 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 192.70 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 195.24 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(144.92 mm, 197.78 mm): Horizontal Wire, length 12.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(164.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(164.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(164.92 mm, 50.00 mm): Symbol J_PV Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(164.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(164.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(180.00 mm, 53.81 mm): Label 'I2C_SCL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(180.00 mm, 56.35 mm): Label 'I2C_SDA'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(180.00 mm, 61.43 mm): Label '+12V_SYS'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 49.92 mm): Symbol J_INA1 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(189.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(189.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 162.22 mm): Symbol U1_R Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 162.22 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 164.76 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 167.30 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 169.84 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 172.38 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 174.92 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 177.46 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 180.00 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 182.54 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 185.08 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 187.62 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 190.16 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 192.70 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 195.24 mm): Horizontal Wire, length 20.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.92 mm, 197.78 mm): Horizontal Wire, length 20.08 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(210.00 mm, 53.81 mm): Label 'I2C_SCL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(210.00 mm, 56.35 mm): Label 'I2C_SDA'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(210.00 mm, 61.43 mm): Label '+12V_SYS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 167.30 mm): Label 'M2_DIR'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 169.84 mm): Label 'TFT_DC'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 172.38 mm): Label 'TMC_EN'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 174.92 mm): Label 'TFT_RST'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 177.46 mm): Label 'TOUCH_CS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 180.00 mm): Label 'TFT_CS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 182.54 mm): Label 'SPI_SCK'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 185.08 mm): Label 'SPI_MISO'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 187.62 mm): Label 'I2C_SDA'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 195.24 mm): Label 'I2C_SCL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(215.00 mm, 197.78 mm): Label 'SPI_MOSI'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 49.92 mm): Symbol J_INA2 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(219.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(219.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 46.19 mm): Label 'TMC_EN'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 61.43 mm): Label 'M1_STEP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 63.97 mm): Label 'M1_DIR'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 76.19 mm): Label 'TMC_EN'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 91.43 mm): Label 'M2_STEP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(255.00 mm, 93.97 mm): Label 'M2_DIR'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 46.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 46.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 47.38 mm): Symbol DRV1_L Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 63.97 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 63.97 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 76.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 76.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 77.38 mm): Symbol DRV2_L Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 91.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 91.43 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(264.92 mm, 93.97 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(264.92 mm, 93.97 mm): Horizontal Wire, length 9.92 mm
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 168.57 mm): Label 'TFT_CS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 171.11 mm): Label 'TFT_RST'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 173.65 mm): Label 'TFT_DC'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 176.19 mm): Label 'SPI_MOSI'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 178.73 mm): Label 'SPI_SCK'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 181.27 mm): Label 'TFT_BL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 183.81 mm): Label 'SPI_MISO'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 186.35 mm): Label 'SPI_SCK'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 188.89 mm): Label 'TOUCH_CS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 191.43 mm): Label 'SPI_MOSI'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(275.00 mm, 193.97 mm): Label 'SPI_MISO'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 46.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 46.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 47.38 mm): Symbol DRV1_R Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 48.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 51.27 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 53.81 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 53.81 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 56.35 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 56.35 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 58.89 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 58.89 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 61.43 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 63.97 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 63.97 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 76.19 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 76.19 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 77.38 mm): Symbol DRV2_R Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 78.73 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 78.73 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 81.27 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 81.27 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 83.81 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 83.81 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 86.35 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 86.35 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 88.89 mm): Horizontal Wire, length 15.08 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 88.89 mm): Horizontal Wire, length 15.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 91.43 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 91.43 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 93.97 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 93.97 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 163.49 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 163.49 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 164.76 mm): Symbol J_TFT Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 166.03 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 166.03 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 168.57 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 168.57 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 171.11 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 171.11 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 173.65 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 173.65 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 176.19 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 176.19 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 178.73 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 178.73 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 181.27 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 181.27 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 183.81 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 183.81 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 186.35 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 186.35 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 188.89 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 188.89 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 191.43 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 191.43 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 193.97 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 193.97 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(289.92 mm, 196.51 mm): Horizontal Wire, length 14.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(289.92 mm, 196.51 mm): Horizontal Wire, length 14.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 41.19 mm): Vertical Wire, length 3.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 41.19 mm): Symbol C1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 48.81 mm): Vertical Wire, length 3.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 71.19 mm): Symbol C2 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 71.19 mm): Vertical Wire, length 3.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 78.81 mm): Vertical Wire, length 3.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 51.27 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 52.46 mm): Symbol J_MOT1 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 53.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 56.35 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 58.89 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 81.27 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 81.27 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 82.46 mm): Symbol J_MOT2 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 83.81 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 83.81 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 86.35 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 86.35 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(329.92 mm, 88.89 mm): Horizontal Wire, length 9.92 mm
+[unconnected_wire_endpoint]: Unconnected wire endpoint
+    ; warning
+    @(329.92 mm, 88.89 mm): Horizontal Wire, length 9.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(370.00 mm, 50.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(370.00 mm, 50.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+    @(82.00 mm, 46.19 mm): Label '+12V_SYS'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(370.00 mm, 70.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(370.00 mm, 70.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+    @(215.00 mm, 162.22 mm): Label '+5V'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(370.00 mm, 90.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(370.00 mm, 90.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+    @(105.00 mm, 140.00 mm): Label '+3V3'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(370.00 mm, 110.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(370.00 mm, 110.00 mm): Symbol #PWR Pin 1 [Power input, Line]
+    @(25.00 mm, 158.73 mm): Label 'GND'
+
+ ** ERC messages: 421  Errors 124  Warnings 297
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

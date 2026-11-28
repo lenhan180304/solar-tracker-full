@@ -1,0 +1,405 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-23T14:44:56",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "machpcb.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 53.74
+                    },
+                    "uuid": "81d56ce0-e1bc-44cc-8719-db2052758e20"
+                },
+                {
+                    "description": "PCB text 'BAT+ BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 46.0
+                    },
+                    "uuid": "cfce407c-b6fc-44b4-8e67-b20794fcd869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'PV+  PV-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 59.0
+                    },
+                    "uuid": "3a326932-3d3c-4cc6-ae84-9e5b06434517"
+                },
+                {
+                    "description": "Segment of J_PV on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 58.7
+                    },
+                    "uuid": "7be82461-2456-4700-bde7-34b2ddd3f770"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'PV+  PV-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 59.0
+                    },
+                    "uuid": "3a326932-3d3c-4cc6-ae84-9e5b06434517"
+                },
+                {
+                    "description": "Polygon of J_PV on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 59.0
+                    },
+                    "uuid": "7f9ccd6b-c4ff-482a-beda-4140bb624777"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'PV+  PV-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 59.0
+                    },
+                    "uuid": "3a326932-3d3c-4cc6-ae84-9e5b06434517"
+                },
+                {
+                    "description": "Segment of J_PV on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 66.74
+                    },
+                    "uuid": "8f6492fd-9be7-4a00-873b-7b66e4f3d8d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.9,
+                        "y": 43.34
+                    },
+                    "uuid": "78a47e30-c98d-4fd8-9486-435817438d67"
+                },
+                {
+                    "description": "PCB text 'BAT+ BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 46.0
+                    },
+                    "uuid": "cfce407c-b6fc-44b4-8e67-b20794fcd869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 17.4,
+                        "y": 43.34
+                    },
+                    "uuid": "62fb3f90-9383-46d7-9b10-61a86ec9caa7"
+                },
+                {
+                    "description": "PCB text 'BAT+ BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 46.0
+                    },
+                    "uuid": "cfce407c-b6fc-44b4-8e67-b20794fcd869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_PV on F.Silkscreen",
+                    "pos": {
+                        "x": 15.9,
+                        "y": 56.34
+                    },
+                    "uuid": "150c2249-53ab-4d52-abaf-83f40baa508a"
+                },
+                {
+                    "description": "PCB text 'PV+  PV-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 59.0
+                    },
+                    "uuid": "3a326932-3d3c-4cc6-ae84-9e5b06434517"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_PV on F.Silkscreen",
+                    "pos": {
+                        "x": 17.4,
+                        "y": 56.34
+                    },
+                    "uuid": "19e60b90-0bc3-467c-8253-81b1077d2038"
+                },
+                {
+                    "description": "PCB text 'PV+  PV-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 59.0
+                    },
+                    "uuid": "3a326932-3d3c-4cc6-ae84-9e5b06434517"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'TO MPPT' on F.Silkscreen",
+                    "pos": {
+                        "x": 27.0,
+                        "y": 48.0
+                    },
+                    "uuid": "96414bb4-1d3b-4f04-9101-07ac70895f6a"
+                },
+                {
+                    "description": "Segment of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 25.32,
+                        "y": 43.34
+                    },
+                    "uuid": "dfd5d770-db5b-4a4f-ae4d-febecdb1e536"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 45.7
+                    },
+                    "uuid": "399a931c-ecd9-4790-9efe-23846dee68a0"
+                },
+                {
+                    "description": "PCB text 'BAT+ BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 46.0
+                    },
+                    "uuid": "cfce407c-b6fc-44b4-8e67-b20794fcd869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BUCK_IN on F.Silkscreen",
+                    "pos": {
+                        "x": 15.9,
+                        "y": 30.34
+                    },
+                    "uuid": "e4c64d59-8c67-4aab-b8f3-442be0cc0262"
+                },
+                {
+                    "description": "PCB text '12V IN' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 33.0
+                    },
+                    "uuid": "ee2fe408-6dce-41b9-b543-72917476e4e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of J_BAT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 46.0
+                    },
+                    "uuid": "58ae91df-3d11-4b76-b4c7-b700c942ad18"
+                },
+                {
+                    "description": "PCB text 'BAT+ BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 46.0
+                    },
+                    "uuid": "cfce407c-b6fc-44b4-8e67-b20794fcd869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of J_BUCK_OUT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 20.0
+                    },
+                    "uuid": "64bf01e4-b866-42af-8cfb-e11212218279"
+                },
+                {
+                    "description": "PCB text '5V OUT' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 20.0
+                    },
+                    "uuid": "8f6b3954-fcad-4021-a511-60288ab7045f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J_BUCK_OUT on F.Silkscreen",
+                    "pos": {
+                        "x": 15.9,
+                        "y": 17.34
+                    },
+                    "uuid": "00744658-65d0-4981-a44d-86491d8e4520"
+                },
+                {
+                    "description": "PCB text '5V OUT' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 20.0
+                    },
+                    "uuid": "8f6b3954-fcad-4021-a511-60288ab7045f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of J_BUCK_IN on F.Silkscreen",
+                    "pos": {
+                        "x": 15.28,
+                        "y": 33.0
+                    },
+                    "uuid": "ca875c44-ddd6-4a75-8d38-50bb8870386f"
+                },
+                {
+                    "description": "PCB text '12V IN' on F.Silkscreen",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 33.0
+                    },
+                    "uuid": "ee2fe408-6dce-41b9-b543-72917476e4e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'REV v3.3 FINAL' on F.Silkscreen",
+                    "pos": {
+                        "x": 16.0,
+                        "y": 105.0
+                    },
+                    "uuid": "f65cd2dd-89da-4ed4-be65-f6e7394bba10"
+                },
+                {
+                    "description": "NPTH pad of H3",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 105.0
+                    },
+                    "uuid": "626a36ed-a02b-40ad-9652-47bc1fbf0d56"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

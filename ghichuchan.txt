@@ -1,0 +1,287 @@
+================================================================
+SƠ ĐỒ CHÂN KẾT NỐI HỆ THỐNG SOLAR TRACKER ESP32
+================================================================
+
+1. MODULE CẢM BIẾN QUANG TRỞ LM393 (LOẠI 4 CHÂN - VCC, GND, DO, AO):
+   - Cấu tạo 4 chân trên mỗi module LM393 4 chân:
+     + Chân VCC: Cấp nguồn 3.3V lấy từ chân 3V3 của ESP32 (Lưu ý: Cấp 3.3V để ngõ ra AO đạt dải điện áp 0 - 3.3V an toàn tuyệt đối cho ESP32).
+     + Chân GND: Nối Mass (GND chung) của mạch.
+     + Chân DO (Digital Output): Ngõ ra mức logic số 0/1 qua IC so sánh LM393. Trong ứng dụng Solar Tracker điều khiển bám nắng mượt mà, chân này ĐỂ TRỐNG (không cần nối dây vào ESP32).
+     + Chân AO (Analog Output): Ngõ ra điện áp tương tự biến thiên tuyến tính theo cường độ ánh sáng mặt trời, nối trực tiếp vào 4 chân ADC1 của ESP32:
+         * Module TL (Trên - Trái / Top-Left):     Chân AO nối vào GPIO 36 (SENSOR_VP / SP)
+         * Module TR (Trên - Phải / Top-Right):    Chân AO nối vào GPIO 39 (SENSOR_VN / SN)
+         * Module BL (Dưới - Trái / Bottom-Left):  Chân AO nối vào GPIO 32 (D32 hoặc 32)
+         * Module BR (Dưới - Phải / Bottom-Right): Chân AO nối vào GPIO 33 (D33 hoặc 33)
+   - Ưu điểm của chân AO trên module LM393 4 chân:
+     + ESP32 đọc giá trị ADC 12-bit (0 - 4095) liên tục từ 4 góc với độ phân giải cực mịn.
+     + Cho phép thuật toán tính toán độ chênh lệch ánh sáng dH và dV chính xác từng mili-vôn để xoay động cơ bám nắng mượt mà.
+     + Bạn có thể xem trực tiếp số đo LIVE của 4 cảm biến trên màn hình TFT (trang TRACKING/SETTING) hoặc giao diện Web.
+     + Hệ thống hỗ trợ nút "Calibrate Zero" trên màn hình và web để tự động cân bằng bù lệch quang học mà không cần xoay cơ biến trở.
+
+2. MOTOR TMC2208 (2 TRỤC):
+   - Motor 1 (Trục Ngang - Azimuth):
+     + STEP: GPIO 25 (D25)
+     + DIR:  GPIO 14 (D14)
+     + Cơ cấu: Gắn HỘP SỐ GIẢM TỐC 1:51 (i = 51)
+     + Độ phân giải: 226.67 bước/độ (40.800 bước cho hành trình 180 độ quét Đông - Tây)
+     + Tốc độ phát xung: Hardware Timer Interrupt (Timer 0) + Gia tốc mềm Soft Ramp (Mức 3: 220us, Mức 5: 120us, không rung giật)
+   - Motor 2 (Trục Dọc - Elevation):
+     + STEP: GPIO 26 (D26)
+     + DIR:  GPIO 15 (D15)
+     + Cơ cấu: Truyền động trực tiếp 1:1 (i = 1)
+     + Độ phân giải: 4.44 bước/độ (800 bước cho hành trình 180 độ nâng hạ)
+     + Tốc độ phát xung: STEP_INTERVAL = 1500us (chạy đầm chắc, giữ tấm pin 20W không bị trôi bước)
+   - Chân ENABLE chung: GPIO 4 (LOW = Bật Driver, HIGH = Tắt Driver)
+
+3. CẢM BIẾN DÒNG/ÁP INA219 (I2C - Chuẩn module TheGioiIC 6 chân: VCC, GND, SCL, SDA, Vin-, Vin+):
+   - Thứ tự 6 chân cắm trên Module INA219 (từ Pin 1 đến Pin 6):
+     + Pin 1: VCC   -> Cấp 3.3V từ chân 3V3 của ESP32
+     + Pin 2: GND   -> Nối Mass (GND chung)
+     + Pin 3: SCL   -> Nối GPIO 22 (I2C SCL)
+     + Pin 4: SDA   -> Nối GPIO 21 (I2C SDA)
+     + Pin 5: Vin-  -> Ngõ Tải (LOAD) sau điện trở Shunt đo dòng R100 (0.1 Ohm)
+     + Pin 6: Vin+  -> Ngõ Nguồn vào (SOURCE / IN) trước điện trở Shunt đo dòng R100
+   
+   - Đấu nối thực tế trên bo mạch:
+     * Module #1 (Đo Tấm Pin PV - Địa chỉ I2C mặc định 0x40):
+       - Vin+ (Pin 6): Nối với cực dương tấm pin mặt trời (PV+) từ cọc domino PV_20W_IN
+       - Vin- (Pin 5): Nối với ngõ vào bộ sạc MPPT (IN+) tại cọc domino TO_MPPT_IN
+     * Module #2 (Đo Bình Ắc Quy 12V - Địa chỉ I2C 0x41, hàn chập Jumper A0):
+       - Vin+ (Pin 6): Nối với cực dương bình Ắc quy (BAT+) từ cọc domino BAT_12V_IN
+       - Vin- (Pin 5): Nối với nguồn tải hệ thống (qua Relay / cấp Buck hạ áp 5V / Driver TMC2208)
+
+4. MÀN HÌNH TFT ILI9341 2.8" (SPI):
+   - CS:   GPIO 5
+   - DC:   GPIO 2
+   - RST:  GPIO 16
+   - MOSI: GPIO 23
+   - MISO: GPIO 19
+   - SCK:  GPIO 18
+   - BL:   GPIO 27 (Backlight LED)
+
+5. CẢM ỨNG XPT2046:
+   - T_CS:   GPIO 17
+   - T_CLK:  GPIO 18 (Dùng chung SPI)
+   - T_DIN:  GPIO 23 (Dùng chung SPI MOSI)
+   - T_DO:   GPIO 19 (Dùng chung SPI MISO)
+   - T_IRQ:  Không nối dây (XPT2046 hoạt động trơn tru qua SPI polling, giải phóng GPIO 34 cho LDR)
+
+6. CẢM BIẾN NHIỆT ĐỘ & ĐỘ ẨM DHT11:
+   - VCC:  Nối nguồn 3.3V hoặc 5V
+   - GND:  Nối GND
+   - DATA: Nối vào GPIO 13 (ESP32) - Khuyên dùng thêm trở kéo 4.7k - 10k lên VCC nếu module chưa có trở
+
+7. KẾT NỐI WEB IOT:
+   - Wi-Fi AP SSID: SOLAR_TRACKER
+   - Mật khẩu: 12345678
+   - Địa chỉ truy cập Dashboard: http://192.168.4.1
+
+8. HIỆU CHUẨN CÂN BẰNG & CĂN CHỈNH CƠ KHÍ (PREFERENCES NVS FLASH):
+   - Đặt góc về 90°/Gốc (Set Home):
+     + Có sẵn nút trên Web & TFT (Mục SETTING).
+     + Khi bấm, hệ thống dừng động cơ, gán motor1Angle = 90°, motor2Angle = 90° và lưu ngay vào Flash.
+     + Hỗ trợ cực kỳ tiện lợi khi vừa lắp ráp khung cơ khí hoặc cần cân trục về tâm.
+   - Hiệu chuẩn cân bằng (Calibrate Zero):
+     + Có sẵn nút trên Web & TFT (Mục SETTING).
+     + Khi đặt 4 cảm biến LM393 dưới ánh sáng đều, nhấn nút để ESP32 lấy mẫu, tính bù lệch (offsets) và lưu vào Flash NVS.
+   - Bộ nhớ lưu trữ Preferences:
+     + Định kỳ 5s tự động lưu motor1Angle, motor2Angle, điện năng Wh vào Flash (chống ghi rác khi góc không đổi).
+     + Khi ESP32 mất điện hoặc khởi động lại, tự động nạp lại góc đã lưu để tiếp tục vận hành.
+
+9. THUẬT TOÁN BÁM HƯỚNG HYBRID TRACKING 2 GIAI ĐOẠN (DUAL-STAGE HYBRID TRACKING):
+   - Bố trí 4 cảm biến quang trở LM393 (4 góc tấm pin):
+     + TL (Top-Left - Trên Trái):     Chân AO nối vào GPIO 36 (SENSOR_VP)
+     + TR (Top-Right - Trên Phải):    Chân AO nối vào GPIO 39 (SENSOR_VN)
+     + BL (Bottom-Left - Dưới Trái):  Chân AO nối vào GPIO 32
+     + BR (Bottom-Right - Dưới Phải): Chân AO nối vào GPIO 33
+   
+   - Đọc và xử lý tín hiệu 4 cảm biến LDR (AO):
+     + Đọc ADC 12-bit (0-4095) trên chân AO của 4 module LM393.
+     + Lấy trung bình 8 mẫu kết hợp độ trễ 25us giữa các kênh để triệt tiêu nhiễu ADC và hiện tượng Crosstalk.
+     + Hiệu chuẩn riêng từng cảm biến để đưa giá trị ánh sáng về cùng thang đo chuẩn 0–1000:
+       S = 1000 * (ADC - ADC_dark) / (ADC_bright - ADC_dark)
+       * Giới hạn S trong khoảng [0, 1000].
+       * Kiểm tra và bảo vệ trường hợp ADC_bright == ADC_dark để tránh chia cho 0.
+       * Đảm bảo giá trị càng lớn tương ứng với cường độ ánh sáng càng cao.
+     + Bộ lọc thông thấp Exponential Moving Average (EMA) ổn định tín hiệu:
+       S_filtered = alpha * S_new + (1 - alpha) * S_previous (alpha khởi tạo = 0.20).
+
+   - Tính toán sai lệch 4 hướng & sai lệch điều khiển (%):
+     + Cường độ ánh sáng trung bình theo từng hướng:
+       dL = (TL + BL) / 2   (Phía Trái)
+       dR = (TR + BR) / 2   (Phía Phải)
+       dT = (TL + TR) / 2   (Phía Trên)
+       dB = (BL + BR) / 2   (Phía Dưới)
+     + Sai lệch điều khiển Trục Ngang (Động cơ 2):
+       E_M2 = 100 * (dL - dR) / max(dL + dR, 1)
+       * dL > dR (E_M2 > 0): Phía Trái sáng hơn -> Động cơ 2 quay sang Trái (giảm góc).
+       * dR > dL (E_M2 < 0): Phía Phải sáng hơn -> Động cơ 2 quay sang Phải (tăng góc).
+     + Sai lệch điều khiển Trục Đứng (Động cơ 1):
+       E_M1 = 100 * (dT - dB) / max(dT + dB, 1)
+       * dT > dB (E_M1 > 0): Phía Trên sáng hơn -> Động cơ 1 quay Lên Trên (tăng góc).
+       * dB > dT (E_M1 < 0): Phía Dưới sáng hơn -> Động cơ 1 quay Xuống Dưới (giảm góc).
+     + Cấu hình độc lập chiều quay DIR theo cơ cấu cơ khí thực tế:
+       #define MOTOR1_INVERT_DIR true   // Trục đứng: cấu hình đảo chiều do cơ cấu bánh răng thực tế
+       #define MOTOR2_INVERT_DIR false  // Trục ngang: giữ nguyên chiều quay
+       (Đảm bảo quy tắc xác định hướng nhất quán, loại bỏ cơ chế đảo chiều ngẫu nhiên tại runtime).
+     + Hai động cơ được điều khiển hoàn toàn độc lập; nếu cả hai trục cùng có sai lệch, hệ thống phát xung đồng thời (concurrent) trên Core 0 không chặn lẫn nhau.
+
+   - Giai đoạn 1: Điều khiển quang học 3 cấp độ (Coarse / Fine / Hold) & Vùng trễ (Hysteresis):
+     + Coarse Tracking: Khi sai lệch |E| > 20%, điều khiển động cơ với tốc độ cao và góc quét thích nghi nhanh.
+     + Fine Tracking: Khi sai lệch từ 5% đến 20%, giảm tốc độ và điều khiển với bước di chuyển nhỏ êm dịu.
+     + Hold Position: Khi sai lệch không vượt quá 3% (|E| <= 3%), dừng động cơ.
+     + Vùng trễ (Hysteresis) 3%–5%:
+       * Từ Hold thức dậy vào Fine Tracking khi |E| > 5%.
+       * Từ Fine dừng vào Hold Position khi |E| <= 3%.
+       * Từ Fine lên Coarse khi |E| > 22%, hạ từ Coarse về Fine khi |E| < 18%.
+       * Giúp loại bỏ hoàn toàn hiện tượng rung giật, săn tìm chế độ liên tục (Hunting / Chattering).
+     + Điều kiện chuyển sang Giai đoạn 2:
+       * Cả hai trục ngang và đứng đều đạt sai lệch không quá 3% (|E_M1| <= 3% và |E_M2| <= 3%).
+       * Trạng thái cân bằng phải duy trì liên tục ít nhất 3 lần kiểm tra liên tiếp.
+       * Cường độ ánh sáng phải đạt ngưỡng hoạt động cho phép (không phải ban đêm).
+
+   - Hệ số chống giật động cơ & TĂNG TỐC ĐỘ 20% (Anti-Jerk Speed & Acceleration Ramp):
+     + Không điều khiển bằng tần số xung cố định hay thay đổi tốc độ đột ngột.
+     + Điều khiển tốc độ theo mức sai lệch:
+       F_target = clamp(K_speed * abs(E), F_min, F_max)
+     + Đường dốc gia tốc và giảm tốc mềm (Acceleration Ramp):
+       F_current_moi = F_current_cu + clamp(F_target - F_current_cu, -A_max * dt, A_max * dt)
+     + Bảng thông số cấu hình tăng 20% tốc độ:
+       * Motor 1 - Trục Đứng (Gearbox 1:51, 226.67 bước/độ):
+         - K_speed = 42.0 Hz/% (gốc 35.0, tăng 20%)
+         - F_min   = 300.0 Hz   (giữ nguyên cho Fine Tracking siêu mịn)
+         - F_max   = 3360.0 Hz  (gốc 2800, tăng 20%)
+         - A_max   = 2400.0 Hz/s (gốc 2000, tăng 20%)
+       * Motor 2 - Trục Ngang (Puly GT2 3.682:1, 16.36 bước/độ):
+         - K_speed = 14.4 Hz/% (gốc 12.0, tăng 20%)
+         - F_min   = 150.0 Hz   (giữ nguyên triệt tiêu rung giật dây đai)
+         - F_max   = 1020.0 Hz  (gốc 850, tăng 20%)
+         - A_max   = 840.0 Hz/s (gốc 700, tăng 20%)
+     + Bảng chu kỳ xung phát bước điều khiển thủ công (5 mức tốc độ tăng 20%):
+       * Mức 1 (50%):   M1 = 375 us, M2 = 1250 us
+       * Mức 2 (75%):   M1 = 315 us, M2 = 1125 us
+       * Mức 3 (100%):  M1 = 265 us, M2 = 1000 us (Mức chuẩn: tăng 20% so với gốc 320us / 1200us)
+       * Mức 4 (150%):  M1 = 200 us, M2 = 790 us
+       * Mức 5 (200%):  M1 = 150 us, M2 = 625 us
+     + Đặc tính vận hành:
+       * Sai lệch càng lớn -> tốc độ động cơ càng cao.
+       * Sai lệch càng nhỏ -> tốc độ càng giảm êm ái.
+       * Khi gần vị trí cân bằng -> giảm dần tần số xung.
+       * Khi dừng -> giảm tốc từ từ về 0 rồi mới dừng hẳn.
+       * Khi đảo chiều -> giảm tốc về 0 trước rồi mới đổi chân DIR, triệt tiêu xung kích quán tính và trượt bước.
+
+   - Cơ chế bảo vệ chống lật quá góc & Vùng giảm tốc độ (Slow Zone 10°):
+     + Giới hạn an toàn trong chế độ tự động (AUTO):
+       * Motor 1 (Trục Đứng): AUTO_MIN_M1 = 15.0°, AUTO_MAX_M1 = 165.0° (ngăn tấm pin lật quá góc 0°–50° và 140°–180°).
+       * Motor 2 (Trục Ngang): AUTO_MIN_M2 = 20.0°, AUTO_MAX_M2 = 160.0°.
+     + Vùng giảm tốc độ an toàn (MOTOR1_SLOW_ZONE = 10.0°):
+       * Khi Motor 1 đi xuống vùng 15°–25°: Tốc độ tự động ép về F_MIN_M1 để tấm pin hạ xuống cực kỳ êm ái.
+       * Khi góc chạm ngưỡng <= 15.0°: KHÓA CỨNG chiều đi xuống, CHỈ CHO PHÉP quay lên để trở lại góc an toàn.
+       * Khi Motor 1 đi lên vùng 155°–165°: Tốc độ tự động ép về F_MIN_M1.
+       * Khi góc chạm ngưỡng >= 165.0°: KHÓA CỨNG chiều đi lên, CHỈ CHO PHÉP quay xuống.
+     + Giới hạn tuyệt đối phần cứng (Core 0 motorTask): Chặn dứt khoát không bao giờ phát xung vượt khỏi dải [0.0°, 180.0°].
+
+   - Giai đoạn 2: Tối ưu góc theo công suất INA219 (Fine MPPT P&O Tracking):
+     + Chỉ kích hoạt khi cả hai trục LDR đã bám đúng hướng (cân bằng <= 3% qua ít nhất 3 lần kiểm tra).
+     + Đọc điện áp V và dòng điện I từ INA219 tại đường đo phía tấm pin (PV 0x40), tính công suất tức thời P = V * I.
+     + Nếu P >= 0.10W:
+       * Thực hiện thuật toán Nhiễu loạn & Quan sát (P&O) với bước góc vi phân cực nhỏ 0.5° (chu kỳ 350ms).
+       * Sau mỗi lần điều chỉnh, chờ hệ thống ổn định rồi lấy trung bình 5 mẫu công suất để khử nhiễu.
+       * deltaP = P_current - P_previous.
+       * Nếu deltaP >= -0.02W: Giữ nguyên chiều bước hiện tại.
+       * Nếu deltaP < -0.02W: Đảo chiều bước để tìm hướng tăng công suất.
+       * Luân phiên tinh chỉnh giữa Trục Ngang (Motor 2) và Trục Đứng (Motor 1).
+       * Khi công suất ổn định quanh giá trị cực đại Pmax trong 3 chu kỳ liên tiếp: Chuyển sang trạng thái "MPPT Pmax".
+     + Nếu P < 0.10W:
+       * Không thực hiện P&O theo góc.
+       * Khóa vị trí theo tâm sáng quang học.
+       * Chuyển sang trạng thái "HOLD POSITION".
+     + Nếu trong Giai đoạn 2, sai lệch quang học vượt ngưỡng cho phép (> 5%) trong 2 lần kiểm tra: Tự động quay lại Giai đoạn 1 để định hướng lại.
+
+   - Chế độ bảo vệ ban đêm (NIGHT MODE) - TỰ ĐỘNG ĐƯA HAI ĐỘNG CƠ VỀ VỊ TRÍ 0°:
+     + Tiêu chí nhận biết ban đêm:
+       * Cường độ sáng trung bình avgLight < NIGHT_ENTER_THRESH (80) duy trì liên tục trong NIGHT_CONFIRM_MS = 5000ms (5 giây).
+       * Khoảng trễ 5 giây đảm bảo loại trừ hiện tượng kích hoạt giả do mây che nhất thời hoặc vật thể bay qua che khuất cảm biến.
+       * Ngưỡng thoát ban đêm sang ban ngày: avgLight > NIGHT_EXIT_THRESH (130) duy trì liên tục 3 giây.
+     + Quy trình hồi quy vị trí gốc HOME = 0.0°:
+       * Dừng và khóa toàn bộ thuật toán Coarse Tracking, Fine Tracking và MPPT P&O.
+       * Trạng thái hệ thống chuyển sang "NIGHT HOMING (0°)".
+       * Cả Motor 1 và Motor 2 được điều khiển quay ĐỒNG THỜI (concurrent) về 0.0° nhằm rút ngắn tối đa thời gian đưa khung pin về vị trí nghỉ.
+       * Tích hợp Acceleration & Deceleration Ramp:
+         - Khi còn xa vị trí 0°: Chạy với tốc độ êm ái vừa phải (<= 60% F_max).
+         - Khi tiến vào vùng gần gốc (errAngle <= 10.0°): Tự động giảm tốc độ về F_min (bò chậm mượt mà).
+         - Tuyệt đối không phát xung ngắt đột ngột hay chạy tần số cố định.
+       * Khi cả Motor 1 và Motor 2 chạm ngưỡng 0.0° (<= 0.2°):
+         - Giảm tốc độ xung về 0 Hz và dừng hẳn phát xung.
+         - Giữ nguyên vị trí và chuyển trạng thái sang "NIGHT_HOLD".
+     + Bảo toàn vị trí qua bộ nhớ NVS Flash (Preferences):
+       * Hệ thống sử dụng bộ đếm bước tương đối theo độ phân giải cơ cấu truyền động (STEPS_PER_DEG_M1 = 226.67 bước/độ, STEPS_PER_DEG_M2 = 16.36 bước/độ).
+       * Tọa độ góc hiện tại liên tục được lưu trữ an toàn trong NVS Flash định kỳ.
+       * Khi mất điện hoặc khởi động lại ESP32: Vi điều khiển nạp lại góc đã lưu trong bộ nhớ Flash, tuyệt đối KHÔNG tự ý giả định góc bằng 0.0° khi khởi động lại.
+
+10. THIẾT KẾ KHỐI NGUỒN & 2 CÔNG TẮC NGUỒN VẬT LÝ (ON/OFF):
+   - Nguồn chính: Ắc quy 12V (Lead-Acid / LiFePO4).
+   - Công tắc nguồn 1 (SW1 - MAIN POWER ON/OFF):
+     + Đặt ngay đầu vào cực Dương (+) của ắc quy 12V trước khi vào mạch.
+     + Công tắc cơ học (Bập bênh hoặc Toggle Switch) chịu dòng tối thiểu 5A.
+     + Chức năng: Đóng/cắt toàn bộ nguồn điện của toàn hệ thống (Bật/Tắt tổng).
+   - Công tắc nguồn 2 (SW2 - MOTOR POWER ON/OFF):
+     + Đặt trên đường 12V cấp riêng cho chân VMOT của 2 Driver động cơ bước TMC2208.
+     + Chức năng: Độc lập bật/tắt nguồn cấp cho động cơ. Cho phép cấp điện riêng cho ESP32 và màn hình để kiểm tra, cấu hình thông số, xem web mà không sợ motor giật hay quay ngoài ý muốn; hoặc dừng khẩn cấp cơ khí khi bảo trì.
+   - Hạ áp & Nguồn 3.3V cấp cho các thiết bị:
+     + Mạch hạ áp Buck (LM2596 / MP1584): Hạ từ 12V ắc quy xuống 5V (2A - 3A) cấp vào chân VIN (5V) của ESP32.
+     + Nguồn 3.3V lấy trực tiếp từ chân 3V3 của ESP32 (qua IC LDO chất lượng cao tích hợp sẵn trên bo ESP32) để cấp nguồn cho toàn bộ các thiết bị ngoại vi:
+         * 4 module cảm biến quang trở LM393 (VCC nối 3.3V, an toàn tuyệt đối cho ADC ESP32).
+         * 2 module cảm biến dòng/áp INA219 (VCC nối 3.3V).
+         * Màn hình TFT ILI9341 & Cảm ứng XPT2046 (VCC nối 3.3V).
+         * Trở kéo nút bấm vật lý và cảm biến DHT11.
+
+11. NÚT BẤM VẬT LÝ RỜI TRÊN MẠCH (EXTERNAL PHYSICAL PUSH BUTTON):
+   (Được lập trình trực tiếp trong src/main.cpp - KHÔNG đưa nút lên màn hình hay web):
+   - Nút KHỞI ĐỘNG LẠI HỆ THỐNG AN TOÀN (SAFE SOFT RESTART):
+     + Nối vào chân GPIO 35 của ESP32.
+     + Sơ đồ nối: 1 chân nút nhấn nối GPIO 35, chân còn lại nối GND.
+     + Điện trở kéo: Gắn 1 điện trở 10kΩ giữa GPIO 35 và chân 3V3 của ESP32 (vì GPIO 35 là Input-only không có trở kéo nội).
+     + Chức năng khi hệ thống bị treo hoặc chập chờn:
+         * Nhấn giữ nút (có lọc chống dội 200ms).
+         * ESP32 lập tức dừng động cơ ngay lập tức, ngắt Driver.
+         * Tự động lưu tức thì góc hiện tại của 2 động cơ (m1Angle, m2Angle) và điện năng tích lũy (solarEnergyWh, batteryEnergyWh) vào Flash NVS Preferences.
+         * Thực hiện khởi động lại vi điều khiển bằng lệnh ESP.restart().
+         * ĐẢM BẢO: KHÔNG làm mất bất kỳ dữ liệu cấu hình, tọa độ vị trí hay hiệu chuẩn nào đã lưu trên ESP32.
+   *(Lưu ý: Chân GPIO 34 trước đây để trống, nay được dùng cho Nút dừng khẩn cấp E-Stop)*.
+
+12. MODULE RELAY 1 KÊNH 5VDC ĐIỀU KHIỂN BẬT/TẮT QUẠT LÀM MÁT 12V:
+   - Chân điều khiển: GPIO 12 (ESP32)
+   - Cổng kết nối trên mạch PCB: DOMINO 3 CHÂN (J_RELAY - Phoenix MKDS 5.08mm):
+     + Chân 1 (DC+): Cấp nguồn +5V cho module relay (lấy từ ngõ ra 5V của mạch hạ áp Buck LM2596 / chân VIN 5V ESP32).
+     + Chân 2 (DC-): Nối Mass (GND chung) của mạch.
+     + Chân 3 (IN):  Tín hiệu điều khiển nối vào GPIO 12 của ESP32.
+   - Kết nối ngoại vi trên Module Relay rời bên ngoài tủ điện:
+     + 3 chân ngõ vào (DC+, DC-, IN) của module relay cắm dây về domino J_RELAY trên bo mạch PCB.
+     + Jumper trên module relay: Cắm vào vị trí "H" (High Level Trigger).
+     + 3 chân tiếp điểm tải trên module relay:
+         * COM: Nối nguồn +12V_MAIN.
+         * NO : Nối vào cực Dương (+) của Quạt làm mát 12V.
+         * Cực Âm (-) của Quạt 12V nối về Mass (GND chung).
+   - Cơ chế điều khiển thông minh trong code:
+     + Khi nhiệt độ DHT11 đo được >= Ngưỡng cài đặt (mặc định 38.0°C, tùy chỉnh trên TFT và Web):
+       ESP32 xuất mức HIGH ra GPIO 12 -> Đóng relay (COM nối sang NO) -> BẬT QUẠT 12V.
+     + Khi nhiệt độ hạ xuống <= (Ngưỡng - 1.5°C) (Hysteresis chống rung le):
+       ESP32 xuất mức LOW ra GPIO 12 -> Nhả relay -> TẮT QUẠT.
+
+13. NÚT NHẤN DỪNG KHẨN CẤP (EMERGENCY STOP / E-STOP):
+   - Chân kết nối: GPIO 34 (Chân Input-Only của ESP32).
+   - Sơ đồ nối: 1 chân nút nhấn (tiếp điểm NO) nối vào GPIO 34, chân còn lại nối GND.
+   - Điện trở kéo ngoài: 10kΩ gắn giữa GPIO 34 và +3V3 (giữ chân ở mức HIGH khi chưa nhấn).
+   - Chức năng an toàn:
+     + Khi nhấn nút E-Stop: GPIO 34 đọc mức LOW -> Ngắt ngay động cơ (stopMotors), ngắt TMC_EN = HIGH, tắt Relay quạt, tắt đèn báo Power LED.
+     + Khóa toàn bộ lệnh Auto và Manual, hiển thị cảnh báo đỏ E-STOP trên màn hình TFT và Web Dashboard.
+     + Khi xoay nhả nút E-Stop: Đèn báo sáng lại, hệ thống sẵn sàng hoạt động tiếp.
+
+14. ĐÈN BÁO NGUỒN HOẠT ĐỘNG (POWER / STATUS LED):
+   - Chân điều khiển: GPIO 0 (ESP32).
+   - Sơ đồ nối: Chân Anode của LED (hoặc cực dương đèn báo tủ) nối qua điện trở hạn dòng 330Ω đến GPIO 0, chân Cathode nối GND.
+   - Trạng thái đèn:
+     + Khi hệ thống hoạt động bình thường (ACTIVE / NORMAL): Đèn SÁNG (HIGH).
+     + Khi hệ thống bị Dừng khẩn cấp (E-Stop) hoặc Tắt: Đèn TẮT (LOW).
+================================================================

@@ -1,0 +1,146 @@
+** Drc report for machpcb.kicad_pcb **
+** Created on 2026-10-23T15:50:21 **
+** Report includes: Errors, Warnings **
+
+** Found 32 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(10.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(46.0000 mm, 10.5000 mm): PCB text 'M1 AZIMUTH (1:51)' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(110.0000 mm, 110.0000 mm): Segment on Edge.Cuts
+    @(14.5000 mm, 105.5000 mm): PCB text 'REV v3.4 - IPC FINAL' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 46.0000 mm): Polygon of J_BAT on F.Silkscreen
+    @(13.2000 mm, 46.0000 mm): PCB text 'BAT 12V' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(13.2000 mm, 46.0000 mm): PCB text 'BAT 12V' on F.Silkscreen
+    @(15.2800 mm, 53.7400 mm): Segment of J_BAT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 58.7000 mm): Segment of J_PV on F.Silkscreen
+    @(13.2000 mm, 59.0000 mm): PCB text 'PV 20W' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(26.5000 mm, 43.5000 mm): PCB text 'BAT+' on F.Silkscreen
+    @(25.3200 mm, 43.3400 mm): Segment of J_BAT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 33.0000 mm): Polygon of J_BUCK_IN on F.Silkscreen
+    @(13.5000 mm, 33.0000 mm): PCB text '12V IN' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 40.7400 mm): Segment of J_BUCK_IN on F.Silkscreen
+    @(13.5000 mm, 33.0000 mm): PCB text '12V IN' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 32.7000 mm): Segment of J_BUCK_IN on F.Silkscreen
+    @(13.5000 mm, 33.0000 mm): PCB text '12V IN' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(26.5000 mm, 43.5000 mm): PCB text 'BAT+' on F.Silkscreen
+    @(15.2800 mm, 43.3400 mm): Segment of J_BAT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(26.5000 mm, 30.5000 mm): PCB text '+12V' on F.Silkscreen
+    @(25.3200 mm, 30.3400 mm): Segment of J_BUCK_IN on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(13.2000 mm, 59.0000 mm): PCB text 'PV 20W' on F.Silkscreen
+    @(15.2800 mm, 59.0000 mm): Polygon of J_PV on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 66.7400 mm): Segment of J_PV on F.Silkscreen
+    @(13.2000 mm, 59.0000 mm): PCB text 'PV 20W' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(59.8600 mm, 41.1600 mm): Segment of DRV1_R on F.Silkscreen
+    @(60.5000 mm, 41.1000 mm): PCB text '3V3' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(60.5000 mm, 41.1000 mm): PCB text '3V3' on F.Silkscreen
+    @(59.8600 mm, 23.2700 mm): Segment of DRV1_R on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(75.0000 mm, 10.5000 mm): PCB text 'M2 ELEVATION' on F.Silkscreen
+    @(79.0000 mm, 10.7500 mm): Segment of J_MOT2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(75.0000 mm, 10.5000 mm): PCB text 'M2 ELEVATION' on F.Silkscreen
+    @(77.7500 mm, 10.7500 mm): Segment of J_MOT2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 28.0000 mm): PCB text 'E-STOP' on F.Silkscreen
+    @(102.0000 mm, 27.5000 mm): Segment of SW_RST on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(92.6300 mm, 68.9200 mm): Segment of R_RST on F.Silkscreen
+    @(92.5000 mm, 69.1000 mm): PCB text 'RST:16' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(92.6300 mm, 75.4600 mm): Segment of R_RST on F.Silkscreen
+    @(92.5000 mm, 71.7000 mm): PCB text 'TMC_EN' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(92.6300 mm, 75.4600 mm): Segment of R_RST on F.Silkscreen
+    @(92.5000 mm, 74.2000 mm): PCB text 'LED:0' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 20.0000 mm): Polygon of J_BUCK_OUT on F.Silkscreen
+    @(13.5000 mm, 20.0000 mm): PCB text '5V OUT' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(13.5000 mm, 20.0000 mm): PCB text '5V OUT' on F.Silkscreen
+    @(15.2800 mm, 19.7000 mm): Segment of J_BUCK_OUT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(13.5000 mm, 20.0000 mm): PCB text '5V OUT' on F.Silkscreen
+    @(15.2800 mm, 27.7400 mm): Segment of J_BUCK_OUT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(15.2800 mm, 30.3400 mm): Segment of J_BUCK_IN on F.Silkscreen
+    @(26.5000 mm, 30.5000 mm): PCB text '+12V' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(14.5000 mm, 105.5000 mm): PCB text 'REV v3.4 - IPC FINAL' on F.Silkscreen
+    @(15.0000 mm, 105.0000 mm): NPTH pad of H3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(60.5000 mm, 41.1000 mm): PCB text '3V3' on F.Silkscreen
+    @(61.2400 mm, 39.7800 mm): PTH pad 8 [/GND] of DRV1_R
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(97.0000 mm, 26.0000 mm): PCB text 'TFT 2.8" SPI' on F.Silkscreen
+    @(101.0000 mm, 26.5000 mm): PTH pad 2 [/GND] of SW_RST
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.5000 mm, 69.1000 mm): PCB text 'RST:16' on F.Silkscreen
+    @(94.0000 mm, 68.3800 mm): PTH pad 2 [/BTN_RESTART] of R_RST
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.5000 mm, 71.7000 mm): PCB text 'TMC_EN' on F.Silkscreen
+    @(89.7000 mm, 71.6200 mm): PTH pad 32 [/TMC_EN] of U1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.5000 mm, 76.8000 mm): PCB text 'DC:2' on F.Silkscreen
+    @(94.0000 mm, 76.0000 mm): PTH pad 1 [/+3V3] of R_RST
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.5000 mm, 79.3000 mm): PCB text 'M2_DIR' on F.Silkscreen
+    @(89.7000 mm, 79.2400 mm): PTH pad 35 [/M2_DIR] of U1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

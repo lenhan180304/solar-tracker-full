@@ -1,0 +1,520 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-23T18:33:32",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "machpcb.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items shorting two nets (nets /BAT_LOAD and /BAT_RAW_POS)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on B.Cu, length 25.9080 mm",
+                    "pos": {
+                        "x": 24.224,
+                        "y": 49.624
+                    },
+                    "uuid": "4e9c8271-ebe6-495d-a7f7-e0e5bc9a2a54"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on B.Cu, length 22.0980 mm",
+                    "pos": {
+                        "x": 22.954,
+                        "y": 50.894
+                    },
+                    "uuid": "8e8836b7-e53e-4617-a958-c22464f65b84"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /BAT_RAW_POS and /RELAY_FAN_IN)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 6.9072 mm",
+                    "pos": {
+                        "x": 43.732799,
+                        "y": 73.753999
+                    },
+                    "uuid": "8e798326-199a-4c0f-9857-03e07f8a55fd"
+                },
+                {
+                    "description": "Via [/RELAY_FAN_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "a10beae4-04f7-4a5d-bc14-c754297b75e1"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /BAT_RAW_POS and /BAT_LOAD)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 22.445999,
+                        "y": 49.878
+                    },
+                    "uuid": "35ac9c5c-9dc4-4e28-a0b8-0a706031baf5"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 23.97,
+                        "y": 49.624
+                    },
+                    "uuid": "548f3a24-5982-4819-b309-4b21aa05158b"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /BAT_RAW_POS and /RELAY_FAN_IN)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 43.278,
+                        "y": 72.992
+                    },
+                    "uuid": "5d94ca06-f4d0-4316-8e31-fd1a9a1ee15c"
+                },
+                {
+                    "description": "Via [/RELAY_FAN_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "a10beae4-04f7-4a5d-bc14-c754297b75e1"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /BAT_LOAD and /BAT_RAW_POS)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on B.Cu, length 5.0840 mm",
+                    "pos": {
+                        "x": 23.97,
+                        "y": 44.54
+                    },
+                    "uuid": "227bc20e-62d7-4661-a813-59cb7a61cbfc"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 22.445999,
+                        "y": 49.878
+                    },
+                    "uuid": "35ac9c5c-9dc4-4e28-a0b8-0a706031baf5"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /BAT_RAW_POS and /RELAY_FAN_IN)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.3072 mm",
+                    "pos": {
+                        "x": 43.528,
+                        "y": 73.242
+                    },
+                    "uuid": "57975ecd-5d65-4e84-83ad-f8cf61e51ef8"
+                },
+                {
+                    "description": "Via [/RELAY_FAN_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "a10beae4-04f7-4a5d-bc14-c754297b75e1"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0240 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on B.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 23.97,
+                        "y": 49.624
+                    },
+                    "uuid": "548f3a24-5982-4819-b309-4b21aa05158b"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on B.Cu, length 0.5080 mm",
+                    "pos": {
+                        "x": 22.445999,
+                        "y": 49.37
+                    },
+                    "uuid": "753b0b91-bdad-4317-9205-25d3b176210d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1950 mm)",
+            "items": [
+                {
+                    "description": "Track [/+5V] on F.Cu, length 9.6560 mm",
+                    "pos": {
+                        "x": 22.445999,
+                        "y": 20.16
+                    },
+                    "uuid": "1f6da8db-ac46-4a00-be4f-1f1f4b010122"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 37.5920 mm",
+                    "pos": {
+                        "x": 61.054,
+                        "y": 18.89
+                    },
+                    "uuid": "24810e9d-c331-47ae-b07c-8dab8d4c3f00"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1390 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.64,
+                        "y": 73.753999
+                    },
+                    "uuid": "8408117e-d212-4691-b06f-a1df89ef41b7"
+                },
+                {
+                    "description": "Track [/RELAY_FAN_IN] on F.Cu, length 14.2240 mm",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "8c2f2f21-123a-4b88-b301-6548fae87e19"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1264 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.894,
+                        "y": 74.008
+                    },
+                    "uuid": "59bb8a3c-782d-47e9-bb2f-df3a957e9572"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.532
+                    },
+                    "uuid": "b0a1741f-f451-4d97-b803-a68f745b306d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1950 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 37.5920 mm",
+                    "pos": {
+                        "x": 61.054,
+                        "y": 18.89
+                    },
+                    "uuid": "24810e9d-c331-47ae-b07c-8dab8d4c3f00"
+                },
+                {
+                    "description": "Track [/+5V] on F.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 32.102,
+                        "y": 20.16
+                    },
+                    "uuid": "395120b7-0817-4f91-801e-925f81b6eb59"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1412 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 20.3240 mm",
+                    "pos": {
+                        "x": 22.954,
+                        "y": 72.992
+                    },
+                    "uuid": "7bc1c7ac-eaa4-452d-af51-05e26617b8d2"
+                },
+                {
+                    "description": "Via [/RELAY_FAN_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "a10beae4-04f7-4a5d-bc14-c754297b75e1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1209 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3b99a5f4-b686-4922-b6d7-369295bd5dd4"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.786
+                    },
+                    "uuid": "936a204a-45a3-4e8c-b822-f380d281ff21"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1209 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.132,
+                        "y": 75.786
+                    },
+                    "uuid": "024f8d06-77ec-4f63-a7b5-ec1fddfcabe3"
+                },
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3b99a5f4-b686-4922-b6d7-369295bd5dd4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0663 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3b99a5f4-b686-4922-b6d7-369295bd5dd4"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 25.6540 mm",
+                    "pos": {
+                        "x": 24.224,
+                        "y": 75.532
+                    },
+                    "uuid": "9a97b6e9-5227-4e41-8c04-3ceda526715f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0663 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3b99a5f4-b686-4922-b6d7-369295bd5dd4"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.532
+                    },
+                    "uuid": "b0a1741f-f451-4d97-b803-a68f745b306d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets /PV_LOAD and /BAT_LOAD)",
+            "items": [
+                {
+                    "description": "Track [/PV_LOAD] on B.Cu, length 2.2900 mm",
+                    "pos": {
+                        "x": 22.954,
+                        "y": 76.548
+                    },
+                    "uuid": "27380091-508a-4ffe-9c37-3938c4c0c951"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on B.Cu, length 25.9080 mm",
+                    "pos": {
+                        "x": 24.224,
+                        "y": 49.624
+                    },
+                    "uuid": "4e9c8271-ebe6-495d-a7f7-e0e5bc9a2a54"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1390 mm)",
+            "items": [
+                {
+                    "description": "Track [/RELAY_FAN_IN] on F.Cu, length 14.2240 mm",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "8c2f2f21-123a-4b88-b301-6548fae87e19"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 6.9072 mm",
+                    "pos": {
+                        "x": 43.732799,
+                        "y": 73.753999
+                    },
+                    "uuid": "8e798326-199a-4c0f-9857-03e07f8a55fd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1420 mm)",
+            "items": [
+                {
+                    "description": "Via [/RELAY_FAN_IN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.544,
+                        "y": 72.738
+                    },
+                    "uuid": "a10beae4-04f7-4a5d-bc14-c754297b75e1"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.2896 mm",
+                    "pos": {
+                        "x": 43.528,
+                        "y": 73.5492
+                    },
+                    "uuid": "b3f439a2-04b4-4768-875d-68ff76177db6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of J_MOT1 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.35,
+                        "y": 11.05
+                    },
+                    "uuid": "943b6650-3998-46bc-8835-da6736154950"
+                },
+                {
+                    "description": "PCB text 'SOLAR TRACKER 100x100 - ESP32' on F.Silkscreen",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 12.0
+                    },
+                    "uuid": "a430ab62-80e3-4752-b17d-c24d5963fb32"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'SOLAR TRACKER 100x100 - ESP32' on F.Silkscreen",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 12.0
+                    },
+                    "uuid": "a430ab62-80e3-4752-b17d-c24d5963fb32"
+                },
+                {
+                    "description": "Rectangle of J_MOT1 on F.Silkscreen",
+                    "pos": {
+                        "x": 52.05,
+                        "y": 11.05
+                    },
+                    "uuid": "f2e013cd-ce53-460a-a3e7-41c0ace14f2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

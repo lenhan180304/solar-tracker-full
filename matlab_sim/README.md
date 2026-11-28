@@ -1,0 +1,30 @@
+# Mô hình Simulink Solar Tracker (MATLAB R2022b)
+
+`SolarTracker_RealTime.slx` đọc số liệu **thật** từ ESP32 qua Wi-Fi (điện áp tấm pin, điện áp ắc quy, 4 cảm biến quang LDR),
+chạy bộ điều khiển bám nắng giống firmware và tính ra góc quay của motor M1 (nghiêng) và M2 (xoay ngang).
+Góc motor là góc do mô hình tính, mô hình **không** gửi lệnh xuống motor thật.
+
+## Cách chạy
+1. Cho máy tính cùng mạng với ESP32: Wi-Fi `SOLAR_TRACKER` (IP `192.168.4.1`) hoặc Wi-Fi nhà (IP hiện trên màn hình TFT).
+2. Trong MATLAB mở thư mục `matlab_sim`. Nếu không dùng IP mặc định thì gõ: `ESP32_IP = '192.168.1.10';`
+3. Mở `SolarTracker_RealTime.slx`, bấm **Run**. Xem số trên các ô Display và đồ thị Scope.
+4. Bấm **Stop**: dữ liệu nằm trong biến `du_lieu` và file `du_lieu_solar_tracker.csv` (mỗi 0,5 s một hàng).
+
+`NaN` nghĩa là mất kết nối hoặc ESP32 không có cảm biến INA219. Khi không đo được điện áp tấm pin,
+bộ điều khiển dùng độ sáng LDR để phân biệt ngày và đêm.
+
+## Thư mục
+| File | Vai trò |
+|---|---|
+| `SolarTracker_RealTime.slx` | Mô hình Simulink |
+| `lib/tracker_config.m` | Thông số (tốc độ, gia tốc, giới hạn góc, ngưỡng sai lệch, ngày/đêm), lấy theo firmware |
+| `lib/esp32_read.m` | Đọc `/api/data` của ESP32, chạy theo thời gian thực |
+| `lib/tracker_controller.m` | Bộ điều khiển bám nắng: lọc LDR, tính sai lệch, chọn chế độ ngày/đêm, tính lệnh motor |
+| `lib/save_log_csv.m` | Ghi file CSV khi bấm Stop |
+| `lib/build_tracker_model.m` | Dựng lại file `.slx` từ đầu (chỉ khi cần) |
+| `SolarTrackerSim.m` + `tracker_*.m`, `sun_*.m`, `ESP32Link.m`... | Chương trình mô phỏng MATLAB (mặt trời ảo, mô hình 3D), xem `README_SolarTrackerSim.md` |
+
+Thư mục `slprj/` và file `.slxc` do MATLAB tự tạo khi chạy, xoá được.
+
+## Thử không cần ESP32
+Chạy ESP32 giả lập: `python tools/mock_esp32.py 8099`, rồi trong MATLAB gõ `ESP32_IP = '127.0.0.1:8099';` và bấm Run.

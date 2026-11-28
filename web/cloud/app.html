@@ -1,0 +1,714 @@
+<body class="env-esp32">
+<div class="bgv" aria-hidden="true"><video id="bgVideo" muted loop playsinline preload="auto" poster="/img/bg-night.jpg"><source src="/img/bg-night.mp4" type="video/mp4"></video></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a11 11 0 0 1 14 0M1.4 9a16 16 0 0 1 21.2 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v6M8.5 5.5 12 2l3.5 3.5M4 18h16M6 14a6 6 0 0 1 12 0M2 22h20"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 8V2M8.5 4.5 12 8l3.5-3.5M4 18h16M6 14a6 6 0 0 1 12 0M2 22h20"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 4h16l-2 10H6L4 4Z"/><path d="M12 4v10M5 9h14M12 14v6M8 20h8"/></symbol>
+</svg>
+
+<div class="app">
+
+<aside class="side" id="side">
+  <div class="side-brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14l-1.6 8H6.6L5 6Z"/><path d="M12 14v5M9 19h6"/></svg></div>
+    <div class="brand-t"><div class="brand">Solar Tracker</div><div class="subbrand">Cloud Monitoring</div></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Điều hướng">
+    <div class="nav-cap">Giám sát</div>
+    <button class="tab active" data-tab="dash" title="Tổng quan"><svg class="ic"><use href="#i-dash"/></svg><span class="lbl">Tổng quan</span></button>
+    <button class="tab" data-tab="measure" title="Đo lường"><svg class="ic"><use href="#i-zap"/></svg><span class="lbl">Đo lường</span></button>
+    <button class="tab" data-tab="graph" title="Biểu đồ và báo cáo"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">Biểu đồ &amp; báo cáo</span></button>
+    <div class="nav-cap">Vận hành</div>
+    <button class="tab" data-tab="tracking" title="Bám nắng"><svg class="ic"><use href="#i-target"/></svg><span class="lbl">Bám nắng</span></button>
+    <button class="tab" data-tab="device" title="Thiết bị"><svg class="ic"><use href="#i-cpu"/></svg><span class="lbl">Thiết bị</span></button>
+    <button class="tab" data-tab="setting" title="Cài đặt"><svg class="ic"><use href="#i-gear"/></svg><span class="lbl">Cài đặt</span></button>
+  </nav>
+  <div class="side-foot">
+    <button class="collapse-btn" id="collapseBtn" title="Thu gọn / mở rộng menu"><svg class="ic"><use href="#i-chev"/></svg><span class="lbl">Thu gọn</span></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="main">
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Mở menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="ttl"><div class="crumb">Solar Tracker</div><h1 class="page-title" id="pageTitle">Tổng quan</h1></div>
+  <div class="top-r">
+    <span class="chip" id="chipEsp" title="Trạng thái kết nối ESP32"><i></i><b>ESP32 --</b></span>
+    <div class="upd-box num" id="updBox" title="Thời điểm nhận gói dữ liệu gần nhất từ ESP32"><b id="lastUpdT">--:--:--</b><span id="lastUpdS">Chưa có dữ liệu</span></div>
+    <span class="userbox only-cloud">
+      <select id="devSel" title="Chọn thiết bị" aria-label="Chọn thiết bị"></select>
+    </span>
+    <div class="sw3" id="themeSw" role="group" aria-label="Giao diện">
+      <button id="thLight" title="Giao diện sáng" aria-label="Giao diện sáng"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button id="thDark" title="Giao diện tối" aria-label="Giao diện tối"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button id="thSys" title="Theo hệ điều hành" aria-label="Theo hệ điều hành"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+    <span class="userbox only-cloud user">
+      <span class="avatar" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span><span class="uname" id="userName">--</span>
+      <button class="icon-btn" onclick="logout()" title="Đăng xuất" aria-label="Đăng xuất"><svg class="ic"><use href="#i-logout"/></svg></button>
+    </span>
+    <span class="userbox only-esp32" title="Điều khiển trực tiếp trong mạng nội bộ"><span class="uname">Local</span></span>
+    <button class="estop ctl safety" id="btnEstopHeader" onclick="cmd('estop_toggle')">Dừng khẩn cấp</button>
+  </div>
+</header>
+
+<div class="statusbar" id="chips">
+  <div class="sb-item"><span class="sb-k">Nguồn</span>
+    <div class="seg" id="modeSeg" title="Nguồn kết nối"><a id="segLocal" href="#" target="_blank" rel="noopener">LOCAL</a><a id="cloudLink" href="#" target="_blank" rel="noopener">CLOUD</a></div>
+  </div>
+  <div class="sb-item"><span class="sb-k">Chế độ</span>
+    <span class="seg ctl" id="simSeg" title="THẬT: bám nắng bằng cảm biến thật. MÔ PHỎNG: liên kết MATLAB (chỉ bật tại thiết bị)"><a id="btnSimReal" class="on" role="button">THẬT</a><a id="btnSimOn" role="button">MÔ PHỎNG</a></span>
+    <span class="chip" id="chipSim" style="display:none" title="Liên kết MATLAB"><i></i><b>MATLAB --</b></span>
+  </div>
+  <div class="sb-item"><span class="chip" id="chipNet" title="Internet của ESP32"><i></i><b>INTERNET --</b></span></div>
+  <div class="sb-item"><span class="chip" id="chipOwner" title="Nguồn đang giữ quyền điều khiển (30 s)"><i></i><b>QUYỀN ĐK: --</b></span></div>
+  <div class="sb-grow"></div>
+  <div class="clock num"><b id="clockT">--:--:--</b><span id="clockD">--/--/----</span></div>
+</div>
+
+<div class="content">
+
+<div class="alert" id="estopAlert" role="alert"><svg class="ic"><use href="#i-zap"/></svg><div><b>Hệ thống đang dừng khẩn cấp</b><span>Toàn bộ động cơ và thiết bị đã được ngắt an toàn. Bấm "Dừng khẩn cấp" một lần nữa để nhả.</span></div></div>
+<div class="alert sim" id="simAlert" role="status"><svg class="ic"><use href="#i-cpu"/></svg><div><b>Đang ở chế độ mô phỏng</b><span>Cảm biến ánh sáng thật bị bỏ qua, hệ thống chạy theo MATLAB. Mất liên kết MATLAB 10 giây thì tự quay về chế độ thật.</span></div></div>
+<div class="banner" id="connBanner" role="status"><span id="connBannerText">--</span></div>
+<div class="viewer-banner">Tài khoản của bạn chỉ có quyền giám sát. Các nút điều khiển đã bị khoá.</div>
+
+<!-- ======================= TỔNG QUAN ======================= -->
+<section class="page active" id="page-dash">
+
+  <!-- 1. TRẠNG THÁI HỆ THỐNG (gọn; ESP32/Internet/quyền/cập nhật/E-STOP ở thanh đầu trang luôn hiển thị) -->
+  <section class="panel dash-status" aria-label="Trạng thái hệ thống">
+    <ul class="health-list status-strip" id="overview">
+      <li><span class="hk"><svg class="ic"><use href="#i-cpu"/></svg>ESP32</span><span class="v na" id="ovEspV"><i></i><span>Đang chờ</span></span><span class="hd" id="ovEspD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-wifi"/></svg>Wi-Fi</span><span class="v na" id="ovWifiV"><i></i><span>--</span></span><span class="hd" id="ovWifiD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-cloud"/></svg>Cloud</span><span class="v na" id="ovCloudV"><i></i><span>--</span></span><span class="hd" id="ovCloudD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-target"/></svg>Chế độ</span><span class="v na" id="dStModeV"><i></i><span>--</span></span><span class="hd" id="dStModeD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-target"/></svg>Bám nắng</span><span class="v na" id="ovTrackV"><i></i><span>--</span></span><span class="hd" id="ovTrackD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-gauge"/></svg>MPPT</span><span class="v na" id="ovMpptV"><i></i><span>--</span></span><span class="hd" id="ovMpptD">--</span></li>
+      <li><span class="hk"><svg class="ic"><use href="#i-battery"/></svg>Ắc quy</span><span class="v na" id="ovBatV"><i></i><span>--</span></span><span class="hd" id="ovBatD">--</span></li>
+    </ul>
+  </section>
+
+  <!-- 2. TỔNG QUAN NĂNG LƯỢNG: 2 thẻ cân đối -->
+  <div class="dash-row dash-energy">
+    <section class="panel pv-hero" id="grpPv">
+      <div class="ph"><h2>Tấm pin mặt trời</h2><span class="chip" id="chipPv"><i></i><b>INA219 --</b></span></div>
+      <div class="kpi-xl"><span class="num" id="pvP">—</span><span class="u">W</span></div>
+      <div class="kpi-note"><span id="powerRingWrap" title="So với công suất định mức 20 W"><span class="num" id="powerRing">--%</span> công suất định mức 20 W</span></div>
+      <div class="pbar" aria-hidden="true"><i id="pvBar"></i></div>
+      <dl class="kv-grid">
+        <div><dt>Điện áp</dt><dd><span class="num" id="pvV">—</span><small>V</small></dd></div>
+        <div><dt>Dòng điện</dt><dd><span class="num" id="pvI">—</span><small>A</small></dd></div>
+        <div class="wide"><dt>MPPT</dt><dd class="txt" id="mpptState">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel pv-hero bat-hero" id="grpBat">
+      <div class="ph"><h2>Ắc quy</h2><span class="chip" id="chipBat"><i></i><b>INA219 --</b></span></div>
+      <div class="kpi-xl"><span class="num" id="batV">—</span><span class="u">V</span></div>
+      <div class="kpi-note"><b class="chg" id="chgState">—</b> · <span id="chgSub">SOC: —</span></div>
+      <div class="pbar bat" aria-hidden="true"><i id="batBar"></i></div>
+      <dl class="kv-grid">
+        <div><dt>Dòng điện</dt><dd><span class="num" id="batI">—</span><small>A</small></dd></div>
+        <div><dt>Công suất</dt><dd><span class="num" id="batP">—</span><small>W</small></dd></div>
+        <div class="wide"><dt>Chiều dòng</dt><dd class="txt" id="dBatDir">Theo quy ước chọn ở Cài đặt (chưa chọn thì không suy đoán sạc/xả)</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- 3. DÒNG NĂNG LƯỢNG -->
+  <section class="panel flow-panel dash-flow">
+    <div class="ph"><h2>Dòng năng lượng</h2><span class="ph-sub">Mũi tên chỉ chạy khi xác định được chiều dòng từ dữ liệu đo</span></div>
+    <div class="flow">
+      <div class="node pv">
+        <div class="node-ic"><svg class="ic"><use href="#i-sun"/></svg></div>
+        <div class="node-k">Tấm pin</div>
+        <div class="node-v num"><span id="pfPvP">—</span><small>W</small></div>
+        <div class="node-s num"><span id="pfPvV">—</span> · <span id="pfPvI">—</span></div>
+      </div>
+      <div class="link" id="pfLinkA" aria-hidden="true"><svg viewBox="0 0 120 10" preserveAspectRatio="none"><line class="trk" x1="0" y1="5" x2="120" y2="5"/><line class="run" x1="0" y1="5" x2="120" y2="5"/></svg></div>
+      <div class="node mppt">
+        <div class="node-ic"><svg class="ic"><use href="#i-cpu"/></svg></div>
+        <div class="node-k">Bộ điều khiển</div>
+        <div class="node-t" id="pfMppt">—</div>
+        <div class="node-s">MPPT chạy trên ESP32</div>
+      </div>
+      <div class="link b" id="pfLinkB" aria-hidden="true"><svg viewBox="0 0 120 10" preserveAspectRatio="none"><line class="trk" x1="0" y1="5" x2="120" y2="5"/><line class="run" x1="0" y1="5" x2="120" y2="5"/></svg></div>
+      <div class="node bat">
+        <div class="node-ic"><svg class="ic"><use href="#i-battery"/></svg></div>
+        <div class="node-k">Ắc quy</div>
+        <div class="node-v num"><span id="pfBatV">—</span><small>V</small></div>
+        <div class="node-s num"><span id="pfBatI">—</span> · <span id="pfBatP">—</span></div>
+      </div>
+    </div>
+    <div class="flow-cap" id="pfCap">Chờ dữ liệu từ ESP32...</div>
+  </section>
+
+  <!-- 4. MÔ HÌNH 3D + 5. TRUNG TÂM ĐIỀU KHIỂN ĐỘNG CƠ -->
+  <div class="dash-row dash-ops">
+    <section class="panel model3d">
+      <div class="ph"><h2>Mô hình 3D</h2><span class="ph-sub" id="d3Sub">Chờ góc motor từ ESP32...</span><button class="badge-btn d3-sunbtn" id="d3Sun" type="button" aria-pressed="true" title="Bật: mặt trời và ngày/đêm thật theo dữ liệu thời tiết. Tắt: không có mặt trời, ánh sáng đều.">Mặt trời: bật</button></div>
+      <div class="d3-view" id="dash3d" aria-label="Mô hình 3D solar tracker quay theo góc motor thật. Kéo để xoay, cuộn để phóng to.">
+        <p class="d3-msg">Mô hình hiển thị khi có dữ liệu góc từ thiết bị.</p>
+        <p class="d3-nogl">Trình duyệt không hỗ trợ WebGL nên không vẽ được mô hình 3D.</p>
+      </div>
+      <div class="d3-cap"><span id="d3SunInfo">Mặt trời theo dữ liệu thời tiết</span><span class="d3-help">Kéo để xoay · cuộn để phóng to · M1 nghiêng tấm pin (90° = nằm ngang) · M2 xoay trục đứng</span></div>
+    </section>
+
+    <section class="panel mcc" id="dMcc" aria-label="Trung tâm điều khiển động cơ">
+      <div class="ph"><h2>Điều khiển động cơ</h2><span class="ph-sub">Qua Cloud mỗi lần bấm quay đúng 10°</span></div>
+
+      <div class="mcc-mode" role="group" aria-label="Chế độ vận hành">
+        <button class="badge-btn ctl mode-a" id="dModeAuto" type="button" onclick="dashMode(true)">AUTO</button>
+        <button class="badge-btn ctl mode-m" id="dModeMan" type="button" onclick="dashMode(false)">MANUAL</button>
+      </div>
+      <div class="mcc-note" id="dMccNote" role="status">Chờ dữ liệu từ ESP32...</div>
+
+      <div class="mcc-motors">
+        <div class="mcc-motor">
+          <div class="mt-head"><span>Motor 1 · trục nghiêng</span><span class="gst" id="m1">STOP</span></div>
+          <svg viewBox="0 0 120 70" class="dial"><path class="arc" d="M10 62 A50 50 0 0 1 110 62"/><g id="g1"><line class="needle" x1="60" y1="62" x2="60" y2="20"/></g><circle class="hub" cx="60" cy="62" r="4"/></svg>
+          <div class="ax-v num"><span id="a1">—</span><small>°</small></div>
+          <div class="mcc-btns">
+            <button class="btn primary ctl" id="dM1Dn" type="button" title="Motor 1 quay −10° (lệnh m1_left)"><svg class="ic"><use href="#i-left"/></svg>−10°</button>
+            <button class="btn primary ctl" id="dM1Up" type="button" title="Motor 1 quay +10° (lệnh m1_right)">+10°<svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="mcc-motor">
+          <div class="mt-head"><span>Motor 2 · trục xoay</span><span class="gst" id="m2">STOP</span></div>
+          <svg viewBox="0 0 120 70" class="dial"><path class="arc" d="M10 62 A50 50 0 0 1 110 62"/><g id="g2"><line class="needle" x1="60" y1="62" x2="60" y2="20"/></g><circle class="hub" cx="60" cy="62" r="4"/></svg>
+          <div class="ax-v num"><span id="a2">—</span><small>°</small></div>
+          <div class="mcc-btns">
+            <button class="btn primary ctl" id="dM2L" type="button" title="Motor 2 quay trái −10° (lệnh m2_left)"><svg class="ic"><use href="#i-left"/></svg>Trái</button>
+            <button class="btn primary ctl" id="dM2R" type="button" title="Motor 2 quay phải +10° (lệnh m2_right)">Phải<svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcc-speed">
+        <span class="hk">Tốc độ</span>
+        <div class="segc" id="dSpd"><button class="badge-btn spd ctl" type="button" data-lv="1" onclick="setSpeed(1)">50%</button><button class="badge-btn spd ctl" type="button" data-lv="2" onclick="setSpeed(2)">75%</button><button class="badge-btn spd ctl" type="button" data-lv="3" onclick="setSpeed(3)">100%</button><button class="badge-btn spd ctl" type="button" data-lv="4" onclick="setSpeed(4)">150%</button><button class="badge-btn spd ctl" type="button" data-lv="5" onclick="setSpeed(5)">200%</button></div>
+      </div>
+
+      <div class="mcc-stop">
+        <button class="btn stop ctl safety" type="button" onclick="cmd('stop')" title="Dừng ngay cả 2 motor. Theo firmware, lệnh này đồng thời chuyển hệ thống sang MANUAL.">Dừng cả 2 motor</button>
+        <button class="estop ctl safety" id="dEstop" type="button" onclick="cmd('estop_toggle')">Dừng khẩn cấp</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. BIỂU ĐỒ CÔNG SUẤT + 7. TRẠNG THÁI BÁM NẮNG -->
+  <div class="dash-row dash-mon">
+    <section class="panel chart-panel">
+      <div class="ph"><h2>Công suất thời gian thực</h2>
+        <div class="legend"><button class="lg pv" type="button" id="dLgPv" aria-pressed="true" onclick="dashSeries('pv')" title="Bật/tắt đường tấm pin">Tấm pin</button><button class="lg bat" type="button" id="dLgBat" aria-pressed="true" onclick="dashSeries('bat')" title="Bật/tắt đường ắc quy">Ắc quy</button></div>
+        <button class="linkbtn" type="button" onclick="document.querySelector('.tab[data-tab=&quot;graph&quot;]').click()">Lịch sử &amp; báo cáo<svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+      <canvas id="miniChart"></canvas>
+    </section>
+
+    <section class="panel track-sum">
+      <div class="ph"><h2>Trạng thái bám nắng</h2><span class="badge-btn ctl" id="modeBtnTop">AUTO</span></div>
+      <dl class="mini-dl">
+        <div><dt>Trạng thái</dt><dd id="trackStatDash">—</dd></div>
+        <div><dt>Motor 1</dt><dd id="dTrkM1">—</dd></div>
+        <div><dt>Motor 2</dt><dd id="dTrkM2">—</dd></div>
+        <div><dt>Quyền điều khiển</dt><dd id="ownerInfo2">—</dd></div>
+        <div><dt>Cập nhật</dt><dd class="num" id="dTrkUpd">—</dd></div>
+      </dl>
+      <div class="lm-k">Cảm biến LDR</div>
+      <div class="lm-grid"><div>TL<b class="num" id="qTL">—</b></div><div>TR<b class="num" id="qTR">—</b></div><div>BL<b class="num" id="qBL">—</b></div><div>BR<b class="num" id="qBR">—</b></div></div>
+    </section>
+  </div>
+
+  <!-- 8. MÔI TRƯỜNG -->
+  <div class="dash-row dash-env">
+    <section class="panel env-box">
+      <div class="ph"><h2>Tủ điện</h2></div>
+      <dl class="mini-dl">
+        <div><dt>Nhiệt độ (DHT11)</dt><dd class="num" id="dEnvT">—</dd></div>
+        <div><dt>Độ ẩm (DHT11)</dt><dd class="num" id="dEnvH">—</dd></div>
+        <div><dt>Quạt tản nhiệt</dt><dd id="dEnvFan">—</dd></div>
+      </dl>
+    </section>
+    <section class="panel weather">
+      <div class="ph"><h2>Thời tiết &amp; mặt trời</h2><button class="icon-btn ctl" onclick="cmd('wx_refresh')" title="Làm mới thời tiết" aria-label="Làm mới thời tiết"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+      <div class="wx-main"><div class="wx-t"><span class="num" id="wxT">--</span><small>°C</small></div><div class="wx-h"><svg class="ic"><use href="#i-drop"/></svg><span class="num" id="wxH">--</span>%</div></div>
+      <div class="sunline">
+        <div class="sun-end"><svg class="ic"><use href="#i-sunrise"/></svg><span class="num" id="wxSr">--:--</span></div>
+        <div class="sun-track"><i id="sunBar"></i></div>
+        <div class="sun-end r"><span class="num" id="wxSs">--:--</span><svg class="ic"><use href="#i-sunset"/></svg></div>
+      </div>
+      <div class="wx-info" id="sunInfo">--</div>
+      <div class="wx-src" id="wxSub">--</div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= ĐO LƯỜNG ======================= -->
+<section class="page" id="page-measure">
+  <div class="page-head"><h2>Đo lường</h2><p>Số đo điện từ hai cảm biến INA219 (PV 0x40, ắc quy 0x41) và môi trường tủ điện. Giá trị không khả dụng hiển thị "—", không bao giờ thay bằng 0.</p></div>
+  <div class="readouts">
+    <section class="panel readout pv">
+      <div class="ph"><h2><svg class="ic"><use href="#i-sun"/></svg>Tấm pin (PV)</h2><span class="ph-sub" id="msPvSt">--</span></div>
+      <div class="ro-main"><span class="ro-k">Công suất</span><span class="ro-v num" id="msPvP">—</span></div>
+      <dl class="ro-list">
+        <div><dt>Điện áp</dt><dd class="num" id="msPvV">—</dd></div>
+        <div><dt>Dòng điện</dt><dd class="num" id="msPvI">—</dd></div>
+        <div><dt>Điện năng tích lũy</dt><dd class="num" id="pvWh">—</dd></div>
+        <div><dt>Cảm biến INA219 (0x40)</dt><dd><span class="status-na" id="msPvIna">--</span></dd></div>
+      </dl>
+      <div class="ro-foot">Cập nhật <span class="upd">N/A</span></div>
+    </section>
+    <section class="panel readout bat">
+      <div class="ph"><h2><svg class="ic"><use href="#i-battery"/></svg>Ắc quy</h2><span class="ph-sub" id="msBatSt">--</span></div>
+      <div class="ro-main"><span class="ro-k">Điện áp</span><span class="ro-v num" id="msBatV">—</span></div>
+      <dl class="ro-list">
+        <div><dt>Trạng thái</dt><dd id="msChg">—</dd></div>
+        <div><dt>Dòng điện</dt><dd class="num" id="msBatI">—</dd></div>
+        <div><dt>Công suất</dt><dd class="num" id="msBatP">—</dd></div>
+        <div><dt>SOC ước tính (firmware)</dt><dd class="num" id="batSOC">—</dd></div>
+        <div><dt>Điện năng tích lũy</dt><dd class="num" id="msBatWh">—</dd></div>
+        <div><dt>Cảm biến INA219 (0x41)</dt><dd><span class="status-na" id="msBatIna">--</span></dd></div>
+      </dl>
+      <div class="ro-foot">Cập nhật <span class="upd">N/A</span> · sạc/xả theo quy ước chiều dòng ở Cài đặt → Đo ắc quy</div>
+    </section>
+  </div>
+  <section class="panel ms-env">
+    <div class="ph"><h2><svg class="ic"><use href="#i-temp"/></svg>Môi trường tủ điện</h2></div>
+    <div class="env-cells">
+      <div class="env-cell"><span class="k">Nhiệt độ (DHT11)</span><b class="num" id="dhtT">—</b></div>
+      <div class="env-cell"><span class="k">Độ ẩm (DHT11)</span><b class="num" id="dhtH">—</b></div>
+      <div class="env-cell"><span class="k">Quạt tản nhiệt</span><b><span class="status-na" id="fanStatus">—</span></b></div>
+      <div class="env-cell"><span class="k">Đèn báo nguồn</span><b id="ledStatus">—</b></div>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= BIỂU ĐỒ & BÁO CÁO ======================= -->
+<section class="page" id="page-graph">
+  <div class="page-head"><h2>Biểu đồ &amp; báo cáo</h2><p>Trực tiếp: các mẫu gần nhất. Lịch sử từ 1 giờ đến 30 ngày lấy từ Cloud. Rê chuột hoặc chạm lên biểu đồ để xem giá trị; khi cảm biến không khả dụng, biểu đồ để trống thay vì vẽ số 0.</p></div>
+  <section class="panel chart-main">
+    <div class="chart-top">
+      <h2 class="chart-title" id="chartTitle">Công suất thời gian thực (W)</h2>
+      <div class="legend"><span id="legPV" class="lg pv">Công suất PV (W)</span><span id="legBat" class="lg bat batDot">Công suất ắc quy (W)</span></div>
+    </div>
+    <div class="toolbar gr-tools">
+      <div class="gr-tool"><span class="gr-k">Nguồn dữ liệu</span>
+        <div class="segc" role="group" aria-label="Nguồn dữ liệu">
+          <button class="cpill" id="cpillPV" onclick="setChartChannel('pv')">PV</button>
+          <button class="cpill" id="cpillBat" onclick="setChartChannel('bat')">Ắc quy</button>
+          <button class="cpill active" id="cpillBoth" onclick="setChartChannel('both')">Cả hai</button>
+        </div></div>
+      <div class="gr-tool"><span class="gr-k">Đại lượng</span>
+        <div class="segc" role="group" aria-label="Đại lượng">
+          <button class="cpill" id="mpillV" onclick="setChartMetric('volt')">Điện áp (V)</button>
+          <button class="cpill" id="mpillI" onclick="setChartMetric('curr')">Dòng điện (A)</button>
+          <button class="cpill active" id="mpillP" onclick="setChartMetric('power')">Công suất (W)</button>
+        </div></div>
+      <div class="gr-tool only-cloud"><span class="gr-k">Khoảng thời gian</span>
+        <div class="segc" role="group" aria-label="Khoảng thời gian">
+          <button class="cpill active" id="rpillLive" onclick="setChartRange('live')">Trực tiếp</button>
+          <button class="cpill" id="rpill1h" onclick="setChartRange('1h')">1 giờ</button>
+          <button class="cpill" id="rpill6h" onclick="setChartRange('6h')">6 giờ</button>
+          <button class="cpill" id="rpill24h" onclick="setChartRange('24h')">24 giờ</button>
+          <button class="cpill" id="rpill7d" onclick="setChartRange('7d')">7 ngày</button>
+          <button class="cpill" id="rpill30d" onclick="setChartRange('30d')">30 ngày</button>
+        </div></div>
+    </div>
+    <canvas id="chart"></canvas>
+    <p class="gr-foot only-cloud">Mỗi đại lượng một trục Y riêng theo đơn vị đang chọn. Chọn "PV" hoặc "Ắc quy" để chỉ xem một đường. Khoảng dài lấy dữ liệu đã gộp của Cloud nên không vẽ quá nhiều điểm.</p>
+  </section>
+
+  <section class="panel report only-cloud" id="rptCard">
+    <div class="rp-intro">
+      <h2><svg class="ic"><use href="#i-down"/></svg>Xuất báo cáo Excel – điện áp</h2>
+      <p>Chỉ điện áp đo được của tấm pin và ắc quy. File gồm 4 sheet: <b>SUMMARY</b> (thống kê), <b>PV VOLTAGE</b>, <b>BATTERY VOLTAGE</b> (Date · Time · Voltage) và <b>VOLTAGE CHARTS</b> (2 biểu đồ theo thời gian). Khoảng 6 tháng và 1 năm dùng trung bình theo giờ, có ghi rõ trong file.</p>
+      <div class="segc rpt-quick" id="rptRanges" role="radiogroup" aria-label="Khoảng thời gian báo cáo">
+        <button class="cpill active" type="button" role="radio" aria-checked="true" data-r="7d" onclick="rptPick('7d')">7 ngày</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="1m" onclick="rptPick('1m')">1 tháng</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="6m" onclick="rptPick('6m')">6 tháng</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="1y" onclick="rptPick('1y')">1 năm</button>
+      </div>
+    </div>
+    <div class="rp-prev" id="rptPrev">
+      <div class="rpt-st" id="rptSt">Đang kiểm tra dữ liệu...</div>
+      <dl class="rp-kv">
+        <div><dt>Từ ngày</dt><dd class="num" id="rptFrom">--</dd></div>
+        <div><dt>Đến ngày</dt><dd class="num" id="rptTo">--</dd></div>
+        <div><dt>Số mẫu đo</dt><dd class="num" id="rptN">--</dd></div>
+      </dl>
+      <table class="rp-stat">
+        <thead><tr><th></th><th>Trung bình</th><th>Cao nhất</th><th>Thấp nhất</th></tr></thead>
+        <tbody>
+          <tr><th>PV</th><td class="num" id="rptPv">--</td><td class="num" id="rptPvMax">--</td><td class="num" id="rptPvMin">--</td></tr>
+          <tr><th>Ắc quy</th><td class="num" id="rptBat">--</td><td class="num" id="rptBatMax">--</td><td class="num" id="rptBatMin">--</td></tr>
+        </tbody>
+      </table>
+      <div class="rp-act"><button class="btn solid" id="btnExport" onclick="downloadReport()"><svg class="ic"><use href="#i-down"/></svg>Xuất báo cáo Excel</button><span class="rp-msg" id="rptMsg"></span></div>
+    </div>
+  </section>
+  <div class="note only-esp32">Dữ liệu lịch sử dài hạn và xuất báo cáo Excel nằm trên Cloud.</div>
+</section>
+
+<!-- ======================= BÁM NẮNG ======================= -->
+<section class="page" id="page-tracking">
+  <div class="page-head"><h2>Bám nắng</h2><p>Giám sát thuật toán bám nắng, 4 cảm biến LDR, hai trục động cơ, điều khiển chi tiết và hiệu chuẩn.</p></div>
+
+  <section class="panel trk-status">
+    <div class="ph"><h2>Trạng thái bám nắng</h2><span class="ph-sub">Cập nhật <span class="upd">N/A</span></span>
+      <div class="head-act"><span class="hk">Chuyển chế độ</span><button class="badge-btn ctl" id="modeBtn" onclick="toggleAuto()" title="Bấm để chuyển AUTO / MANUAL (lệnh auto_toggle)">AUTO TRACKING</button><button class="btn stop ctl safety" onclick="cmd('stop')" title="Dừng cả 2 motor; firmware chuyển sang MANUAL">Dừng động cơ</button></div></div>
+    <div class="trk-cells">
+      <div><span class="k">Chế độ</span><b id="modeInfoT">—</b></div>
+      <div><span class="k">Trạng thái bám</span><b><span class="status-ok" id="trackStat">—</span></b></div>
+      <div><span class="k">Motor 1 (nghiêng)</span><b><span class="motor-state" id="m1x">STOP</span></b></div>
+      <div><span class="k">Motor 2 (xoay)</span><b><span class="motor-state" id="m2x">STOP</span></b></div>
+      <div><span class="k">Ban đêm</span><b id="msNight">—</b></div>
+      <div><span class="k">Giai đoạn MPPT</span><b id="msMppt">—</b></div>
+    </div>
+  </section>
+
+  <div class="track-top">
+    <section class="panel">
+      <div class="ph"><h2>Cảm biến ánh sáng (LDR)</h2><span class="ph-sub" id="trackStatDash2">--</span></div>
+      <div class="ldr-compass">
+        <div class="cross-line h"></div><div class="cross-line v"></div>
+        <div class="axis-cap t">Phía trên</div><div class="axis-cap b">Phía dưới</div>
+        <div class="ldr-quad tl"><div class="ldr-tag">Trên trái (TL) · GPIO 36</div><div class="ldr-val num" id="ldrTL">—</div><div class="ldr-bar"><i id="bTL"></i></div><div class="ldr-st" id="stTL">--</div></div>
+        <div class="ldr-quad tr"><div class="ldr-tag">Trên phải (TR) · GPIO 39</div><div class="ldr-val num" id="ldrTR">—</div><div class="ldr-bar"><i id="bTR"></i></div><div class="ldr-st" id="stTR">--</div></div>
+        <div class="ldr-quad bl"><div class="ldr-tag">Dưới trái (BL) · GPIO 32</div><div class="ldr-val num" id="ldrBL">—</div><div class="ldr-bar"><i id="bBL"></i></div><div class="ldr-st" id="stBL">--</div></div>
+        <div class="ldr-quad br"><div class="ldr-tag">Dưới phải (BR) · GPIO 33</div><div class="ldr-val num" id="ldrBR">—</div><div class="ldr-bar"><i id="bBR"></i></div><div class="ldr-st" id="stBR">--</div></div>
+        <div class="sun-center" id="sunCenter"><svg class="ic"><use href="#i-sun"/></svg></div>
+      </div>
+      <dl class="dl ldr-dl">
+        <div><dt>Giá trị đã hiệu chuẩn (ô trên)</dt><dd>thang 0–1000 của firmware</dd></div>
+        <div><dt>ADC thô (TL / TR / BL / BR)</dt><dd class="num" id="ldrRaw">—</dd></div>
+        <div><dt>Trạng thái cảm biến</dt><dd><span class="kv" id="ldrSens">—</span></dd></div>
+      </dl>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Sai lệch bám</h2><span class="ph-sub" id="trkBal">—</span></div>
+      <dl class="dl">
+        <div><dt>Sai lệch trái/phải (ΔH = L − R, %)</dt><dd><span class="stat-num num" id="dH">—</span></dd></div>
+        <div><dt>Sai lệch trên/dưới (ΔV = T − B, %)</dt><dd><span class="stat-num num" id="dV">—</span></dd></div>
+        <div><dt>Sai số bám</dt><dd><span class="stat-num num" id="trkErr">—</span></dd></div>
+        <div><dt>Cường độ sáng trung bình</dt><dd><span class="stat-num num" id="avgL">—</span></dd></div>
+        <div><dt>Ngưỡng giữ yên / chỉnh lại (firmware)</dt><dd class="num">≤ 3 % / &gt; 5 %</dd></div>
+        <div><dt>Công suất PV hiện tại</dt><dd class="num" id="msMpptP">—</dd></div>
+      </dl>
+      <p class="hint">ΔH điều khiển Motor 2 (xoay), ΔV điều khiển Motor 1 (nghiêng). Sai lệch ≤ 3 %: trục đó vào HOLD (giữ yên); > 5 %: chỉnh tinh; > 22 %: chỉnh thô. Thuật toán chạy trên ESP32, trang này chỉ hiển thị.</p>
+    </section>
+  </div>
+
+  <section class="panel motors">
+    <div class="ph"><h2>Động cơ &amp; điều khiển chi tiết</h2><span class="ph-sub only-esp32">Nhấn: ±10° · Giữ: quay liên tục</span><span class="ph-sub only-cloud">Qua Cloud mỗi lần bấm quay đúng 10°</span></div>
+    <div class="trk-lock" id="trkLockNote" role="status">Chờ dữ liệu từ ESP32...</div>
+    <div class="motor-row">
+      <div class="motor">
+        <div class="mt-head"><span>Motor 1 · trục nghiêng</span><span class="motor-state" id="trkM1st">--</span></div>
+        <div class="mt-angle num"><b id="a1x">--.-</b><small>°</small></div>
+        <dl class="mt-meta"><div><dt>Hướng quay</dt><dd id="dir1">--</dd></div><div><dt>Tốc độ</dt><dd id="spd1">--</dd></div><div><dt>Driver</dt><dd id="drv1">--</dd></div></dl>
+        <div class="mt-btns">
+          <button class="btn primary ctl" id="btnM1L" title="Nhấn 1 lần: −10°"><svg class="ic"><use href="#i-left"/></svg>10°</button>
+          <button class="btn stop ctl safety" onclick="cmd('stop')" title="Firmware chỉ có lệnh dừng chung: dừng cả 2 motor và chuyển MANUAL">Dừng cả 2</button>
+          <button class="btn primary ctl" id="btnM1R" title="Nhấn 1 lần: +10°">10°<svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="motor">
+        <div class="mt-head"><span>Motor 2 · trục xoay</span><span class="motor-state" id="trkM2st">--</span></div>
+        <div class="mt-angle num"><b id="a2x">--.-</b><small>°</small></div>
+        <dl class="mt-meta"><div><dt>Hướng quay</dt><dd id="dir2">--</dd></div><div><dt>Tốc độ</dt><dd id="spd2">--</dd></div><div><dt>Driver</dt><dd id="drv2">--</dd></div></dl>
+        <div class="mt-btns">
+          <button class="btn primary ctl" id="btnM2L" title="Nhấn 1 lần: −10°"><svg class="ic"><use href="#i-left"/></svg>10°</button>
+          <button class="btn stop ctl safety" onclick="cmd('stop')" title="Firmware chỉ có lệnh dừng chung: dừng cả 2 motor và chuyển MANUAL">Dừng cả 2</button>
+          <button class="btn primary ctl" id="btnM2R" title="Nhấn 1 lần: +10°">10°<svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="cloud-hint">Góc là vị trí ESP32 tính từ số bước đã chạy kể từ gốc cơ khí (không có encoder đo góc thật). Điều khiển qua Internet: chức năng "giữ để quay liên tục" bị tắt để đảm bảo an toàn.</div>
+    <div class="speedbar">
+      <div class="sp-k">Tốc độ xoay <span class="speed-badge" id="speedBadge">--</span></div>
+      <div class="sp-ctl">
+        <button class="btn sm ctl" onclick="cmd('speed_down')" title="Giảm tốc độ" aria-label="Giảm tốc độ"><svg class="ic"><use href="#i-left"/></svg></button>
+        <div class="segc"><button class="badge-btn spd ctl" id="spdBtn1" onclick="setSpeed(1)">50%</button><button class="badge-btn spd ctl" id="spdBtn2" onclick="setSpeed(2)">75%</button><button class="badge-btn spd ctl" id="spdBtn3" onclick="setSpeed(3)">100%</button><button class="badge-btn spd ctl" id="spdBtn4" onclick="setSpeed(4)">150%</button><button class="badge-btn spd ctl" id="spdBtn5" onclick="setSpeed(5)">200%</button></div>
+        <button class="btn sm ctl" onclick="cmd('speed_up')" title="Tăng tốc độ" aria-label="Tăng tốc độ"><svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>Hiệu chuẩn</h2><span class="ph-sub">Kết quả theo phản hồi thực tế của ESP32</span></div>
+    <div class="set-list">
+      <div class="set-row"><div class="sr-t">Cân bằng 4 cảm biến LDR<small>Đặt cả 4 cảm biến ở cùng độ sáng, không bão hòa, rồi bấm.</small></div><button class="btn ctl" data-confirm="Cân bằng 4 cảm biến LDR ngay bây giờ? Cả 4 cảm biến phải đang nhận cùng độ sáng." onclick="cmd('cal_zero')">Hiệu chuẩn cân bằng</button></div>
+      <div class="set-row"><div class="sr-t">Xóa hiệu chuẩn LDR<small>Đưa hệ số cân bằng về 1 và offset về 0.</small></div><button class="btn ctl danger" data-confirm="Xóa toàn bộ hiệu chuẩn LDR (hệ số = 1, offset = 0)?" onclick="cmd('reset_cal')">Xóa hiệu chuẩn</button></div>
+      <div class="set-row"><div class="sr-t">Gốc cơ khí<small>Lấy vị trí hiện tại làm 90° cho cả hai trục.</small></div><button class="btn ctl" data-confirm="Lấy vị trí hiện tại của cả hai trục làm gốc 90°? Góc hiển thị sẽ được đặt lại." onclick="cmd('set_home')">Đặt gốc 90°</button></div>
+      <div class="set-row"><div class="sr-t">Kết quả cân bằng gần nhất</div><span class="sr-v" id="calMsg">--</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= THIẾT BỊ ======================= -->
+<section class="page" id="page-device">
+  <div class="page-head"><h2>Thiết bị</h2><p>Chỉ hiển thị ONLINE khi xác nhận được từ dữ liệu thực. Thành phần ESP32 không đọc được phản hồi được ghi rõ là không xác minh. Cập nhật <span class="upd">N/A</span>.</p></div>
+  <div class="dv-grid">
+    <section class="panel table-panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-cpu"/></svg>Bộ điều khiển chính</h2></div>
+      <table class="tbl"><tbody>
+        <tr><td class="k">ESP32 Controller<small>Vi điều khiển chính</small></td><td><span class="status-na" id="espStatus">N/A</span></td><td class="d">IP mạng AP <span class="num" id="ip">192.168.4.1</span></td></tr>
+        <tr><td class="k">Lần cuối nhận dữ liệu<small>Bản tin trạng thái gần nhất</small></td><td colspan="2" class="d num" id="dvSeen">--</td></tr>
+        <tr><td class="k">Phiên bản firmware · Uptime</td><td colspan="2" class="d">Firmware hiện chưa gửi thông tin này</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="panel table-panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-gauge"/></svg>Cảm biến &amp; đo lường</h2></div>
+      <table class="tbl"><tbody>
+        <tr><td class="k">INA219 PV<small>I2C 0x40 · đo tấm pin</small></td><td><span id="pvStatus" class="status-na">N/A</span></td><td class="d" id="pvStatusD">--</td></tr>
+        <tr><td class="k">INA219 ắc quy<small>I2C 0x41 · đo ắc quy</small></td><td><span id="batStatus" class="status-na">N/A</span></td><td class="d" id="batStatusD">--</td></tr>
+        <tr><td class="k">4 cảm biến LDR<small>GPIO 36 · 39 · 32 · 33 (ADC)</small></td><td><span class="status-na" id="dvLdr">N/A</span></td><td class="d" id="dvLdrD">--</td></tr>
+        <tr><td class="k">DHT11<small>GPIO 13 · nhiệt độ, độ ẩm tủ</small></td><td><span class="status-na" id="dvDht">N/A</span></td><td class="d">Nhiệt độ trong tủ <span class="num" id="dhtT2">—</span></td></tr>
+        <tr><td class="k">Bus I2C<small>SDA 21 · SCL 22</small></td><td><span class="status-na" id="i2cStat">N/A</span></td><td class="d">Suy ra từ phản hồi của 2 INA219</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="panel table-panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-target"/></svg>Driver động cơ</h2></div>
+      <table class="tbl"><tbody>
+        <tr><td class="k">Driver 1 · TMC2208<small>Motor 1 · trục nghiêng · STEP 25 · DIR 14 · EN 4</small></td><td><span class="status-na" id="drvStatus">N/A</span></td><td class="d" id="drv1D">--</td></tr>
+        <tr><td class="k">Driver 2 · TMC2208<small>Motor 2 · trục xoay · STEP 26 · DIR 15 · EN 4</small></td><td><span class="status-na" id="drv2Status">N/A</span></td><td class="d" id="drv2D">--</td></tr>
+        <tr><td class="k">Công tắc hành trình M2<small>PCF8574T 0x20 · CT1 = 0° (P0) · CT2 = 180° (P1) · NC</small></td><td><span class="status-na" id="ctStat">N/A</span></td><td class="d"><span id="ctInfo">--</span> <button class="btn sm ctl only-esp32" id="btnHomeM2" onclick="homeM2()">Dò gốc M2</button></td></tr>
+      </tbody></table>
+      <p class="hint">Phân biệt: "ĐANG CẤP XUNG" = ESP32 đang phát xung STEP; "ENABLE" = driver được bật giữ vị trí; driver không gửi phản hồi lỗi về ESP32 nên không có trạng thái "driver online" thật.</p>
+    </section>
+
+    <section class="panel table-panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-wifi"/></svg>Kết nối</h2></div>
+      <table class="tbl"><tbody>
+        <tr><td class="k">Trình duyệt ↔ thiết bị</td><td colspan="2"><span class="chip" id="chipLink"><i></i><b>--</b></span></td></tr>
+        <tr><td class="k">Thiết bị ↔ Cloud</td><td colspan="2"><span class="chip" id="chipCloud"><i></i><b>--</b></span></td></tr>
+        <tr><td class="k">Wi-Fi AP<small>Điểm phát của ESP32</small></td><td><span class="status-na" id="apStat">N/A</span></td><td class="d">SOLAR_TRACKER · 192.168.4.1</td></tr>
+        <tr><td class="k">Wi-Fi Router<small>Kết nối Internet</small></td><td><span class="status-na" id="staStat">N/A</span></td><td class="d">IP <span class="num" id="staIp">N/A</span> · sóng <span class="num" id="rssi">N/A</span></td></tr>
+        <tr><td class="k">Cloud<small>MQTT/TLS, tự kết nối</small></td><td><span class="status-na" id="cloudStat">N/A</span></td><td class="d"><span class="only-esp32">Mã thiết bị <span class="num" id="devIdShow">N/A</span></span></td></tr>
+        <tr><td class="k">Dịch vụ thời tiết<small>Open-Meteo qua ESP32</small></td><td colspan="2" class="d"><span id="wxStatus">—</span> · ngoài trời <span class="num" id="outT">—</span>, <span class="num" id="outH">—</span> · mọc/lặn <span class="num" id="sunTimes">—</span></td></tr>
+        <tr><td class="k">Quyền điều khiển</td><td colspan="2" class="d"><span id="ownerInfo">—</span> · chế độ <span id="modeInfo">—</span> · E-STOP <span id="estopInfo">—</span></td></tr>
+      </tbody></table>
+      <p class="hint">Khi có thao tác tại chỗ (web LOCAL, màn TFT), lệnh từ Cloud tạm bị từ chối 30 giây để tránh xung đột. Lệnh dừng luôn được chấp nhận.</p>
+    </section>
+
+    <section class="panel table-panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-zap"/></svg>Thiết bị phụ</h2></div>
+      <table class="tbl"><tbody>
+        <tr><td class="k">Quạt tản nhiệt<small>Relay GPIO 12</small></td><td><span class="status-na" id="fanStatus2">N/A</span></td><td class="d">Ngưỡng bật <span class="num" id="fanThrInfo">N/A</span></td></tr>
+        <tr><td class="k">Đèn báo nguồn<small>GPIO 0</small></td><td colspan="2" class="d" id="dvLed">--</td></tr>
+        <tr><td class="k">Tấm pin mặt trời<small>Nguồn năng lượng</small></td><td><span class="status-na" id="solarState">N/A</span></td><td class="d">Theo cảm biến INA219 PV</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="panel dv-card">
+      <div class="ph"><h2><svg class="ic"><use href="#i-refresh"/></svg>Quét I2C</h2></div>
+      <dl class="dl">
+        <div><dt>Địa chỉ tìm thấy (lần quét gần nhất của ESP32)</dt><dd class="num"><b id="i2cFound">--</b></dd></div>
+        <div><dt>Địa chỉ cần có</dt><dd class="num">0x40 (INA219 PV) · 0x41 (INA219 ắc quy)</dd></div>
+      </dl>
+      <div class="dv-act"><button class="btn sm ctl" id="btnI2cScan">Quét I2C</button><span class="hint">Quét theo yêu cầu chỉ chạy ở giao diện LOCAL; trên Cloud hiển thị kết quả ESP32 gửi trong bản tin trạng thái.</span></div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= CÀI ĐẶT ======================= -->
+<section class="page" id="page-setting">
+  <div class="page-head"><h2>Cài đặt</h2><p>Mỗi thay đổi được gửi tới thiết bị; chỉ báo thành công khi ESP32 xác nhận.</p></div>
+  <nav class="set-nav" id="setNav" aria-label="Nhóm cài đặt">
+    <button type="button" data-g="trk" class="on">Bám nắng</button><button type="button" data-g="night">Ban đêm</button><button type="button" data-g="fan">Quạt</button><button type="button" data-g="disp">Hiển thị</button><button type="button" data-g="loc">Vị trí</button><button type="button" data-g="net">Mạng &amp; Cloud</button><button type="button" data-g="users" class="only-cloud only-admin">Người dùng</button><button type="button" data-g="logs" class="only-cloud">Nhật ký</button><button type="button" data-g="bat">Đo ắc quy</button>
+  </nav>
+  <div class="settings">
+    <section class="set-group" data-g="trk">
+      <h3>Bám nắng &amp; hiệu chuẩn</h3>
+      <div class="panel set-list">
+        <div class="set-row"><div class="sr-t">Tốc độ xoay động cơ<small>Đổi ở trang Bám nắng hoặc Tổng quan.</small></div><span class="sr-v" id="setSpeed">—</span></div>
+        <div class="set-row"><div class="sr-t">Chế độ<small>AUTO bám theo cảm biến, MANUAL điều khiển tay.</small></div><span class="sr-v" id="setMode">—</span></div>
+        <div class="set-row"><div class="sr-t">Ngưỡng sai lệch bám<small>Cố định trong firmware, không chỉnh từ web: HOLD ≤ 3 %, chỉnh tinh &gt; 5 %, chỉnh thô &gt; 22 % (về tinh &lt; 18 %).</small></div><span class="sr-v num">3 / 5 / 22 %</span></div>
+        <div class="set-row"><div class="sr-t">Offset LDR<small>TL / TR / BL / BR – do firmware lưu khi hiệu chuẩn</small></div><span class="sr-v num" id="offsets">—</span></div>
+        <div class="set-row"><div class="sr-t">Hệ số cân bằng<small>TL / TR / BL / BR – do firmware lưu khi hiệu chuẩn</small></div><span class="sr-v num" id="calGains">—</span></div>
+        <div class="set-row"><div class="sr-t">Thực hiện hiệu chuẩn<small>Cân bằng LDR, xóa hiệu chuẩn, đặt gốc cơ khí nằm ở trang Bám nắng.</small></div><button class="btn sm" type="button" onclick="document.querySelector('.tab[data-tab=&quot;tracking&quot;]').click()">Mở trang Bám nắng</button></div>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="night">
+      <h3>Ban đêm</h3>
+      <div class="panel set-list">
+        <div class="set-row"><div class="sr-t">Trạng thái thực tế</div><span class="status-ok" id="nightState">—</span></div>
+        <div class="set-row"><div class="sr-t">Điện áp PV hiện tại<small>Firmware tự vào ban đêm sau giờ mặt trời lặn và khi PV dưới 5 V, rồi đưa tấm pin về vị trí ban đêm.</small></div><span class="sr-v num" id="nightPv">—</span></div>
+        <div class="set-row"><div class="sr-t">Chế độ ban đêm<small>Tự động: theo điều kiện trên · Bật: ép ban đêm · Tắt: bỏ qua ban đêm.</small></div><div class="segc"><button class="btn sm ctl nightmode" data-m="0" onclick="cmd('night_auto')">Tự động</button><button class="btn sm ctl nightmode" data-m="1" onclick="cmd('night_on')">Bật</button><button class="btn sm ctl nightmode" data-m="2" onclick="cmd('night_off')">Tắt</button></div></div>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="fan">
+      <h3>Quạt tản nhiệt</h3>
+      <div class="panel set-list">
+        <div class="set-row"><div class="sr-t">Nhiệt độ tủ hiện tại · trạng thái quạt</div><span class="sr-v num" id="setFanNow">—</span></div>
+        <div class="set-row"><div class="sr-t">Ngưỡng bật quạt<small>Ở chế độ tự động, quạt bật khi nhiệt độ tủ vượt ngưỡng (firmware không có ngưỡng tắt riêng).</small></div><div class="stepper"><button class="btn sm ctl" onclick="cmd('fan_thresh_down')" aria-label="Giảm ngưỡng">−</button><b id="fanThreshVal" class="num">--</b><button class="btn sm ctl" onclick="cmd('fan_thresh_up')" aria-label="Tăng ngưỡng">+</button></div></div>
+        <div class="set-row"><div class="sr-t">Chế độ quạt</div><div class="segc"><button class="btn sm ctl fanmode" data-m="0" onclick="cmd('fan_auto')">Tự động</button><button class="btn sm ctl fanmode" data-m="1" onclick="cmd('fan_on')">Bật</button><button class="btn sm ctl fanmode" data-m="2" onclick="cmd('fan_off')">Tắt</button></div></div>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="disp">
+      <h3>Hiển thị</h3>
+      <div class="panel set-list">
+        <div class="set-row only-esp32"><div class="sr-t">Tự tắt màn hình TFT sau<small>Phút, 0 = không tắt.</small></div><div class="sr-act"><input id="tftSleepIn" type="number" min="0" max="240" step="1"><button class="btn sm ctl" onclick="setTftSleep()">Lưu</button></div></div>
+        <div class="set-row only-cloud"><div class="sr-t">Màn hình TFT<small>Thời gian tự tắt màn hình chỉ chỉnh ở giao diện LOCAL (Wi-Fi SOLAR_TRACKER hoặc cùng mạng LAN).</small></div><span class="sr-v" id="setTft">—</span></div>
+        <div class="set-row"><div class="sr-t">Giao diện web<small>Lưu trên trình duyệt này, áp dụng ngay.</small></div><select id="optTheme"><option value="light">Sáng</option><option value="dark">Tối</option><option value="system">Theo hệ thống</option></select></div>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="loc">
+      <h3>Vị trí lắp đặt</h3>
+      <div class="panel set-list">
+        <div class="set-row only-esp32"><div class="sr-t">Vĩ độ / kinh độ<small>Dùng cho giờ mặt trời và thời tiết. Vĩ độ −90..90, kinh độ −180..180.</small></div><div class="sr-act"><input id="latIn" type="number" step="0.0001"><input id="lonIn" type="number" step="0.0001"><button class="btn sm ctl" onclick="setLoc()">Lưu</button></div></div>
+        <div class="set-row only-cloud"><div class="sr-t">Vĩ độ / kinh độ hiện tại<small>Chỉ chỉnh ở giao diện LOCAL (Wi-Fi SOLAR_TRACKER hoặc cùng mạng LAN).</small></div><span class="sr-v num" id="setLocNow">—</span></div>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="net">
+      <h3>Mạng &amp; Cloud</h3>
+      <div class="panel set-list">
+        <div class="set-row"><div class="sr-t">Thiết bị ↔ Cloud</div><span class="sr-v" id="setCloud">—</span></div>
+        <div class="set-row"><div class="sr-t">Mã thiết bị</div><span class="sr-v num" id="setDevId">—</span></div>
+        <div class="set-row only-cloud"><div class="sr-t">Wi-Fi Router<small>Cấu hình Wi-Fi chỉ thực hiện ở giao diện LOCAL để không gửi mật khẩu Wi-Fi qua Internet.</small></div></div>
+        <div class="set-row only-esp32 col"><div class="sr-t">Wi-Fi Router<small>Lưu vào bộ nhớ ESP32. Wi-Fi SOLAR_TRACKER luôn hoạt động; mất Internet không ảnh hưởng bám nắng.</small></div>
+          <div class="dl" id="wSaved"></div><p class="hint" id="wErr" style="display:none"></p>
+          <form class="form" id="wifiForm" onsubmit="saveWifi(event)">
+            <label>Tên Wi-Fi (SSID)<div class="inline"><input id="wSsid" list="wList" maxlength="32" autocomplete="off" required><button type="button" class="btn sm" onclick="scanWifi()" id="scanBtn">Quét</button></div><datalist id="wList"></datalist></label>
+            <label>Mật khẩu<div class="inline"><input id="wPass" type="password" maxlength="64" autocomplete="new-password" placeholder="Để trống = giữ mật khẩu đã lưu"><button type="button" class="btn sm" id="wPassEye" aria-pressed="false" title="Hiện / ẩn mật khẩu đang nhập">Hiện</button></div></label>
+            <div class="inline"><button class="btn solid" type="submit">Lưu và kết nối</button><button class="btn" type="button" onclick="clearWifi()">Xóa cấu hình</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="set-group only-cloud only-admin" data-g="users">
+      <h3>Người dùng &amp; phân quyền</h3>
+      <div class="panel table-panel">
+        <div class="tp-head"><span>viewer = chỉ giám sát · operator = điều khiển · admin = điều khiển + quản lý người dùng</span></div>
+        <div class="scroll"><table class="log"><thead><tr><th>Tài khoản</th><th>Quyền</th><th></th></tr></thead><tbody id="userBody"></tbody></table></div>
+        <form class="form user-form" onsubmit="addUser(event)">
+          <label>Tài khoản<input id="nuName" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" required></label>
+          <label>Quyền<select id="nuRole"><option value="viewer">viewer (giám sát)</option><option value="operator">operator (điều khiển)</option><option value="admin">admin</option></select></label>
+          <label>Mật khẩu (≥ 8 ký tự)<input id="nuPass" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+          <button class="btn solid" type="submit">Thêm người dùng</button>
+        </form>
+        <p class="hint">Máy chủ hiện hỗ trợ thêm và xóa tài khoản. Đổi quyền hoặc mật khẩu: xóa rồi tạo lại tài khoản. Không bao giờ hiển thị mật khẩu.</p>
+      </div>
+    </section>
+
+    <section class="set-group only-cloud" data-g="logs">
+      <h3>Nhật ký điều khiển từ xa</h3>
+      <div class="panel table-panel">
+        <div class="tp-head"><span id="logHead">50 lệnh gần nhất của thiết bị đang chọn</span><button class="btn sm" onclick="loadLogs()"><svg class="ic"><use href="#i-refresh"/></svg>Làm mới</button></div>
+        <div class="log-filter">
+          <label>Ngày<input type="date" id="lfDate"></label>
+          <label>Người dùng<select id="lfUser"><option value="">Tất cả</option></select></label>
+          <label>Lệnh<select id="lfCmd"><option value="">Tất cả</option></select></label>
+          <label>Kết quả<select id="lfRes"><option value="">Tất cả</option><option value="ok">ESP32 đã xác nhận (OK)</option><option value="fail">Không xác nhận / bị từ chối</option></select></label>
+        </div>
+        <div class="scroll"><table class="log"><thead><tr><th>Thời gian</th><th>Người dùng</th><th>Lệnh</th><th>Kết quả</th></tr></thead><tbody id="logBody"><tr><td colspan="4">N/A</td></tr></tbody></table></div>
+        <p class="hint">OK = ESP32 đã nhận và xác nhận lệnh. TIMEOUT, OFFLINE, BUSY_LOCAL, FORBIDDEN… = lệnh không được ESP32 xác nhận hoặc bị từ chối trước khi gửi.</p>
+      </div>
+    </section>
+
+    <section class="set-group" data-g="bat">
+      <h3>Đo ắc quy</h3>
+      <div class="panel set-list">
+        <div class="set-row"><div class="sr-t">Chiều dòng điện ắc quy (INA219 0x41)<small>Để hiển thị đúng "đang sạc / đang xả", tùy cách nối INA219 #2. Chỉ đổi cách hiển thị trên trình duyệt này, không đổi số đo.</small></div><select id="optChg"><option value="unk">Chưa xác định</option><option value="pos">Dòng dương = đang sạc</option><option value="neg">Dòng âm = đang sạc</option></select></div>
+        <div class="set-row"><div class="sr-t">Dòng hiện tại · trạng thái theo quy ước</div><span class="sr-v num" id="setChgNow">—</span></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<div hidden aria-hidden="true"><span id="msTrack"></span><span id="msErr"></span><span id="msMode"></span></div>
+<div hidden aria-hidden="true"><i id="pvVbar"></i><i id="pvIbar"></i><i id="batVbar"></i></div>
+<footer>Solar Tracker Cloud · Giám sát và bám nắng</footer>
+</div>
+</div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<div id="login">
+  <div class="lg-scene" id="lgScene" aria-hidden="true">
+    <div class="lg-bg"></div>
+    <div class="lg-clouds"><i></i><i class="far"></i></div>
+    <div class="lg-sun" id="lgSun"><i class="halo"></i><i class="core"></i><i class="flare"></i></div>
+    <div class="lg-glint" id="lgGlint"></div>
+  </div>
+  <svg class="lg-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>
+  <header class="lg-top">
+    <div class="lg-brand">
+      <svg class="lg-logo" viewBox="0 0 96 72" aria-hidden="true">
+        <g stroke="#FFB52E" stroke-width="4" stroke-linecap="round"><path d="M48 4v8M27 12l5 6M69 12l-5 6M18 30h8M70 30h8"/></g>
+        <path d="M30 34a18 18 0 0 1 36 0z" fill="#FFB52E"/>
+        <path d="M14 40h70l-10 28H4z" fill="#FFFFFF"/>
+        <g stroke="#2C6AB8" stroke-width="3"><path d="M37 40 31 68M60 40l-6 28M9 54h70"/></g>
+      </svg>
+      <span class="lg-div" aria-hidden="true"></span>
+      <div><div class="lg-name">Solar Tracker</div><div class="lg-tag">Smart Energy • Greener Future</div></div>
+    </div>
+    <div class="lg-eco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C9 3 4 8.5 4 15c0 1.6.4 3.2 1 4.6C7 13 11 9.5 16 8c-4.6 2.4-7.9 6.3-9.5 11.6C7.8 20.5 9.3 21 11 21c6.5 0 10-5.5 9-18Z" fill="#3FBF5F"/></svg>Clean Energy. Sustainable Tomorrow.</div>
+  </header>
+
+  <div class="lg-hero">
+    <h1><span>Hệ thống giám sát</span><b>và điều khiển Pin năng lượng mặt trời</b></h1>
+    <i class="lg-rule" aria-hidden="true"></i>
+    <p>Bám nắng thông minh<span>•</span>Tối ưu hiệu suất<span>•</span>Vì một tương lai xanh</p>
+  </div>
+
+  <form class="lg-card" onsubmit="doLogin(event)" novalidate>
+    <div class="lg-mark" aria-hidden="true">
+      <svg viewBox="0 0 96 80">
+        <g stroke="#FFB52E" stroke-width="3.5" stroke-linecap="round"><path d="M66 6v7M50 14l4 5M82 14l-4 5M44 30h7M81 30h7"/></g>
+        <circle cx="66" cy="32" r="12" fill="#FFB52E"/>
+        <path d="M22 34h52l-8 26H12z" fill="#1F5FAE"/>
+        <g stroke="#FFFFFF" stroke-width="2.4"><path d="M39 34l-6 26M56 34l-6 26M17 47h53"/></g>
+        <path d="M40 60v10M30 72h20" stroke="#1F5FAE" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>Đăng nhập hệ thống</h2>
+    <p class="lg-sub">Vui lòng nhập thông tin để tiếp tục</p>
+    <label class="lg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg><input id="lgUser" placeholder="Tài khoản" aria-label="Tài khoản" autocomplete="username" required></label>
+    <label class="lg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/></svg><input id="lgPass" type="password" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password" required>
+      <button type="button" class="lg-eye" id="lgEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c5 0 8.7 3.6 10 6-.6 1.1-1.6 2.5-3 3.7M6.4 6.5C4.4 7.8 2.8 9.8 2 12c1.3 2.4 5 6 10 6 1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="eye-on" viewBox="0 0 24 24"><path d="M2 12c1.3-2.4 5-6 10-6s8.7 3.6 10 6c-1.3 2.4-5 6-10 6S3.3 14.4 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </label>
+    <div class="lg-row">
+      <label class="lg-chk"><input type="checkbox" id="lgRemember"><span>Ghi nhớ đăng nhập</span></label>
+      <a href="#" class="lg-forgot" id="lgForgot">Quên mật khẩu?</a>
+    </div>
+    <div id="loginErr" role="alert"></div>
+    <button class="lg-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/></svg>Đăng nhập</button>
+  </form>
+</div>

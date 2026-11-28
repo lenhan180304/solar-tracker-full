@@ -1,0 +1,49 @@
+/* ===================== SOLAR TRACKER – BẢN CLOUD (lớp thiết kế phủ lên giao diện chung) =====================
+   Chỉ nạp ở bản Cloud (cloud/public/cloud-ui.css). Bản ESP32 giữ nguyên giao diện cũ.
+   Hướng: chính xác, điềm tĩnh, như đồng hồ đo ngoài trời. Nền trung tính, màu nằm ở số liệu, biểu đồ và khối 3D.
+   Dữ liệu, id, lệnh KHÔNG đổi – chỉ đổi cách trình bày. */
+
+/* ---- Chữ: thang gọn, chữ thường đầu câu, độ đậm 400/500 ---- */
+.env-cloud .nav-cap,.env-cloud .section-title,.env-cloud .group-cap,.env-cloud .ov .k,.env-cloud .label,
+.env-cloud .grp-head h3,.env-cloud table.log th,.env-cloud table.tbl th,.env-cloud .node-h,.env-cloud .motor h3,
+.env-cloud footer,.env-cloud .chip,.env-cloud .badge,.env-cloud .cpill{text-transform:none;letter-spacing:0}
+.env-cloud .nav-cap{font-size:12px;font-weight:500;padding:12px 12px 4px}
+.env-cloud .section-title,.env-cloud .group-cap,.env-cloud .grp-head h3{font-size:13px;font-weight:500;color:var(--text2)}
+.env-cloud .group-cap{margin:24px 0 8px}
+.env-cloud .ov .k,.env-cloud .label,.env-cloud .node-h,.env-cloud .motor h3{font-size:12px;font-weight:500;color:var(--muted)}
+.env-cloud table.log th,.env-cloud table.tbl th{font-size:12px;font-weight:500}
+.env-cloud .page-head h2{font-size:20px;font-weight:500}
+.env-cloud .page-title{font-size:15px;font-weight:500}
+.env-cloud .brand{font-weight:500;letter-spacing:0;font-size:14px}
+.env-cloud .tab,.env-cloud .tab.active{font-weight:500}
+.env-cloud .chip{font-weight:500;font-size:12px;border-radius:6px}
+.env-cloud .status-ok,.env-cloud .status-warn,.env-cloud .status-bad,.env-cloud .status-na,.env-cloud .stat-num{font-weight:500}
+.env-cloud .value,.env-cloud .unit{font-weight:500}
+.env-cloud footer{font-size:12px}
+.env-cloud .num{font-feature-settings:"tnum" 1}
+
+/* ---- Thẻ số liệu: chỉ nhãn + số + đơn vị (bỏ ô icon, thanh màu, chấm, dòng lặp) ---- */
+.env-cloud .stat{min-height:0;padding:16px 20px}
+.env-cloud .stat .bubble,.env-cloud .stat .bar,.env-cloud .stat .dotst,.env-cloud .stat .statsub{display:none}
+.env-cloud .stat .value{font-size:28px;margin-top:8px;line-height:1.1}
+.env-cloud .stat .unit{font-size:14px;margin-left:6px}
+.env-cloud .grp{margin-bottom:16px}
+
+/* ---- Dải trạng thái hệ thống: một dòng gọn có chấm màu ---- */
+.env-cloud .ovgrid{display:flex;flex-wrap:wrap;gap:8px 28px;border:0;background:none;border-radius:0;padding:0;margin:0 0 4px;overflow:visible}
+.env-cloud .ov{padding:0;border:0;display:flex;align-items:center;gap:8px;min-width:0}
+.env-cloud .ov .k{font-size:13px}
+.env-cloud .ov .v{margin:0;font-size:13px;font-weight:500}
+.env-cloud .ov .d{display:none}
+
+
+/* ---- Thanh trên cùng gọn hơn (cỡ chữ lớn hơn làm chật) ---- */
+.env-cloud header.top{gap:8px;padding:0 16px}
+.env-cloud .top-c{gap:4px;margin-left:4px}
+.env-cloud .top-c button,.env-cloud .top-c .chip,.env-cloud .top-c .sw3 button{font-size:11px}
+.env-cloud .side-brand{min-width:0}
+.env-cloud .brand-t{min-width:0;overflow:hidden}
+.env-cloud .subbrand{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.env-cloud .top-c{overflow:visible}
+@media(max-width:900px){.env-cloud .top-c{overflow:hidden}}
+@media(max-width:1500px){.env-cloud .upd-box{display:none}}

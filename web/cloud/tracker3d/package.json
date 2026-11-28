@@ -1,0 +1,7 @@
+{
+  "name": "solar-tracker-3d-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.json && node build.mjs src/cloud.ts ../tracker3d.js" },
+  "devDependencies": { "three": "0.169.0", "@types/three": "0.169.0", "esbuild": "0.24.0", "typescript": "5.6.3" }
+}

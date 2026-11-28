@@ -1,0 +1,22 @@
+** Drc report for machpcb.kicad_pcb **
+** Created on 2026-10-21T20:14:34 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.3140 mm, 22.5260 mm): Track [/GND] on F.Cu, length 15.7480 mm
+    @(131.5000 mm, 22.5000 mm): PTH pad 2 [/GND] of SW_RST
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

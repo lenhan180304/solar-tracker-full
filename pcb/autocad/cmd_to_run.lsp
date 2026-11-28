@@ -1,0 +1,1 @@
+(load "c:/Users/Admin/Downloads/solar_tracker_wifi/solar_dashboard_demo/solar_grid_schematic.lsp")

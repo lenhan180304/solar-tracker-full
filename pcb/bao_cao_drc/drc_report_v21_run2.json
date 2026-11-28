@@ -1,0 +1,267 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-23T18:39:22",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "machpcb.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1209 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.786
+                    },
+                    "uuid": "1b0091fc-6424-4f03-afd2-896d66c4aa65"
+                },
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3f29ecce-83d1-4051-b14f-007030dce38c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2874 mm",
+                    "pos": {
+                        "x": 49.624,
+                        "y": 20.6172
+                    },
+                    "uuid": "1991f5f9-aa65-4e84-ae5e-38ea3f309cab"
+                },
+                {
+                    "description": "PTH pad 1 [/TMC_EN] of DRV1_L",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 22.0
+                    },
+                    "uuid": "640df962-8847-459f-b962-f8b5c895a3d2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0569 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 20.922
+                    },
+                    "uuid": "11e19d61-a724-4128-9e5a-e13db1f6afdd"
+                },
+                {
+                    "description": "PTH pad 1 [/TMC_EN] of DRV1_L",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 22.0
+                    },
+                    "uuid": "640df962-8847-459f-b962-f8b5c895a3d2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1264 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.894,
+                        "y": 74.008
+                    },
+                    "uuid": "6e253225-1518-4b80-84d0-a34dc4a4e877"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.532
+                    },
+                    "uuid": "daaf88b1-33b0-419b-bdbb-e8cb2a1d0654"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0569 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/TMC_EN] of DRV1_L",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 22.0
+                    },
+                    "uuid": "640df962-8847-459f-b962-f8b5c895a3d2"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.3048 mm",
+                    "pos": {
+                        "x": 49.624,
+                        "y": 20.922
+                    },
+                    "uuid": "f499a5d8-83f3-4406-902a-92499f1b22a9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0326 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/TMC_EN] of DRV1_L",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 22.0
+                    },
+                    "uuid": "640df962-8847-459f-b962-f8b5c895a3d2"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.116,
+                        "y": 20.414
+                    },
+                    "uuid": "d2014c4b-d959-405b-a7ad-35e73ac997ec"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0663 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3f29ecce-83d1-4051-b14f-007030dce38c"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 49.878,
+                        "y": 75.532
+                    },
+                    "uuid": "daaf88b1-33b0-419b-bdbb-e8cb2a1d0654"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1209 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/BAT_RAW_POS] of J_INA2",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 74.3
+                    },
+                    "uuid": "3f29ecce-83d1-4051-b14f-007030dce38c"
+                },
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.132,
+                        "y": 75.786
+                    },
+                    "uuid": "c8eb0bd1-90dc-492c-947c-f0d7029130cc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.0326 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 0.3048 mm",
+                    "pos": {
+                        "x": 49.4208,
+                        "y": 20.414
+                    },
+                    "uuid": "5ccd8eba-ed4b-42da-9baf-2b549a263428"
+                },
+                {
+                    "description": "PTH pad 1 [/TMC_EN] of DRV1_L",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 22.0
+                    },
+                    "uuid": "640df962-8847-459f-b962-f8b5c895a3d2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1264 mm)",
+            "items": [
+                {
+                    "description": "Track [/BAT_LOAD] on F.Cu, length 26.9240 mm",
+                    "pos": {
+                        "x": 22.954,
+                        "y": 75.532
+                    },
+                    "uuid": "5b2a54de-c0d2-49ce-8bda-e3d057f2ce0c"
+                },
+                {
+                    "description": "Track [/BAT_RAW_POS] on F.Cu, length 0.2540 mm",
+                    "pos": {
+                        "x": 50.894,
+                        "y": 74.008
+                    },
+                    "uuid": "6e253225-1518-4b80-84d0-a34dc4a4e877"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}

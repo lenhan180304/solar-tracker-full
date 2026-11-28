@@ -1,0 +1,40 @@
+** Drc report for machpcb.kicad_pcb **
+** Created on 2026-10-22T13:00:42 **
+** Report includes: Errors, Warnings **
+
+** Found 6 DRC violations **
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(25.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(46.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(25.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+    @(20.2800 mm, 76.7400 mm): Segment of J_PV on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(25.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+    @(30.3200 mm, 76.7400 mm): Segment of J_PV on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(25.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+    @(20.9000 mm, 66.3400 mm): Segment of J_PV on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(25.0000 mm, 77.2000 mm): PCB text 'VCC GND SCL SDA VIN- VIN+' on F.Silkscreen
+    @(22.4000 mm, 66.3400 mm): Segment of J_PV on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
