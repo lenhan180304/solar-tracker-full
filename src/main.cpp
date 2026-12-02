@@ -473,10 +473,8 @@ float errM2 = 0.0f; // Sai lệch Trái/Phải điều khiển Motor 2 (%)
 float errM1 = 0.0f; // Sai lệch Trên/Dưới điều khiển Motor 1 (%)
 
 // Biến hiển thị tương thích Web Dashboard & Màn hình TFT
-float errorH = 0.0f;
-float errorV = 0.0f;
-int diffHorizontal = 0;
-int diffVertical = 0;
+float diffHorizontal = 0.0f;   // sai lệch trái-phải (%), = errM2, gửi lên web
+float diffVertical = 0.0f;     // sai lệch trên-dưới (%), = errM1
 
 // 3. Cấu hình đảo chiều động cơ theo cơ cấu cơ khí thực tế
 #define MOTOR1_INVERT_DIR true   // true: Đảo chiều Motor 1 (Trục Đứng) theo chiều lắp đặt cơ khí thực tế
@@ -1780,10 +1778,8 @@ void calculateTrackingErrors() {
   if (isNightMode) {
     errM2 = 0.0f;
     errM1 = 0.0f;
-    diffHorizontal = 0;
-    diffVertical = 0;
-    errorH = 0.0f;
-    errorV = 0.0f;
+    diffHorizontal = 0.0f;
+    diffVertical = 0.0f;
     return;
   }
 
@@ -1797,10 +1793,8 @@ void calculateTrackingErrors() {
   errM1 = 100.0f * (dT - dB) / sumTB; // Sai lệch Trên/Dưới điều khiển Motor 1 (%)
 
   // Đồng bộ với biến hiển thị TFT & Web Dashboard
-  diffHorizontal = (int)errM2;
-  diffVertical   = (int)errM1;
-  errorH = errM2 / 100.0f;
-  errorV = errM1 / 100.0f;
+  diffHorizontal = errM2;
+  diffVertical   = errM1;
 }
 
 void updateMotorSpeedRamp(float dt) {
@@ -3060,11 +3054,6 @@ void updateDynamicScreen() {
       }
     }
 
-    tft.setCursor(10, 124);
-    tft.setTextColor(C_CYAN, C_CARD_BG);
-    snprintf(buf, sizeof(buf), "EH:%+.2f EV:%+.2f", errorH, errorV);
-    tft.print(buf);
-
     // Tracking Status & Driver
     tft.setCursor(170, 100);
     tft.setTextColor(C_TEXT_MUTED, C_CARD_BG);
@@ -3475,10 +3464,8 @@ void sendState(uint8_t client = 255) {
   doc["avgLeft"] = avgLeft;
   doc["avgRight"] = avgRight;
   doc["avgLight"] = avgLight;
-  doc["diffH"] = diffHorizontal;
-  doc["diffV"] = diffVertical;
-  doc["errorH"] = roundf(errorH * 1000.0f) / 1000.0f;
-  doc["errorV"] = roundf(errorV * 1000.0f) / 1000.0f;
+  doc["diffH"] = roundf(diffHorizontal * 10.0f) / 10.0f;
+  doc["diffV"] = roundf(diffVertical * 10.0f) / 10.0f;
   doc["trackStatus"] = trackingStatus;
 
   doc["inaPV"] = inaPVOK;
@@ -3562,10 +3549,8 @@ void buildStateJson(String& out) {
     doc["avgLeft"] = avgLeft;
     doc["avgRight"] = avgRight;
     doc["avgLight"] = avgLight;
-    doc["diffH"] = diffHorizontal;
-  doc["diffV"] = diffVertical;
-  doc["errorH"] = roundf(errorH * 1000.0f) / 1000.0f;
-  doc["errorV"] = roundf(errorV * 1000.0f) / 1000.0f;
+    doc["diffH"] = roundf(diffHorizontal * 10.0f) / 10.0f;
+  doc["diffV"] = roundf(diffVertical * 10.0f) / 10.0f;
   doc["trackStatus"] = trackingStatus;
 
     doc["inaPV"] = inaPVOK;

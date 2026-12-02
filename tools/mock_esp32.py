@@ -72,7 +72,7 @@ def state():
         "motor1Running": running("m1"), "motor2Running": running("m2"), "driversEnabled": False, "driverStatus": "SLEEP (COOL)",
         "autoMode": S["autoMode"], "ldrTL": 2100, "ldrTR": 2300, "ldrBL": 1900, "ldrBR": 2050,
         "avgTop": 2200, "avgBottom": 1975, "avgLeft": 2000, "avgRight": 2175, "avgLight": 2087,
-        "diffH": 175, "diffV": 225, "errorH": 0.04, "errorV": 0.05, "trackStatus": "LDR LOCKED",
+        "diffH": 1.2, "diffV": -2.1, "trackStatus": "LDR LOCKED",
         "inaPV": S["inaPV"], "inaBattery": S["inaBat"], "solarEnergy": 12.34, "batteryEnergy": 3.21, "batterySOC": 82,
         "temp": 33.4, "humi": 61.0, "dhtOK": True, "offTL": 0, "offTR": -12, "offBL": 5, "offBR": 0,
         "speedLevel": S["speedLevel"], "speedText": SPEED[S["speedLevel"]], "speedPercent": 50, "speedShort": "50%",
