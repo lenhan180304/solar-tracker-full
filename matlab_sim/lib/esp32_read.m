@@ -3,9 +3,9 @@ function y = esp32_read(dt)
 %   dt: chu kỳ gọi hàm (s)
 %   y = [điện áp tấm pin; điện áp ắc quy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; kết nối]
 %   LDR là giá trị ADC 0..4095. Không đọc được thì giá trị = NaN và kết nối = 0.
-%   Địa chỉ lấy từ biến ESP32_IP trong workspace (mặc định 192.168.4.1).
+%   Địa chỉ lấy từ biến ESP32_IP trong workspace. Không đặt (hoặc 'auto') thì TỰ TÌM ESP32 trong mạng (Wi-Fi nhà hoặc SOLAR_TRACKER).
 
-persistent tWall tSim tFail          % biến giữ giá trị giữa các lần gọi
+persistent tWall tSim tFail ipAuto   % biến giữ giá trị giữa các lần gọi
 y = [NaN; NaN; NaN; NaN; NaN; NaN; 0];
 
 % 1. Chạy theo thời gian thực: 1 s mô phỏng = 1 s đồng hồ (chờ nếu mô phỏng chạy nhanh hơn)
@@ -18,11 +18,20 @@ if cho > 0.002, pause(cho); end
 if ~isempty(tFail) && toc(tFail) < 2, return, end
 
 % 3. Gửi yêu cầu tới ESP32
-ip = '192.168.4.1';
+ip = 'auto';
 try, ip = evalin('base', 'ESP32_IP'); catch, end
+autoIp = isempty(ip) || strcmpi(ip, 'auto');
+if autoIp
+    if isempty(ipAuto)
+        found = ESP32Link.discover(1.2);
+        if isempty(found), ipAuto = '192.168.4.1'; else, ipAuto = found{1}; end
+    end
+    ip = ipAuto;
+end
 try
     d = webread(['http://' ip '/api/data'], weboptions('Timeout', 0.8, 'ContentType', 'json'));
 catch
+    if autoIp, ipAuto = []; end          % lần sau tìm lại (router có thể đã cấp IP mới)
     tFail = tic; return                % không kết nối được
 end
 tFail = [];

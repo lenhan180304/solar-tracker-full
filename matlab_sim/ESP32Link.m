@@ -16,6 +16,8 @@ classdef ESP32Link < handle
         telTic = []         % tic luc nhan ban tin
         helloTic = []
         connected = false
+        httpTimeout = 1.5   % giay: thoi gian cho phan hoi HTTP khi ket noi
+        aliveSec = 3.0      % giay: khong nhan ban tin UDP qua nguong nay thi coi la mat lien lac (Wi-Fi nha hay rot goi)
     end
     methods
         function ok = connect(obj, hostport)
@@ -25,7 +27,7 @@ classdef ESP32Link < handle
             obj.base = sprintf('http://%s:%d', obj.host, obj.httpPort);
             ok = false; obj.tel = []; obj.telTic = []; obj.connected = false;
             try
-                s = jsondecode(webread([obj.base '/api/data'], weboptions('Timeout',1.5,'ContentType','text')));
+                s = jsondecode(webread([obj.base '/api/data'], weboptions('Timeout',obj.httpTimeout,'ContentType','text')));
             catch
                 return
             end
@@ -47,8 +49,20 @@ classdef ESP32Link < handle
             if isempty(obj.helloTic) || toc(obj.helloTic) > 1.0, obj.hello(); end
         end
         function a = alive(obj)
-            a = obj.connected && ~isempty(obj.telTic) && toc(obj.telTic) < 1.5;
+            a = obj.connected && ~isempty(obj.telTic) && toc(obj.telTic) < obj.aliveSec;
         end
+        function ok = reconnect(obj)
+            % Noi lai sau khi mat lien lac: thu lai dia chi cu, khong duoc thi tim lai trong mang (router co the cap IP moi)
+            ok = false;
+            if isempty(obj.host), return; end
+            old = obj.httpTimeout; obj.httpTimeout = 0.8;
+            c = onCleanup(@() obj.setTimeout(old));
+            if obj.connect(obj.host), ok = true; return; end
+            for ip = ESP32Link.discover(1.0)
+                if obj.connect(ip{1}), ok = true; return; end
+            end
+        end
+        function setTimeout(obj, v), obj.httpTimeout = v; end
         function s = state(obj)
             s = struct('m1',NaN,'m2',NaN,'r1',false,'r2',false,'au',false,'sim',false,'own','NONE','es',false,'l',[0 0 0 0],'rw',[0 0 0 0],'sat',false,'ni',false,'pw',0,'st','');
             t = obj.tel;
@@ -93,6 +107,65 @@ classdef ESP32Link < handle
         function send(obj, msg)
             if isempty(obj.udp), return; end
             try, write(obj.udp, uint8(msg), "uint8", obj.host, obj.udpPort); catch, end
+        end
+    end
+    methods (Static)
+        function ips = discover(timeoutS)
+            % Tu tim ESP32 trong mang (Wi-Fi nha hoac SOLAR_TRACKER), KHONG can biet IP: phat goi UDP 'H' (broadcast) toi cong 4210;
+            % ESP32 nao nhan duoc se day ban tin telemetry JSON ve dung may nay -> lay dia chi nguoi gui.
+            if nargin < 1, timeoutS = 1.5; end
+            ips = {};
+            try
+                u = udpport('datagram','IPV4','EnableBroadcast',true);
+            catch
+                u = udpport('datagram','IPV4');
+            end
+            cleaner = onCleanup(@() delete(u)); %#ok<NASGU>
+            targets = ESP32Link.broadcastTargets();
+            t0 = tic; lastSend = -inf; firstHit = [];
+            while toc(t0) < timeoutS
+                if toc(t0) - lastSend >= 0.4
+                    for k = 1:numel(targets)
+                        try, write(u, uint8('H'), "uint8", targets{k}, 4210); catch, end
+                    end
+                    lastSend = toc(t0);
+                end
+                n = u.NumDatagramsAvailable;
+                if n > 0
+                    d = read(u, n, "string");
+                    for q = 1:numel(d)
+                        try
+                            txt = char(d(q).Data);
+                            if ~isempty(txt) && txt(1) == '{'                      % ban tin telemetry cua ESP32
+                                ip = char(d(q).SenderAddress); ip = regexprep(ip,'^::ffff:','');
+                                if ~any(strcmp(ips, ip)), ips{end+1} = ip; end %#ok<AGROW>
+                                if isempty(firstHit), firstHit = tic; end
+                            end
+                        catch
+                        end
+                    end
+                end
+                if ~isempty(firstHit) && toc(firstHit) > 0.3, break; end           % da thay thiet bi, doi them chut cho thiet bi khac
+                pause(0.02);
+            end
+        end
+        function list = broadcastTargets()
+            % Dia chi broadcast cua TUNG card mang (Ethernet, Wi-Fi...) + 255.255.255.255 + dai AP cua ESP32 (192.168.4.255)
+            list = {'255.255.255.255', '192.168.4.255'};
+            try
+                ifs = java.net.NetworkInterface.getNetworkInterfaces();
+                while ifs.hasMoreElements()
+                    nif = ifs.nextElement();
+                    if ~nif.isUp() || nif.isLoopback(), continue; end
+                    addrs = nif.getInterfaceAddresses();
+                    for k = 0:addrs.size()-1
+                        b = addrs.get(k).getBroadcast();
+                        if ~isempty(b), list{end+1} = char(b.getHostAddress()); end %#ok<AGROW>
+                    end
+                end
+            catch
+            end
+            list = unique(list, 'stable');
         end
     end
     methods (Static, Access = private)

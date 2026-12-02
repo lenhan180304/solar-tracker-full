@@ -5,8 +5,8 @@ chạy bộ điều khiển bám nắng giống firmware và tính ra góc quay 
 Góc motor là góc do mô hình tính, mô hình **không** gửi lệnh xuống motor thật.
 
 ## Cách chạy
-1. Cho máy tính cùng mạng với ESP32: Wi-Fi `SOLAR_TRACKER` (IP `192.168.4.1`) hoặc Wi-Fi nhà (IP hiện trên màn hình TFT).
-2. Trong MATLAB mở thư mục `matlab_sim`. Nếu không dùng IP mặc định thì gõ: `ESP32_IP = '192.168.1.10';`
+1. Cho máy tính cùng mạng với ESP32: Wi-Fi nhà (router) hoặc Wi-Fi `SOLAR_TRACKER`. Máy tính vẫn vào Internet bình thường; ESP32 được **tự tìm**, không cần biết IP.
+2. Trong MATLAB mở thư mục `matlab_sim`. Mặc định tự tìm; muốn cố định IP thì gõ: `ESP32_IP = '192.168.1.5';` (hoặc `'auto'` để tự tìm lại).
 3. Mở `SolarTracker_RealTime.slx`, bấm **Run**. Xem số trên các ô Display và đồ thị Scope.
 4. Bấm **Stop**: dữ liệu nằm trong biến `du_lieu` và file `du_lieu_solar_tracker.csv` (mỗi 0,5 s một hàng).
 

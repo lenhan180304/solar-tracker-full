@@ -19,8 +19,10 @@ Chay thu ca ngay khong can giao dien: `run_headless_test` (hoac `run_headless_te
 
 ## Lien ket voi he thong that (nguon sang gia lap -> motor that quay theo)
 1. Nap firmware moi (co lenh `m1_goto` / `m2_goto`, chi LOCAL; Cloud van chi duoc +-10 do).
-2. May tinh cung mang voi ESP32 (Wi-Fi nha: `http://192.168.1.10`, hoac Wi-Fi `SOLAR_TRACKER`: `192.168.4.1`).
-3. Trong `SolarTrackerSim` nhap IP o khung "Ket noi he thong that", bam **KET NOI THUC TE**, xac nhan.
+2. May tinh cung mang voi ESP32: **Wi-Fi nha (router)** hoac Wi-Fi `SOLAR_TRACKER`. May tinh co the vua vao Internet vua noi ESP32, khong can doi sang mang `SOLAR_TRACKER`.
+3. Trong `SolarTrackerSim`, khung "Ket noi he thong that" de san che do **Tu tim ESP32**: bam **KET NOI**, MATLAB phat goi UDP broadcast (cong 4210) va lay dia chi ESP32 tra loi (khoang 1-2 s, khong can biet IP). Doi sang noi khac / doi router thi bam KET NOI lai. Co the chon `SOLAR_TRACKER (IP co dinh)` hoac `Nhap IP thu cong`.
+   - Mat lien lac > 3 s (Wi-Fi rot goi, doi IP): MATLAB tu noi lai moi 4 s (thu IP cu, roi tim lai trong mang). ESP32 van tu ve che do THAT neu mat lien lac > 10 s (an toan), khi do bat lai MO PHONG tren TFT / web.
+   - Neu khong tim thay: kiem tra router khong bat "co lap thiet bi" (AP isolation), tuong lua cho phep UDP 4210.
    - Tu dong tat AUTO cua ESP32 (neu khong, LDR that se chong lai lenh tu MATLAB).
    - Goc mo phong duoc dong bo bang goc that luc ket noi (khong nhay dot ngot).
    - Motor that chi nhan lenh khi dang dung yen va lech > 2 do; toi da ~ 3 lenh/giay.

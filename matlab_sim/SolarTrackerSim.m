@@ -28,6 +28,7 @@ appliedAz = manAz; appliedEl = manEl; idleT = 10; ignoredCnt = 0; lockOn = true;
 lastLim = [0 1]; frames = 0;
 % lien ket he thong that
 link = ESP32Link(); linked = false; devAlive = false; devSim = false; wasSim = false; realA = [NaN NaN]; isRun = [false false];
+tLost = []; tRetry = tic;   % tu noi lai khi mat lien lac
 devOwner = 'NONE'; devEs = false; devAuto = true; devSt = ''; devLdr = [0 0 0 0]; devRaw = [0 0 0 0]; devSat = false; devNight = false; lastSat = false; lnkTgt = [NaN NaN];
 tGoto = tic; tPing = tic; alt = false; lnkMsg = 'Chua ket noi (chi mo phong)';
 nightBtn = []; netPop = []; ipEdit = []; lnkBtn = []; lnkTxt = []; hSl = []; aSl = []; eSl = []; modePop = [];
@@ -78,13 +79,16 @@ uic('pushbutton',[0.41 0.05 0.17 0.18],'Reset',@(~,~)resetAll());
 uic('pushbutton',[0.60 0.05 0.29 0.18],'Nguon sang ngau nhien',@(~,~)randomSun());
 % ---------------- ket noi he thong THAT ----------------
 lp = uipanel(fig,'Units','normalized','Position',[0.60 0.01 0.39 0.125],'Title','Ket noi he thong that (Wi-Fi, khong cap)');
-netPop = uicontrol(lp,'Style','popupmenu','Units','normalized','Position',[0.02 0.52 0.29 0.38],'String',{'SOLAR_TRACKER (IP co dinh)','Mang nha / Wi-Fi khac (nhap IP)'},'FontSize',8,'Callback',@(~,~)netChoose());
-ipEdit = uicontrol(lp,'Style','edit','Units','normalized','Position',[0.32 0.52 0.17 0.38],'String','192.168.4.1','FontSize',8,'Enable','off');
+netPop = uicontrol(lp,'Style','popupmenu','Units','normalized','Position',[0.02 0.52 0.29 0.38],'String',{'Tu tim ESP32 (Wi-Fi nha / SOLAR_TRACKER)','SOLAR_TRACKER (IP co dinh)','Nhap IP thu cong'},'FontSize',8,'Callback',@(~,~)netChoose());
+ipEdit = uicontrol(lp,'Style','edit','Units','normalized','Position',[0.32 0.52 0.17 0.38],'String','tu dong','FontSize',8,'Enable','off');
 lnkBtn = uicontrol(lp,'Style','togglebutton','Units','normalized','Position',[0.50 0.52 0.48 0.38],'String','KET NOI','FontSize',9,'FontWeight','bold','Callback',@(s,~)toggleLink(s));
 uicontrol(lp,'Style','pushbutton','Units','normalized','Position',[0.02 0.05 0.22 0.38],'String','DUNG MOTOR','FontSize',8,'FontWeight','bold','ForegroundColor',[.8 0 0],'Callback',@(~,~)emergencyStop());
 uicontrol(lp,'Style','pushbutton','Units','normalized','Position',[0.26 0.05 0.24 0.38],'String','CAN BANG SANG','FontSize',8,'FontWeight','bold','Callback',@(~,~)calBalance());
 lnkTxt = uicontrol(lp,'Style','text','Units','normalized','Position',[0.52 0.02 0.47 0.42],'String',lnkMsg,'HorizontalAlignment','left','FontSize',8);
-if ~isempty(o.AutoLink), set(ipEdit,'String',o.AutoLink); if ~strcmp(o.AutoLink,'192.168.4.1'), set(netPop,'Value',2); set(ipEdit,'Enable','on'); end, if doLink(true), set(lnkBtn,'Value',1); end, end
+if ~isempty(o.AutoLink)
+    if strcmpi(o.AutoLink,'auto'), set(netPop,'Value',1); else, set(ipEdit,'String',o.AutoLink); set(netPop,'Value',3); set(ipEdit,'Enable','on'); end
+    if doLink(true), set(lnkBtn,'Value',1); end
+end
 set(fig,'WindowButtonDownFcn',@(~,~)mouseDown(),'WindowButtonMotionFcn',@(~,~)mouseMove(),'WindowButtonUpFcn',@(~,~)mouseUp());
 
 % ---------------- vong lap ----------------
@@ -392,10 +396,10 @@ end
         end
     end
     function netChoose()
-        if get(netPop,'Value') == 1
-            set(ipEdit,'String','192.168.4.1','Enable','off');      % AP cua thiet bi: IP luon co dinh, khong can cau hinh
-        else
-            set(ipEdit,'Enable','on');                               % mang nha: nhap IP thiet bi (xem tren trang Setting / TFT)
+        switch get(netPop,'Value')
+            case 1, set(ipEdit,'String','tu dong','Enable','off');          % tu tim bang UDP broadcast: khong can biet IP
+            case 2, set(ipEdit,'String','192.168.4.1','Enable','off');      % AP cua thiet bi: IP luon co dinh
+            otherwise, set(ipEdit,'Enable','on'); if strcmp(get(ipEdit,'String'),'tu dong'), set(ipEdit,'String',getpref('SolarTracker','lastIp','192.168.1.10')); end
         end
     end
     function ok = doLink(on)
@@ -404,8 +408,22 @@ end
             link.close(); linked = false; devAlive = false; devSim = false; wasSim = false;
             setLnk('Da ngat lien ket. Neu thiet bi dang o MO PHONG thi da duoc tra ve che do THAT.'); return
         end
-        if ~link.connect(get(ipEdit,'String'))
-            setLnk('KHONG ket noi duoc ESP32 - hay noi Wi-Fi SOLAR_TRACKER tren may tinh (hoac kiem tra IP mang nha)'); return
+        cand = {};
+        if get(netPop,'Value') == 1
+            setLnk('Dang tim ESP32 trong mang (UDP broadcast)...'); drawnow;
+            cand = ESP32Link.discover(1.5);
+            cand = [cand, {getpref('SolarTracker','lastIp','')}, {'192.168.4.1'}];
+            cand = cand(~cellfun(@isempty,cand));
+        else
+            cand = {get(ipEdit,'String')};
+        end
+        okc = false;
+        for ci = 1:numel(cand)
+            if link.connect(cand{ci}), okc = true; set(ipEdit,'String',cand{ci}); setpref('SolarTracker','lastIp',cand{ci}); break; end
+        end
+        if ~okc
+            setLnk('KHONG tim thay ESP32. Kiem tra: may tinh va ESP32 cung Wi-Fi (router khong bat co lap thiet bi), hoac chon Nhap IP / noi mang SOLAR_TRACKER');
+            return
         end
         linked = true; devAlive = true; wasSim = false; tGoto = tic; tPing = tic;
         setLnk('Da ket noi. Thiet bi dang o che do THAT (chi giam sat). Bat MO PHONG bang nut SIM tren TFT hoac cong tac tren web.');
@@ -414,7 +432,18 @@ end
     function linkTick()
         link.poll();
         devAlive = link.alive();
-        if ~devAlive, wasSim = false; return; end
+        if ~devAlive                                          % mat lien lac (Wi-Fi nha rot goi / doi IP): tu noi lai, khong can bam lai KET NOI
+            wasSim = false;
+            if isempty(tLost), tLost = tic; end
+            if toc(tLost) > 3 && toc(tRetry) > 4
+                tRetry = tic; setLnk(sprintf('Mat lien lac %.0f s - dang tu noi lai...', toc(tLost))); drawnow limitrate;
+                if link.reconnect()
+                    tLost = []; setLnk('Da noi lai. Thiet bi dang o che do THAT; neu da tu thoat MO PHONG thi bat lai bang nut SIM tren TFT / web.');
+                end
+            end
+            return
+        end
+        tLost = [];
         dv = link.state();
         realA = [dv.m1 dv.m2]; isRun = [dv.r1 dv.r2]; devOwner = dv.own; devEs = dv.es; devAuto = dv.au; devSt = dv.st; devLdr = dv.l; devRaw = dv.rw; devSat = dv.sat; devNight = dv.ni; devSim = dv.sim;
         tg = [P.real.m1Offset + P.real.m1Sign*S.m1, P.real.m2Offset + P.real.m2Sign*S.m2];
