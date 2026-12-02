@@ -28,7 +28,7 @@ P.spd2 = (360/P.stepDeg*P.micro)/360*P.gear2;   % 16.36 buoc/do
 % ---- Gioi han hanh trinh ----
 % M1: 20..160 do (tong 140 do, bot 20 do moi dau so voi 0..180 cu) - giong firmware MOTOR1_MIN/MAX_ANGLE
 P.min1 = 20; P.max1 = 160; P.min2 = 0; P.max2 = 180;
-P.autoMin1 = 20; P.autoMax1 = 160; P.autoMin2 = 20; P.autoMax2 = 160;
+P.autoMin1 = 20; P.autoMax1 = 160; P.autoMin2 = 0; P.autoMax2 = 180;   % M2 (xoay) chay tu dong tron 0..180 do; chi M1 gioi han 20..160
 P.slow1 = 10; P.slow2 = 10;
 % ---- Nguong dieu khien (giu nguyen firmware) ----
 P.hystCoarseEnter = 22; P.hystCoarseExit = 18; P.hystFineEnter = 5; P.hystHoldEnter = 3; P.holdThresh = 3;

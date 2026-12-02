@@ -520,11 +520,19 @@ volatile bool m2Homing = false;     // đang dò gốc: chặn mọi lệnh M2 k
 bool m2Homed = false;               // góc M2 đã khớp công tắc (dò gốc đạt)
 float m2HomeSpan = NAN;             // góc gốc lấy từ công tắc vừa chạm (0 = CT1, 180 = CT2)
 char m2HomeMsg[72] = "CHUA DO GOC";
+// Khởi động: CHỈ dò gốc khi thật sự mất nguồn, và chờ 30 s cho nguồn ổn định rồi mới quay (chống vòng lặp reset -> dò gốc -> reset)
+const unsigned long HOME_BOOT_HOLD_MS = 30000UL;   // chờ sau khi bật nguồn
+const uint32_t HOME_SHORT_OFF_S = 30;              // mất nguồn ngắn hơn 30 s (biết nhờ giờ NTP) thì bỏ qua dò gốc
+const uint32_t HOME_MAX_BOOT_TRIES = 2;            // tự dò gốc tối đa 2 lần liền mà không xong thì ngừng, chờ người bấm nút
+bool homeBootPending = false;
+unsigned long homeBootHoldUntil = 0;
+uint8_t bootReason = 0;
+uint32_t bootCountTotal = 0;
 const float HOME_MAX_TRAVEL  = 200.0f;  // quay quá 200° vẫn không chạm công tắc -> lỗi
 const float HOME_FAST_HZ     = 150.0f;  // ~9°/s
 const unsigned long HOME_TIMEOUT_MS = 120000UL;
-const float AUTO_MIN_M2 = 20.0f;  // Giới hạn quay ngang tối thiểu
-const float AUTO_MAX_M2 = 160.0f; // Giới hạn quay ngang tối đa
+const float AUTO_MIN_M2 = 0.0f;   // M2 (trục xoay) quay tự động trọn 0°..180° (chỉ M1 bị giới hạn 20°..160°)
+const float AUTO_MAX_M2 = 180.0f;
 
 // 4. Ngưỡng điều khiển quang học Giai đoạn 1 & Vùng trễ (Hysteresis)
 const float COARSE_THRESH     = 20.0f; // |E| > 20%: Coarse Tracking (di chuyển nhanh)
@@ -1007,6 +1015,8 @@ bool m2HomeStart(const char* who, bool forceCt1 = false, bool park = false) {
   stopMotor2();
   m2Homing = true; m2Homed = false; m2HomeSpan = NAN;
   homeT0 = millis();
+  prefs.putBool("m2HomeOk", false);                   // đang dò: nếu reset giữa chừng thì lần khởi động sau biết chưa xong
+  if (!strcmp(who, "khoi dong")) prefs.putUInt("homeTry", prefs.getUInt("homeTry", 0) + 1);
   homeIsPark = park;
   homeTargetDeg = park ? NIGHT_PARK_DEG : 90.0f;
   Serial.printf("[DO GOC M2] Bat dau (%s). Goc da luu %.1f, CT1=%d CT2=%d\n", who, motor2Angle, ct1Hit, ct2Hit);
@@ -1047,6 +1057,31 @@ void m2HomeTick() {
     m2RehomePending = false;
     m2HomeStart("het che do dem", true, false);
     return;
+  }
+  if (homeBootPending && !m2Homing) {                                      // vừa bật nguồn: chờ nguồn ổn định rồi mới quyết định
+    time_t nowS = time(nullptr);
+    if (nowS > 1700000000) {                                               // đã có giờ NTP: biết mất nguồn bao lâu
+      uint32_t last = prefs.getUInt("lastAlive", 0);
+      long off = (long)nowS - (long)last - (long)(millis() / 1000);
+      if (last > 1700000000 && off >= 0 && off < (long)HOME_SHORT_OFF_S && prefs.getBool("m2HomeOk", false)) {
+        homeBootPending = false;
+        m2Homed = true; m2HomeState = HM_IDLE;
+        snprintf(m2HomeMsg, sizeof(m2HomeMsg), "BO QUA DO GOC (MAT NGUON %ld GIAY < 30)", off);
+        Serial.printf("[DO GOC M2] %s -> dung goc da luu %.1f\n", m2HomeMsg, motor2Angle);
+        screenNeedsRedraw = true;
+        return;
+      }
+    }
+    if (millis() >= homeBootHoldUntil && !isEmergencyStop) {
+      homeBootPending = false;
+      m2HomeState = HM_WAIT;
+      Serial.println(F("[DO GOC M2] Het 30 s cho nguon on dinh -> bat dau do goc"));
+    } else {
+      long left = (long)(homeBootHoldUntil - millis()) / 1000;
+      if (left < 0) left = 0;
+      snprintf(m2HomeMsg, sizeof(m2HomeMsg), "CHO %ld GIAY ROI DO GOC", left);
+      return;
+    }
   }
   if (m2HomeState == HM_WAIT && !isEmergencyStop && !m2Homing) {          // khởi động / vừa nhả E-STOP
     if (!pcfOK && millis() - lastRetry < 1000) return;
@@ -1101,6 +1136,7 @@ void m2HomeTick() {
         m2Homing = false; m2Homed = true; m2HomeState = HM_DONE;
         autoMode = homePrevAuto;
         prefs.putFloat("m2Angle", motor2Angle);
+        prefs.putBool("m2HomeOk", true); prefs.putUInt("homeTry", 0);
         if (homeIsPark) {
           nightM2Parked = true;
           snprintf(m2HomeMsg, sizeof(m2HomeMsg), "OK DEM: CHAM CT1 -> BAT RA M2 = %.0f DO", homeTargetDeg);
@@ -3471,7 +3507,7 @@ void sendState(uint8_t client = 255) {
   doc["fanState"] = fanRelayState;
   doc["fanMode"] = fanMode;
   doc["nightForce"] = (nightMode == 1); doc["nightMode"] = nightMode; doc["isNight"] = isNightMode;
-  doc["touchN"] = touchLogCount; doc["touchBad"] = touchRejectCount; { JsonArray tr = doc["touchRaw"].to<JsonArray>(); for (int i = 0; i < 5; i++) tr.add(touchRaw[i]); } doc["touchStuck"] = touchStuckCount; doc["pcfOK"] = pcfOK; doc["ct1"] = (bool)ct1Hit; doc["ct2"] = (bool)ct2Hit; doc["m2Homing"] = (bool)m2Homing; doc["m2Homed"] = m2Homed; doc["m2HomeMsg"] = m2HomeMsg;
+  doc["touchN"] = touchLogCount; doc["touchBad"] = touchRejectCount; { JsonArray tr = doc["touchRaw"].to<JsonArray>(); for (int i = 0; i < 5; i++) tr.add(touchRaw[i]); } doc["touchStuck"] = touchStuckCount; doc["rstWhy"] = bootReason; doc["bootN"] = bootCountTotal; doc["pcfOK"] = pcfOK; doc["ct1"] = (bool)ct1Hit; doc["ct2"] = (bool)ct2Hit; doc["m2Homing"] = (bool)m2Homing; doc["m2Homed"] = m2Homed; doc["m2HomeMsg"] = m2HomeMsg;
   if (!isnan(m2HomeSpan)) doc["m2HomeSpan"] = roundf(m2HomeSpan * 10.0f) / 10.0f;
   doc["outTemp"] = outTemp; doc["outHumi"] = outHumi; doc["wxOK"] = wxOK; doc["wxMsg"] = wxMsg;
   { char b1[8], b2[8]; doc["sunrise"] = hhmm(sunriseMin, b1); doc["sunset"] = hhmm(sunsetMin, b2); }
@@ -3561,7 +3597,7 @@ void buildStateJson(String& out) {
     doc["fanState"] = fanRelayState;
     doc["fanMode"] = fanMode;
     doc["nightForce"] = (nightMode == 1); doc["nightMode"] = nightMode; doc["isNight"] = isNightMode;
-    doc["touchN"] = touchLogCount; doc["touchBad"] = touchRejectCount; { JsonArray tr = doc["touchRaw"].to<JsonArray>(); for (int i = 0; i < 5; i++) tr.add(touchRaw[i]); } doc["touchStuck"] = touchStuckCount; doc["pcfOK"] = pcfOK; doc["ct1"] = (bool)ct1Hit; doc["ct2"] = (bool)ct2Hit; doc["m2Homing"] = (bool)m2Homing; doc["m2Homed"] = m2Homed; doc["m2HomeMsg"] = m2HomeMsg;
+    doc["touchN"] = touchLogCount; doc["touchBad"] = touchRejectCount; { JsonArray tr = doc["touchRaw"].to<JsonArray>(); for (int i = 0; i < 5; i++) tr.add(touchRaw[i]); } doc["touchStuck"] = touchStuckCount; doc["rstWhy"] = bootReason; doc["bootN"] = bootCountTotal; doc["pcfOK"] = pcfOK; doc["ct1"] = (bool)ct1Hit; doc["ct2"] = (bool)ct2Hit; doc["m2Homing"] = (bool)m2Homing; doc["m2Homed"] = m2Homed; doc["m2HomeMsg"] = m2HomeMsg;
     if (!isnan(m2HomeSpan)) doc["m2HomeSpan"] = roundf(m2HomeSpan * 10.0f) / 10.0f;
     doc["outTemp"] = outTemp; doc["outHumi"] = outHumi; doc["wxOK"] = wxOK; doc["wxMsg"] = wxMsg;
     { char b1[8], b2[8]; doc["sunrise"] = hhmm(sunriseMin, b1); doc["sunset"] = hhmm(sunsetMin, b2); }
@@ -3958,7 +3994,36 @@ void setup() {
   } else {
     Serial.println(F(">>> [CT] PCF8574T 0x20 KHONG TIM THAY -> khong do goc duoc, M2 dung goc da luu"));
   }
-  m2HomeState = HM_WAIT;
+  {   // Lý do reset + chính sách dò gốc lúc khởi động
+    esp_reset_reason_t rr = esp_reset_reason();
+    bootReason = (uint8_t)rr;
+    const char* rn = rr == ESP_RST_POWERON ? "MAT NGUON (POWERON)" : rr == ESP_RST_EXT ? "CHAN EN (NHIEU/NUT RESET)" : rr == ESP_RST_SW ? "RESET MEM" :
+                     rr == ESP_RST_PANIC ? "LOI CHUONG TRINH (PANIC)" : rr == ESP_RST_INT_WDT ? "WATCHDOG NGAT" : rr == ESP_RST_TASK_WDT ? "WATCHDOG TASK" :
+                     rr == ESP_RST_WDT ? "WATCHDOG" : rr == ESP_RST_BROWNOUT ? "SUT AP (BROWNOUT)" : rr == ESP_RST_DEEPSLEEP ? "DEEP SLEEP" : "KHAC";
+    bootCountTotal = prefs.getUInt("bootN", 0) + 1;
+    prefs.putUInt("bootN", bootCountTotal);
+    prefs.putUChar("rstWhy", (uint8_t)rr);
+    bool homedOk = prefs.getBool("m2HomeOk", false);
+    uint32_t tries = prefs.getUInt("homeTry", 0);
+    Serial.printf(">>> [BOOT] Lan khoi dong thu %lu, ly do: %s (ma %d), m2HomeOk=%d, so lan tu do goc lien tiep=%lu\r\n", (unsigned long)bootCountTotal, rn, (int)rr, homedOk, (unsigned long)tries);
+    if (rr == ESP_RST_POWERON || !homedOk) {
+      if (tries >= HOME_MAX_BOOT_TRIES) {
+        m2HomeState = HM_FAIL; m2Homed = false;
+        snprintf(m2HomeMsg, sizeof(m2HomeMsg), "DA TU DO GOC %lu LAN KHONG XONG - BAM DO GOC", (unsigned long)tries);
+        Serial.printf(">>> [BOOT] %s\r\n", m2HomeMsg);
+      } else {
+        homeBootPending = true;
+        homeBootHoldUntil = millis() + HOME_BOOT_HOLD_MS;
+        m2HomeState = HM_IDLE;
+        snprintf(m2HomeMsg, sizeof(m2HomeMsg), "CHO 30 GIAY ROI DO GOC");
+        Serial.println(F(">>> [BOOT] Mat nguon -> cho 30 s cho nguon on dinh roi do goc M2"));
+      }
+    } else {                                              // reset do nhiễu / watchdog / nút reset: góc đã lưu (cập nhật mỗi 5 s) vẫn đúng
+      m2HomeState = HM_IDLE; m2Homed = true;
+      snprintf(m2HomeMsg, sizeof(m2HomeMsg), "BO QUA DO GOC (%s)", rn);
+      Serial.printf(">>> [BOOT] %s -> giu goc da luu M2 = %.1f\r\n", m2HomeMsg, motor2Angle);
+    }
+  }
 
   // INA219 #1 PV
   inaPVOK = inaPV.begin();
@@ -4920,6 +4985,7 @@ void loop() {
     }
     prefs.putFloat("pvWh", solarEnergyWh);
     prefs.putFloat("batWh", batteryEnergyWh);
+    { time_t ts = time(nullptr); if (ts > 1700000000) prefs.putUInt("lastAlive", (uint32_t)ts); }   // mốc "còn sống" để biết lần mất nguồn dài bao lâu
   }
 
   // Đọc cảm biến INA219 và gửi WebSocket

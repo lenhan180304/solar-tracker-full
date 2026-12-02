@@ -14,8 +14,8 @@ TP.stepsPerDeg = buocMoiVong/360*[51.0; 3.682];  % số bước để trục ra 
 TP.angleStart = [90; 90];    % góc lúc bắt đầu (ESP32 khởi động ở 90, 90)
 TP.angleMin   = [0; 0];      % giới hạn cơ khí
 TP.angleMax   = [180; 180];
-TP.autoMin    = [15; 20];    % giới hạn khi bám nắng tự động
-TP.autoMax    = [165; 160];
+TP.autoMin    = [20; 0];     % giới hạn khi bám nắng tự động: M1 20°..160°, M2 0°..180° (giống firmware)
+TP.autoMax    = [160; 180];
 TP.slowZone   = [10; 10];    % cách giới hạn tự động bao nhiêu độ thì chạy chậm lại
 
 % ---- Tốc độ motor (tần số xung STEP, Hz = bước/giây) ----
