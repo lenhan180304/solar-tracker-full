@@ -10,6 +10,10 @@ Chay thu ca ngay khong can giao dien: `run_headless_test` (hoac `run_headless_te
 | `sun_position.m`, `sun_from_azel.m` | Gia lap mat troi theo gio/ngay/vi do hoac Az/El thu cong |
 | `panel_axes.m`, `ideal_angles.m` | Hinh hoc: phap tuyen tam pin tu (M1, M2); goc ly tuong de so sanh |
 | `SolarTrackerSim.m` | Giao dien 3D + do thi |
+| `ESP32Link.m` | Lien ket MATLAB <-> ESP32 qua Wi-Fi: tu tim thiet bi, doc telemetry, gui lenh quay, tu noi lai |
+| `tracker_init.m` | Trang thai ban dau cua bo dieu khien |
+| `run_headless_test.m` | Chay thu ca ngay khong giao dien (script chay tay) |
+| `compare_mppt.m` | So sanh P&O lien tuc va P&O do thua (script chay tay) |
 
 ## Gia thiet can doi chieu voi he thong that (sua trong `tracker_params.m`)
 1. `az0 = 90`: khi M2 = 0 tam pin huong **Dong**; M2 tang = quay theo chieu kim dong ho. Dat lai theo huong thuc te cua khung.

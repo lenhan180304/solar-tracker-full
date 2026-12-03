@@ -1,3 +1,9 @@
+% FILE: tracker_init.m  -  TRANG THAI BAN DAU cua bo dieu khien
+%
+%   Tao struct S (goc, tan so STEP, bo loc LDR, bien MPPT...) giong cac bien toan cuc trong firmware.
+%
+%   Duoc dung boi: SolarTrackerSim, run_headless_test, compare_mppt
+% ============================================================================
 function S = tracker_init(~, m1, m2)
 % Trang thai ban dau cua bo dieu khien (giong cac bien toan cuc trong firmware)
 S.m1 = m1; S.m2 = m2;

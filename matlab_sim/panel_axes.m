@@ -1,3 +1,9 @@
+% FILE: panel_axes.m  -  HINH HOC tam pin
+%
+%   Tu goc (M1, M2) tinh phap tuyen va cac truc cua tam pin trong he toa do the gioi (x=Dong, y=Bac, z=Len).
+%
+%   Duoc dung boi: SolarTrackerSim, tracker_step
+% ============================================================================
 function [n,uR,uT,h,t] = panel_axes(m1, m2, P)
 % Truc cua tam pin trong he toa do the gioi (x=Dong, y=Bac, z=Len).
 % M1: P.m1Zero (=90) = tam nam ngang; M1 = 0 = dung thang huong ve huong h; M1 = 180 = dung thang huong nguoc lai.

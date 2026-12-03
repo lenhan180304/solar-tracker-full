@@ -1,3 +1,10 @@
+% FILE: compare_mppt.m  -  SO SANH 2 PHUONG AN MPPT
+%
+%   Script chay tay: P&O lien tuc (classic) va P&O do thua (probe) trong 20 phut; in so lan xoay, quang duong xoay,
+%   dien nang, do lech. Chay:  compare_mppt
+%
+%   Duoc dung boi: khong ai (chay tay)
+% ============================================================================
 function compare_mppt()
 % So sanh MPPT cu (classic: 0.5 do moi 0.35 s) va MPPT moi (probe: do thua, giu lau) o THOI GIAN THUC (mat troi dich 15 do/gio).
 % Bat dau o gan huong mat troi luc 10:30, chay 20 phut, do: so lan xoay, quang duong xoay, dien nang, do lech trung binh.

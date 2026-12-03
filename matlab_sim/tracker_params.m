@@ -1,3 +1,10 @@
+% FILE: tracker_params.m  -  TOAN BO THONG SO cua mo phong
+%
+%   Vi do, kich thuoc co khi, quy uoc goc, ty so truyen, gioi han hanh trinh M1/M2, nguong COARSE/FINE/HOLD, MPPT,
+%   thong so noi voi he thong that. Sua thong so mo phong o DAY (giu khop voi firmware src/main.cpp).
+%
+%   Duoc dung boi: SolarTrackerSim, tracker_step, run_headless_test, compare_mppt
+% ============================================================================
 function P = tracker_params()
 % Thong so he thong Solar Tracker (lay tu firmware src/main.cpp + do thuc te).
 % ---- Vi tri / thoi gian ----

@@ -1,3 +1,11 @@
+% FILE: SolarTrackerSim.m  -  CHUONG TRINH CHINH cua mo phong MATLAB
+%
+%   Giao dien 3D + do thi mo phong he thong bam nang 2 truc: mat troi ao (theo ngay / Az-El / chuot),
+%   bo dieu khien tam pin giong firmware, va (tuy chon) lien ket voi he thong THAT qua Wi-Fi.
+%   Chay:  SolarTrackerSim   (xem them README_SolarTrackerSim.md)
+%
+%   Duoc dung boi: tracker_params, tracker_init, tracker_step, sun_position, sun_from_azel, panel_axes, ideal_angles, ESP32Link
+% ============================================================================
 function SolarTrackerSim(varargin)
 % SolarTrackerSim - Mo phong 3D he thong Solar Tracker 2 truc (ESP32) tren MATLAB, dong bo voi he thong that.
 %   Che do MAT TROI: theo ngay (tu chay) | Az/El (thanh truot) | CHUOT (bam/keo trong hinh 3D).
@@ -42,7 +50,7 @@ fig = figure('Name','Solar Tracker Sim','NumberTitle','off','Color','w','Positio
     'Visible',onoff(~headless),'CloseRequestFcn',@(~,~)closeReq());
 set(fig,'GraphicsSmoothing','off');
 ax = axes('Parent',fig,'Position',[0.02 0.375 0.52 0.595],'SortMethod','childorder','Clipping','off'); hold(ax,'on'); daspect(ax,[1 1 1]); grid(ax,'on');
-xlabel(ax,'Dong (E)'); ylabel(ax,'Bac (N)'); zlabel(ax,'Len'); view(ax,[-38 24]);
+zlabel(ax,'Len'); view(ax,[-38 24]);   % bo nhan truc Dong/Bac: da co nhan la ban N/E/S/W tren mat dat
 xlim(ax,[-0.9 0.9]); ylim(ax,[-0.9 0.9]); zlim(ax,[0 1.2]);
 title(ax,'Solar Tracker - mo hinh AO (dac) va mo hinh THAT (ban trong suot, cam)');
 drawScene();

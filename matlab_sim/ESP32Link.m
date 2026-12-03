@@ -1,3 +1,10 @@
+% FILE: ESP32Link.m  -  LIEN KET MATLAB <-> ESP32 qua Wi-Fi
+%
+%   Tu tim ESP32 trong mang (UDP broadcast), doc telemetry UDP ~10 lan/giay, gui lenh quay M1/M2 (goto), dung motor,
+%   thoat che do mo phong, tu noi lai khi mat lien lac. Khong can cap USB.
+%
+%   Duoc dung boi: SolarTrackerSim.m, lib/esp32_read.m
+% ============================================================================
 classdef ESP32Link < handle
 % ESP32Link - lien ket MATLAB <-> ESP32 qua Wi-Fi noi bo (UDP, khong chan giao dien, khong cap USB)
 %   l = ESP32Link();  l.connect('192.168.1.10');     % hoac '127.0.0.1:8099' (tools/mock_esp32.py)

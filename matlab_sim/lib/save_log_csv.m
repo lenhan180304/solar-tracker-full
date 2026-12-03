@@ -1,3 +1,9 @@
+% FILE: save_log_csv.m  -  GHI DU LIEU RA CSV
+%
+%   Luu bien du_lieu cua khoi "Ghi du lieu" ra file du_lieu_solar_tracker.csv khi bam Stop trong Simulink.
+%
+%   Duoc dung boi: mo hinh SolarTracker_RealTime.slx (qua build_tracker_model)
+% ============================================================================
 function save_log_csv(du_lieu)
 % Lưu dữ liệu đã ghi ra file du_lieu_solar_tracker.csv (tự gọi khi bấm Stop).
 %   du_lieu: biến do khối "Ghi dữ liệu" tạo ra (Structure With Time)

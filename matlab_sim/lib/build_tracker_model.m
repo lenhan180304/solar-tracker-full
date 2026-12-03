@@ -1,3 +1,9 @@
+% FILE: build_tracker_model.m  -  DUNG LAI file SolarTracker_RealTime.slx
+%
+%   Script/ham tao mo hinh Simulink tu dau bang code (chi can chay khi muon tao lai file .slx).
+%
+%   Duoc dung boi: khong ai (chay tay)
+% ============================================================================
 function build_tracker_model()
 % Dựng lại file SolarTracker_RealTime.slx từ đầu (chỉ cần chạy khi muốn tạo lại mô hình).
 % Mô hình: đọc số liệu thật từ ESP32 -> bộ điều khiển bám nắng -> góc 2 motor, có hiển thị và ghi dữ liệu.
@@ -8,9 +14,9 @@ file = fullfile(root, [mdl '.slx']);
 if bdIsLoaded(mdl), close_system(mdl, 0); end
 if exist(file, 'file'), delete(file); end
 
-% Lệnh chạy khi mở / bắt đầu mô hình: thêm lib/ vào path, nạp thông số TP, đặt IP mặc định
+% Lệnh chạy khi mở / bắt đầu mô hình: thêm lib/ vào path, nạp thông số TP, đặt IP mặc định (auto)
 init = ['p = fileparts(which(''' mdl '.slx'')); if isempty(p), p = pwd; end; addpath(fullfile(p, ''lib'')); clear p; ' ...
-        'TP = tracker_config(); if ~exist(''ESP32_IP'', ''var''), ESP32_IP = ''192.168.4.1''; end'];
+        'TP = tracker_config(); if ~exist(''ESP32_IP'', ''var'') || strcmp(ESP32_IP, ''192.168.4.1''), ESP32_IP = ''auto''; end'];   % auto = tu tim ESP32 (Wi-Fi nha hoac SOLAR_TRACKER)
 evalin('base', init);
 
 % ---- Tạo mô hình, bước tính cố định 0.05 s, chạy đến khi bấm Stop ----
@@ -22,7 +28,7 @@ set_param(mdl, 'SolverType', 'Fixed-step', 'Solver', 'FixedStepDiscrete', 'Fixed
     'ReturnWorkspaceOutputs', 'off', 'SaveTime', 'off', 'SaveOutput', 'off');
 
 note(mdl, 'SOLAR TRACKER – ĐỌC DỮ LIỆU THẬT TỪ ESP32 → GÓC QUAY MOTOR', [20 15], 15, true);
-note(mdl, sprintf(['Địa chỉ ESP32: biến ESP32_IP (mặc định 192.168.4.1 – Wi-Fi SOLAR_TRACKER). Chạy theo thời gian thực, bấm Stop để dừng.\n' ...
+note(mdl, sprintf(['Địa chỉ ESP32: biến ESP32_IP (mặc định ''auto'' = tự tìm trong mạng Wi-Fi nhà hoặc SOLAR_TRACKER). Chạy theo thời gian thực, bấm Stop để dừng.\n' ...
     'Dữ liệu lưu vào workspace (du_lieu) và file du_lieu_solar_tracker.csv khi dừng. NaN = mất kết nối hoặc ESP32 không có cảm biến INA219.']), [20 42], 10, false);
 
 % =====================================================================
@@ -34,9 +40,9 @@ zone(mdl, '1. ĐỌC ESP32 → BỘ ĐIỀU KHIỂN → MOTOR', [20 100 1290 345
 mfn(mdl, 'Đọc dữ liệu ESP32 (Wi-Fi)', [40 170 220 250], ...
   {'function du_lieu = f(TP)', ...
    '% Đọc ESP32 qua Wi-Fi mỗi 0.5 s.', ...
-   '% du_lieu = [V_pv; V_acquy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; ket_noi]', ...
+   '% du_lieu = [V_pv; V_acquy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; ket_noi; P_pv; P_acquy]   (LDR đã hiệu chuẩn 0..1000)', ...
    'coder.extrinsic(''esp32_read'');   % hàm MATLAB thường (dùng webread), chạy ngoài Simulink', ...
-   'du_lieu = zeros(7, 1);            % khai báo kích thước đầu ra', ...
+   'du_lieu = zeros(9, 1);            % khai báo kích thước đầu ra', ...
    'du_lieu = esp32_read(TP.readDt);'}, 'TP.readDt', ...
   'Đọc điện áp tấm pin, ắc quy và 4 LDR từ ESP32 (HTTP /api/data).');
 
@@ -83,16 +89,18 @@ ln(mdl, 'Motor M1 (nghiêng), M2 (xoay ngang)/1', 'Góc M1, M2 (°)/1');
 zone(mdl, '2. HIỂN THỊ SỐ LIỆU', [20 370 420 950]);
 fromB(mdl, 'du_lieu', 'du_lieu_hien_thi', [40 580 100 600]);
 % Tách vector 7 phần tử thành: V_pv | V_acquy | 4 LDR | kết nối
-blk(mdl, 'simulink/Signal Routing/Demux', 'Tách 1', [140 390 145 790], 'Outputs', '[1 1 4 1]', 'ShowName', 'off');
+blk(mdl, 'simulink/Signal Routing/Demux', 'Tách 1', [140 390 145 790], 'Outputs', '[1 1 4 1 1 1]', 'ShowName', 'off');
 ln(mdl, 'du_lieu_hien_thi/1', 'Tách 1/1');
 blk(mdl, 'simulink/Sinks/Display', 'Điện áp tấm pin (V)', [220 425 330 455]);
 blk(mdl, 'simulink/Sinks/Display', 'Điện áp ắc quy (V)', [220 525 330 555]);
-blk(mdl, 'simulink/Sinks/Display', 'LDR TL, TR, BL, BR (0-4095)', [220 590 330 690]);
+blk(mdl, 'simulink/Sinks/Display', 'LDR TL, TR, BL, BR (hiệu chuẩn 0-1000)', [220 590 330 690]);
 blk(mdl, 'simulink/Sinks/Display', 'Kết nối ESP32 (1 = OK)', [220 725 330 755]);
 ln(mdl, 'Tách 1/1', 'Điện áp tấm pin (V)/1');
 ln(mdl, 'Tách 1/2', 'Điện áp ắc quy (V)/1');
-ln(mdl, 'Tách 1/3', 'LDR TL, TR, BL, BR (0-4095)/1');
+ln(mdl, 'Tách 1/3', 'LDR TL, TR, BL, BR (hiệu chuẩn 0-1000)/1');
 ln(mdl, 'Tách 1/4', 'Kết nối ESP32 (1 = OK)/1');
+blk(mdl, 'simulink/Sinks/Terminator', 'Bỏ qua 1', [230 770 250 790], 'ShowName', 'off'); ln(mdl, 'Tách 1/5', 'Bỏ qua 1/1');   % công suất chỉ vẽ ở vùng 3
+blk(mdl, 'simulink/Sinks/Terminator', 'Bỏ qua 2', [260 770 280 790], 'ShowName', 'off'); ln(mdl, 'Tách 1/6', 'Bỏ qua 2/1');
 fromB(mdl, 'che_do', 'che_do_hien_thi', [40 815 100 835]);
 blk(mdl, 'simulink/Sinks/Display', 'Chế độ (1 bám nắng, 3 về gốc, 4 đêm)', [220 810 330 840]);
 ln(mdl, 'che_do_hien_thi/1', 'Chế độ (1 bám nắng, 3 về gốc, 4 đêm)/1');
@@ -103,26 +111,49 @@ ln(mdl, 'sai_lech_hien_thi/1', 'Sai lệch trên-dưới, trái-phải (%)/1');
 % =====================================================================
 % VÙNG 3: đồ thị và ghi dữ liệu
 % =====================================================================
-zone(mdl, '3. ĐỒ THỊ VÀ GHI DỮ LIỆU', [450 370 1000 950]);
+zone(mdl, '3. ĐỒ THỊ VÀ GHI DỮ LIỆU', [450 370 1290 950]);
 fromB(mdl, 'du_lieu', 'du_lieu_do_thi', [480 580 540 600]);
-blk(mdl, 'simulink/Signal Routing/Demux', 'Tách 2', [580 390 585 790], 'Outputs', '[1 1 4 1]', 'ShowName', 'off');
+blk(mdl, 'simulink/Signal Routing/Demux', 'Tách 2', [580 390 585 790], 'Outputs', '[1 1 4 1 1 1]', 'ShowName', 'off');
 ln(mdl, 'du_lieu_do_thi/1', 'Tách 2/1');
-blk(mdl, 'simulink/Signal Routing/Mux', 'Điện áp', [660 415 665 515], 'Inputs', '2');   % gộp 2 điện áp vào 1 đồ thị
-ln(mdl, 'Tách 2/1', 'Điện áp/1'); ln(mdl, 'Tách 2/2', 'Điện áp/2');
-% Scope 3 khung: điện áp | LDR | góc motor
-h = blk(mdl, 'simulink/Sinks/Scope', 'Đồ thị: điện áp | LDR | góc motor', [820 415 900 715], 'NumInputPorts', '3');
-try, set_param(h, 'LayoutDimensions', '[3 1]'); catch, end
-ln(mdl, 'Điện áp/1', 'Đồ thị: điện áp | LDR | góc motor/1', 'V_pv, V_acquy');
-ln(mdl, 'Tách 2/3', 'Đồ thị: điện áp | LDR | góc motor/2', 'LDR');
-fromB(mdl, 'goc', 'goc_do_thi', [720 655 780 675]);
-ln(mdl, 'goc_do_thi/1', 'Đồ thị: điện áp | LDR | góc motor/3');
-blk(mdl, 'simulink/Sinks/Terminator', 'Bỏ qua', [640 730 660 750], 'ShowName', 'off');   % tín hiệu kết nối không vẽ
+% 4 đồ thị riêng, mỗi đồ thị 1 khung, thời gian hiện 60 s (chạy hết thì vẽ đè từ đầu)
+scopeB(mdl, 'Đồ thị điện áp PV và ắc quy (V)', [900 390 980 450], 2, 'Điện áp: tấm pin (V_pv) và ắc quy (V_acquy)', [0 25]);
+ln(mdl, 'Tách 2/1', 'Đồ thị điện áp PV và ắc quy (V)/1', 'V_pv');
+ln(mdl, 'Tách 2/2', 'Đồ thị điện áp PV và ắc quy (V)/2', 'V_acquy');
+blk(mdl, 'simulink/Signal Routing/Demux', 'Tách LDR', [740 480 745 590], 'Outputs', '4', 'ShowName', 'off');
+ln(mdl, 'Tách 2/3', 'Tách LDR/1');
+scopeB(mdl, 'Đồ thị 4 cảm biến LDR (0-1000)', [900 480 980 590], 4, '4 cảm biến LDR đã hiệu chuẩn (thang 0-1000)', [0 1000]);
+ln(mdl, 'Tách LDR/1', 'Đồ thị 4 cảm biến LDR (0-1000)/1', 'LDR_TL');
+ln(mdl, 'Tách LDR/2', 'Đồ thị 4 cảm biến LDR (0-1000)/2', 'LDR_TR');
+ln(mdl, 'Tách LDR/3', 'Đồ thị 4 cảm biến LDR (0-1000)/3', 'LDR_BL');
+ln(mdl, 'Tách LDR/4', 'Đồ thị 4 cảm biến LDR (0-1000)/4', 'LDR_BR');
+fromB(mdl, 'goc', 'goc_do_thi', [640 640 700 660]);
+blk(mdl, 'simulink/Signal Routing/Demux', 'Tách góc', [740 620 745 680], 'Outputs', '2', 'ShowName', 'off');
+ln(mdl, 'goc_do_thi/1', 'Tách góc/1');
+scopeB(mdl, 'Đồ thị góc 2 động cơ (độ)', [900 620 980 680], 2, 'Góc động cơ: M1 (nghiêng) và M2 (xoay ngang) (độ)', [0 180]);
+ln(mdl, 'Tách góc/1', 'Đồ thị góc 2 động cơ (độ)/1', 'Goc_M1');
+ln(mdl, 'Tách góc/2', 'Đồ thị góc 2 động cơ (độ)/2', 'Goc_M2');
+fromB(mdl, 'sai_lech', 'sai_lech_do_thi', [640 730 700 750]);
+blk(mdl, 'simulink/Signal Routing/Demux', 'Tách sai lệch', [740 710 745 770], 'Outputs', '2', 'ShowName', 'off');
+ln(mdl, 'sai_lech_do_thi/1', 'Tách sai lệch/1');
+scopeB(mdl, 'Đồ thị sai lệch LDR (%)', [1030 700 1110 800], 6, 'Sai lệch LDR (%): trên-dưới (M1), trái-phải (M2); ngưỡng giữ yên ±3 %, bám tinh ±5 %', [-60 60]);
+ln(mdl, 'Tách sai lệch/1', 'Đồ thị sai lệch LDR (%)/1', 'Lech_tren_duoi');
+ln(mdl, 'Tách sai lệch/2', 'Đồ thị sai lệch LDR (%)/2', 'Lech_trai_phai');
+ngv = [3 -3 5 -5]; ngt = {'Nguong_+3%', 'Nguong_-3%', 'Nguong_+5%', 'Nguong_-5%'};
+for q = 1:4          % 4 đường ngưỡng nằm ngang (khối Constant)
+    cn = ['Hằng ' ngt{q}];
+    blk(mdl, 'simulink/Sources/Constant', cn, [900 705+q*20 920 717+q*20], 'Value', num2str(ngv(q)), 'ShowName', 'off');
+    ln(mdl, [cn '/1'], ['Đồ thị sai lệch LDR (%)/' num2str(2+q)], ngt{q});
+end
+scopeB(mdl, 'Đồ thị công suất PV và ắc quy (W)', [1150 390 1230 450], 2, 'Công suất: tấm pin (P_pv) và ắc quy (P_acquy) (W)', [0 25]);
+ln(mdl, 'Tách 2/5', 'Đồ thị công suất PV và ắc quy (W)/1', 'P_pv');
+ln(mdl, 'Tách 2/6', 'Đồ thị công suất PV và ắc quy (W)/2', 'P_acquy');
+blk(mdl, 'simulink/Sinks/Terminator', 'Bỏ qua', [640 790 660 810], 'ShowName', 'off');   % tín hiệu kết nối không vẽ
 ln(mdl, 'Tách 2/4', 'Bỏ qua/1');
 
 % Ghi dữ liệu: [V_pv V_acquy TL TR BL BR M1 M2], mỗi 0.5 s một hàng
 fromB(mdl, 'du_lieu', 'du_lieu_ghi', [480 840 540 860]);
 blk(mdl, 'simulink/Signal Routing/Selector', 'Lấy 6 số đo', [580 835 640 865], 'IndexMode', 'One-based', ...
-    'IndexOptions', 'Index vector (dialog)', 'Indices', '[1 2 3 4 5 6]', 'InputPortWidth', '7', 'ShowName', 'off');
+    'IndexOptions', 'Index vector (dialog)', 'Indices', '[1 2 3 4 5 6]', 'InputPortWidth', '9', 'ShowName', 'off');
 ln(mdl, 'du_lieu_ghi/1', 'Lấy 6 số đo/1');
 fromB(mdl, 'goc', 'goc_ghi', [600 870 660 890]);
 blk(mdl, 'simulink/Signal Routing/Mux', 'Gom', [700 835 705 895], 'Inputs', '2', 'ShowName', 'off');
@@ -193,6 +224,24 @@ end
 function fromB(sys, tag, name, pos)
 % Khối From: "nhận" tín hiệu có cùng tag
 blk(sys, 'simulink/Signal Routing/From', name, pos, 'GotoTag', tag, 'ShowName', 'off');
+end
+
+function h = scopeB(sys, name, pos, nIn, tieuDe, yLim)
+% Thêm 1 Scope có nIn đường vẽ trên CÙNG 1 khung, có chú thích, cố định thang trục Y và hiện 60 s gần nhất
+h = blk(sys, 'simulink/Sinks/Scope', name, pos, 'NumInputPorts', num2str(nIn));
+cfg = get_param(h, 'ScopeConfiguration');
+% đặt từng thuộc tính riêng: thuộc tính nào lỗi thì bỏ qua, không làm hỏng cả khối
+prop(cfg, 'LayoutDimensions', [1 1]);
+prop(cfg, 'TimeSpan', '60');                    % hiện 60 s gần nhất
+prop(cfg, 'YLimits', yLim);
+prop(cfg, 'ShowLegend', true);
+prop(cfg, 'ShowGrid', true);
+prop(cfg, 'Title', tieuDe);
+prop(cfg, 'OpenAtSimulationStart', true);       % Run là hiện sẵn cửa sổ đồ thị
+end
+
+function prop(cfg, ten, giaTri)
+try, cfg.(ten) = giaTri; catch e, warning('Scope: không đặt được %s (%s)', ten, e.message); end
 end
 
 function h = ln(sys, a, b, name)

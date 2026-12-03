@@ -1,3 +1,10 @@
+% FILE: tracker_step.m  -  BO DIEU KHIEN BAM NANG (chuyen the tu firmware sang MATLAB)
+%
+%   Mot chu ky 50 ms: doc 4 LDR (loc EMA) -> sai lech % -> COARSE/FINE/HOLD -> doc tan so STEP -> goc M1/M2;
+%   chi do ban dem va MPPT (giai doan 2). Tuong ung updateAutoTracking() trong firmware.
+%
+%   Duoc dung boi: SolarTrackerSim, run_headless_test, compare_mppt
+% ============================================================================
 function S = tracker_step(S, P, sun, G)
 % Mot chu ky bam huong 50 ms - chuyen the tu firmware (updateAutoTracking) sang MATLAB.
 %   sun : vector don vi huong mat troi [Dong Bac Len]

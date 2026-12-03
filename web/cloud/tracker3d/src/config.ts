@@ -25,7 +25,12 @@ export const CONFIG = {
   /** Truyền động trục đứng: puly GT2 20T trên motor, 60T trên trục (chỉ để vẽ puly quay) */
   azimuthDrive: { motorTeeth: 20, shaftTeeth: 60, centreDistanceM: 0.075 },
   /** File STL khoá trục in 3D (đường dẫn trên Cloud) */
-  models: { shaftClampStl: '/models/khoa_truc_8mm_2040_v2.stl' },
+  models: {
+    shaftClampStl: '/models/khoa_truc_8mm_2040_v2.stl',
+    /** Gia cong tac hanh trinh ban 3 (pcb/gia_cong_tac_v3): de + cot rang, con truot + khay */
+    switchBaseStl: '/models/gia_ct_v3_de.stl',
+    switchTrayStl: '/models/gia_ct_v3_khay.stl',
+  },
   /** Tốc độ quay tối đa trên mô hình (độ/giây) ≈ tốc độ motor thật: M1 ~15°/s, M2 ~60°/s */
   slewElevationDegPerSec: 15,
   slewAzimuthDegPerSec: 60,

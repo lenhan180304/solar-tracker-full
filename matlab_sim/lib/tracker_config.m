@@ -1,3 +1,10 @@
+% FILE: tracker_config.m  -  THONG SO cua mo hinh Simulink
+%
+%   Toc do, gia toc, gioi han goc, nguong sai lech, nguong ngay/dem cua mo hinh SolarTracker_RealTime (theo firmware).
+%   Luu y: TRUNG LAP voi tracker_params.m (thong so cua mo phong MATLAB) - khi doi thong so phai sua ca hai.
+%
+%   Duoc dung boi: lib/tracker_controller.m, mo hinh SolarTracker_RealTime.slx
+% ============================================================================
 function TP = tracker_config()
 % Thông số của mô hình SolarTracker_RealTime (lấy theo firmware ESP32 src/main.cpp).
 % Mỗi thông số có 2 giá trị thì giá trị 1 cho motor M1 (nghiêng), giá trị 2 cho motor M2 (xoay ngang).
@@ -32,7 +39,7 @@ TP.fineEnter   = 5;    % lệch > 5 %: bám TINH (chậm)
 TP.holdEnter   = 3;    % lệch <= 3 %: GIỮ YÊN
 
 % ---- Cảm biến quang LDR ----
-TP.ldrAlpha = 0.20;    % hệ số lọc (0..1): nhỏ = mượt hơn nhưng chậm hơn
+TP.ldrAlpha = 1.0;     % hệ số lọc (0..1): LDR nhận từ ESP32 đã được lọc EMA (alpha 0.2) nên ở đây không lọc thêm (1 = giữ nguyên)
 
 % ---- Phát hiện ngày / đêm ----
 TP.pvNight = 5;        % điện áp tấm pin < 5 V là tối

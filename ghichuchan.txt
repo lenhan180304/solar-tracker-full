@@ -271,10 +271,13 @@ SƠ ĐỒ CHÂN KẾT NỐI HỆ THỐNG SOLAR TRACKER ESP32
 
 13. NÚT NHẤN DỪNG KHẨN CẤP (EMERGENCY STOP / E-STOP):
    - Chân kết nối: GPIO 34 (Chân Input-Only của ESP32).
-   - Sơ đồ nối: 1 chân nút nhấn (tiếp điểm NO) nối vào GPIO 34, chân còn lại nối GND.
-   - Điện trở kéo ngoài: 10kΩ gắn giữa GPIO 34 và +3V3 (giữ chân ở mức HIGH khi chưa nhấn).
+   - Sơ đồ nối: cặp tiếp điểm THƯỜNG ĐÓNG (NC, thường ký hiệu NC hoặc 1-2) của nút: 1 chân nối GPIO 34, chân còn lại nối GND.
+     (Firmware: #define ESTOP_NC true. Muốn quay lại tiếp điểm NO thì đặt ESTOP_NC false.)
+   - Điện trở kéo ngoài: 10kΩ gắn giữa GPIO 34 và +3V3 (giữ nguyên như cũ).
+   - Bình thường tiếp điểm NC đóng -> GPIO 34 = LOW. Nhấn nút HOẶC đứt dây/lỏng giắc -> GPIO 34 = HIGH -> DỪNG (an toàn khi hỏng).
+     Lọc nhiễu 30 ms để nhiễu từ dây motor không gây dừng giả.
    - Chức năng an toàn:
-     + Khi nhấn nút E-Stop: GPIO 34 đọc mức LOW -> Ngắt ngay động cơ (stopMotors), ngắt TMC_EN = HIGH, tắt Relay quạt, tắt đèn báo Power LED.
+     + Khi nhấn nút E-Stop (hoặc đứt dây): GPIO 34 đọc mức HIGH -> Ngắt ngay động cơ (stopMotors), ngắt TMC_EN = HIGH, tắt Relay quạt, tắt đèn báo Power LED.
      + Khóa toàn bộ lệnh Auto và Manual, hiển thị cảnh báo đỏ E-STOP trên màn hình TFT và Web Dashboard.
      + Khi xoay nhả nút E-Stop: Đèn báo sáng lại, hệ thống sẵn sàng hoạt động tiếp.
 

@@ -190,6 +190,29 @@ export class TrackerScene {
     loader.load(CONFIG.models.shaftClampStl, place, undefined, () =>
       console.warn('Shaft clamp STL not found, keeping the simple stand-in'),
     );
+    this.loadSwitchHolders(loader);
+  }
+
+  /** Printed limit-switch holders v3 (base + tray) for CT1 and CT2; keeps the simple stand-in if the files are missing. */
+  private loadSwitchHolders(loader: STLLoader): void {
+    const parts: THREE.BufferGeometry[] = [];
+    const done = () => {
+      if (parts.length < 2) return;
+      for (const h of this.rig.switchHolders) {
+        const fb = h.getObjectByName('fallback');
+        if (fb) h.remove(fb);
+        for (const geo of parts) {
+          const m = new THREE.Mesh(geo, this.M.printed);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          h.add(m);
+        }
+      }
+    };
+    for (const url of [CONFIG.models.switchBaseStl, CONFIG.models.switchTrayStl]) {
+      loader.load(url, (geo) => { geo.computeVertexNormals(); parts.push(geo); done(); }, undefined,
+        () => console.warn('Switch holder STL not found: ' + url));
+    }
   }
 
   /** New angle setpoint (degrees). The model slews towards it smoothly. */

@@ -8,6 +8,7 @@ Góc motor là góc do mô hình tính, mô hình **không** gửi lệnh xuốn
 1. Cho máy tính cùng mạng với ESP32: Wi-Fi nhà (router) hoặc Wi-Fi `SOLAR_TRACKER`. Máy tính vẫn vào Internet bình thường; ESP32 được **tự tìm**, không cần biết IP.
 2. Trong MATLAB mở thư mục `matlab_sim`. Mặc định tự tìm; muốn cố định IP thì gõ: `ESP32_IP = '192.168.1.5';` (hoặc `'auto'` để tự tìm lại).
 3. Mở `SolarTracker_RealTime.slx`, bấm **Run**. Xem số trên các ô Display và đồ thị Scope.
+   Khi Run, 5 cửa sổ đồ thị tự mở (hiện 60 s gần nhất): **điện áp PV và ắc quy**, **công suất PV và ắc quy (W)**, **4 cảm biến LDR (thang 0–1000, đã hiệu chuẩn bởi ESP32)**, **góc 2 động cơ M1/M2**, **sai lệch LDR (%)** kèm 4 đường ngưỡng ±3 % (giữ yên) và ±5 % (bám tinh).
 4. Bấm **Stop**: dữ liệu nằm trong biến `du_lieu` và file `du_lieu_solar_tracker.csv` (mỗi 0,5 s một hàng).
 
 `NaN` nghĩa là mất kết nối hoặc ESP32 không có cảm biến INA219. Khi không đo được điện áp tấm pin,

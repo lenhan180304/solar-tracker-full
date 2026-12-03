@@ -1,12 +1,20 @@
+% FILE: esp32_read.m  -  DOC SO LIEU THAT tu ESP32 cho Simulink
+%
+%   Ham dung trong khoi MATLAB Function cua mo hinh: HTTP GET /api/data (tu tim ESP32 neu ESP32_IP = auto), tra ve
+%   [V_pv; V_acquy; LDR TL,TR,BL,BR; ket noi]. Chay theo thoi gian thuc.
+%
+%   Duoc dung boi: mo hinh SolarTracker_RealTime.slx (qua build_tracker_model)
+% ============================================================================
 function y = esp32_read(dt)
 % Đọc số liệu THẬT từ ESP32 qua Wi-Fi (HTTP GET http://<ESP32_IP>/api/data).
 %   dt: chu kỳ gọi hàm (s)
-%   y = [điện áp tấm pin; điện áp ắc quy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; kết nối]
-%   LDR là giá trị ADC 0..4095. Không đọc được thì giá trị = NaN và kết nối = 0.
+%   y = [điện áp tấm pin; điện áp ắc quy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; kết nối; công suất PV (W); công suất ắc quy (W)]
+%   LDR là giá trị ĐÃ HIỆU CHUẨN về thang 0..1000 (do ESP32 tính: bù lệch + cân bằng 4 cảm biến + lọc EMA).
+%   Không đọc được thì giá trị = NaN và kết nối = 0.
 %   Địa chỉ lấy từ biến ESP32_IP trong workspace. Không đặt (hoặc 'auto') thì TỰ TÌM ESP32 trong mạng (Wi-Fi nhà hoặc SOLAR_TRACKER).
 
 persistent tWall tSim tFail ipAuto   % biến giữ giá trị giữa các lần gọi
-y = [NaN; NaN; NaN; NaN; NaN; NaN; 0];
+y = [NaN; NaN; NaN; NaN; NaN; NaN; 0; NaN; NaN];
 
 % 1. Chạy theo thời gian thực: 1 s mô phỏng = 1 s đồng hồ (chờ nếu mô phỏng chạy nhanh hơn)
 if isempty(tWall), tWall = tic; tSim = 0; end
@@ -41,7 +49,10 @@ vpv  = lay(d, 'solarVoltage');
 vbat = lay(d, 'batteryVoltage');
 if isfield(d, 'inaPV') && ~d.inaPV, vpv = NaN; end           % không có cảm biến INA219 thì không dùng số 0 giả
 if isfield(d, 'inaBattery') && ~d.inaBattery, vbat = NaN; end
-y = [vpv; vbat; lay(d, 'ldrRawTL'); lay(d, 'ldrRawTR'); lay(d, 'ldrRawBL'); lay(d, 'ldrRawBR'); 1];
+ppv  = lay(d, 'solarPower');   pbat = lay(d, 'batteryPower');
+if isnan(vpv), ppv = NaN; end
+if isnan(vbat), pbat = NaN; end
+y = [vpv; vbat; lay(d, 'ldrTL'); lay(d, 'ldrTR'); lay(d, 'ldrBL'); lay(d, 'ldrBR'); 1; ppv; pbat];
 end
 
 function v = lay(d, ten)

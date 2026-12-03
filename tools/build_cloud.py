@@ -80,8 +80,8 @@ def build(html, root, out_cloud):
     # mô hình 3D trang Tổng quan (đóng gói sẵn từ web/cloud/tracker3d/src, xem README.md trong đó)
     shutil.copyfile(os.path.join(cdir, "tracker3d.js"), os.path.join(pub, "tracker3d.js"))
     os.makedirs(os.path.join(pub, "models"), exist_ok=True)
-    shutil.copyfile(os.path.join(cdir, "tracker3d", "models", "khoa_truc_8mm_2040_v2.stl"),
-                    os.path.join(pub, "models", "khoa_truc_8mm_2040_v2.stl"))
+    for stl in ("khoa_truc_8mm_2040_v2.stl", "gia_ct_v3_de.stl", "gia_ct_v3_khay.stl"):
+        shutil.copyfile(os.path.join(cdir, "tracker3d", "models", stl), os.path.join(pub, "models", stl))
     shutil.copyfile(os.path.join(cdir, "cloud-glass.js"), os.path.join(pub, "cloud-glass.js"))
     shutil.copyfile(os.path.join(cdir, "cloud-dash.js"), os.path.join(pub, "cloud-dash.js"))
     shutil.copyfile(os.path.join(cdir, "cloud-pages.js"), os.path.join(pub, "cloud-pages.js"))

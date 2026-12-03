@@ -1,3 +1,10 @@
+% FILE: run_headless_test.m  -  KIEM THU CA NGAY KHONG GIAO DIEN
+%
+%   Script chay tay: mo phong 5h-19h, in so lan xoay MPPT, do lech trung binh, dien nang / ly tuong; tra ve struct R.
+%   Chay:  R = run_headless_test;
+%
+%   Duoc dung boi: khong ai (chay tay)
+% ============================================================================
 function R = run_headless_test(az0, scale, verbose, mpptMode)
 % Chay thu ca ngay khong can giao dien: kiem tra bo bam huong tren MATLAB.
 %   az0   : huong la ban khi M2 = 0 (mac dinh theo tracker_params)

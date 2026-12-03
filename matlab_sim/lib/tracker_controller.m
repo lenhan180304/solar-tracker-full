@@ -1,7 +1,15 @@
+% FILE: tracker_controller.m  -  BO DIEU KHIEN BAM NANG cho Simulink
+%
+%   Ban rut gon cua tracker_step.m dung trong khoi MATLAB Function cua SolarTracker_RealTime: loc LDR, sai lech %,
+%   chon che do ngay/dem, tinh lenh motor (chay moi 50 ms).
+%
+%   Duoc dung boi: mo hinh SolarTracker_RealTime.slx (qua build_tracker_model)
+% ============================================================================
 function [che_do, lenh, sai_lech] = tracker_controller(du_lieu, goc, TP)
 % Bộ điều khiển bám nắng (chuyển từ firmware ESP32), chạy mỗi 50 ms.
 % Vào:  du_lieu = [V_pv; V_acquy; LDR_TL; LDR_TR; LDR_BL; LDR_BR; ket_noi]
 %       goc     = góc hiện tại [M1; M2] (độ)
+%       LDR là giá trị đã hiệu chuẩn thang 0..1000 (ESP32 đã bù lệch, cân bằng và lọc).
 % Ra:   che_do   0 = mất dữ liệu (đứng yên), 1 = bám nắng, 3 = đêm: về góc 0, 4 = đêm: giữ yên
 %       lenh     = [tần số M1; tần số M2; chiều M1; chiều M2]   (Hz; chiều 1 = tăng góc)
 %       sai_lech = [trên - dưới; trái - phải] (%)
@@ -25,7 +33,7 @@ if ~coDuLieu                              % mất kết nối: dừng motor
 end
 
 % ---------- 1. Lọc 4 LDR và tính sai lệch ánh sáng ----------
-r = min(max(raw, 0), 4095);
+r = min(max(raw, 0), 1000);             % LDR đã hiệu chuẩn 0..1000
 if ~daLoc, loc = r; daLoc = true; else, loc = TP.ldrAlpha*r + (1 - TP.ldrAlpha)*loc; end
 tren = (loc(1) + loc(2))/2;  duoi = (loc(3) + loc(4))/2;      % TL TR | BL BR
 trai = (loc(1) + loc(3))/2;  phai = (loc(2) + loc(4))/2;      % TL BL | TR BR

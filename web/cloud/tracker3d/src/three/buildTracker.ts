@@ -27,6 +27,8 @@ export interface TrackerRig {
   motorPulley: THREE.Group;
   /** Holder for the 3D-printed Ø8 shaft clamp (KT-08-2040). TrackerScene swaps in the real STL. */
   shaftClamp: THREE.Group;
+  /** 2 limit-switch holders (CT1, CT2), each in the STL frame of pcb/gia_cong_tac_v3 (mm). TrackerScene swaps in the STLs. */
+  switchHolders: THREE.Group[];
   pivotWorldY: number;
 }
 
@@ -230,6 +232,57 @@ function clampFallback(M: Materials): THREE.Group {
   return g;
 }
 
+/** SK8 shaft support hanging DOWN from y = 0: 42 mm along the bar (Z), 14 mm thick (X), 32.8 mm tall, Ø8 hole across. */
+function sk8(M: Materials): THREE.Group {
+  const g = new THREE.Group();
+  const flange = mesh(new THREE.BoxGeometry(0.014, 0.006, 0.042), M.aluminium);
+  flange.position.y = -0.003;
+  const body = mesh(new THREE.BoxGeometry(0.014, 0.0268, 0.022), M.aluminium);
+  body.position.y = -0.006 - 0.0134;
+  const hole = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.0145, 20), M.motorBody, false);
+  hole.rotation.z = Math.PI / 2;
+  hole.position.y = -0.0328 + 0.012;
+  g.add(flange, body, hole);
+  for (const z of [-0.016, 0.016]) {
+    const bolt = mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.004, 12), M.steel, false);
+    bolt.position.set(0, -0.004, z);
+    g.add(bolt);
+  }
+  return g;
+}
+
+/** Stand-in for the printed switch holder v3 until the STLs load (STL frame, mm). */
+function switchFallback(M: Materials): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'fallback';
+  const base = mesh(new THREE.BoxGeometry(24, 47, 5), M.printed);
+  base.position.set(0, -11.5, 2.5);
+  const post = mesh(new THREE.BoxGeometry(12, 6, 40), M.printed);
+  post.position.set(0, -9, 25);
+  const tray = mesh(new THREE.BoxGeometry(20, 14, 30), M.printed);
+  tray.position.set(1, 0, 20);
+  g.add(base, post, tray);
+  return g;
+}
+
+/** KW micro switch (27.8 x 15.9 x 10.3 mm) with a long flat lever pointing up, in the holder tray (STL frame, mm). */
+function kwSwitch(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'kwSwitch';
+  const red = new THREE.MeshStandardMaterial({ color: 0xd8302a, roughness: 0.5 });
+  const black = new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: 0.6 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, metalness: 0.9, roughness: 0.3 });
+  const z0 = 8;
+  const bottom = mesh(new THREE.BoxGeometry(15.9, 5.2, 27.8), black);
+  bottom.position.set(0, -1.2, z0 + 13.9);
+  const top = mesh(new THREE.BoxGeometry(15.9, 5.1, 27.8), red);
+  top.position.set(0, 3.95, z0 + 13.9);
+  const lever = mesh(new THREE.BoxGeometry(5, 0.6, 55), steel);
+  lever.position.set(6, 6.8, z0 + 27.8 + 27.5);
+  g.add(bottom, top, lever);
+  return g;
+}
+
 /** KP08 zinc pillow block, bearing axis along Z, base on y = 0. */
 function pillowBlock(M: Materials): THREE.Group {
   const g = new THREE.Group();
@@ -275,28 +328,30 @@ export function buildTracker(M: Materials): TrackerRig {
   root.add(rig);
 
   // ---------- Fixed base: 2040 perimeter frame on levelling feet ----------
-  const B = 0.6; // outer size of the base square
-  const feetH = 0.014;
-  const baseY = feetH + 0.02; // centre of the 2040 (standing 40 mm tall)
+  // Base: 4 x 2020 bars, 50 cm each. The 2 bars along X sit outside the ends of the 2 bars along Z -> outer 50 (X) x 54 (Z).
+  const BX = 0.5, BZ = 0.54;
+  const B = BX;
+  const feetH = 0.034;
+  const baseY = feetH + P / 2; // centre of the 2020 perimeter bars
   for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
     const foot = mesh(new THREE.CylinderGeometry(0.012, 0.014, feetH, 20), M.rubber);
-    foot.position.set(x * (B / 2 - 0.02), feetH / 2, z * (B / 2 - 0.02));
+    foot.position.set(x * (BX / 2 - 0.02), feetH / 2, z * (BZ / 2 - 0.02));
     rig.add(foot);
   }
   for (const s of [-1, 1]) {
-    const fx = extrusion(B, M, 0.04, P); // along X, 40 mm side vertical
+    const fx = extrusion(BX, M); // along X, 50 cm, outside the ends of the Z bars
     fx.rotation.z = Math.PI / 2;
-    fx.position.set(0, baseY, s * (B / 2 - P / 2));
+    fx.position.set(0, baseY, s * (BZ / 2 - P / 2));
     rig.add(fx);
-    const fz = extrusion(B - 2 * P, M, P, 0.04);
-    fz.rotation.x = Math.PI / 2; // along Z, 40 mm side vertical
-    fz.position.set(s * (B / 2 - P / 2), baseY, 0);
+    const fz = extrusion(BZ - 2 * P, M); // along Z, 50 cm, between the X bars
+    fz.rotation.x = Math.PI / 2;
+    fz.position.set(s * (BX / 2 - P / 2), baseY, 0);
     rig.add(fz);
   }
   // three inner 2020 rails along Z carrying the motor plate
-  const railTop = baseY + 0.02;
+  const railTop = baseY + P / 2; // rails flush with the 2020 perimeter
   for (const x of [-0.03, 0.03, 0.12]) {
-    const r = extrusion(B - 2 * P, M);
+    const r = extrusion(BZ - 2 * P, M);
     r.rotation.x = Math.PI / 2;
     r.position.set(x, railTop - P / 2, 0);
     rig.add(r);
@@ -375,7 +430,7 @@ export function buildTracker(M: Materials): TrackerRig {
   }
 
   // Lower 2040 crossbar between the uprights, lying flat (40 mm face down onto the clamp)
-  const armZ = 0.29;
+  const armZ = 0.26; // crossbar 2040 = 2*armZ - P = 50 cm
   const crossbar = extrusion(2 * armZ - P, M, 0.04, barH);
   crossbar.rotation.x = Math.PI / 2; // along Z, 40 mm across (X), 20 mm tall
   crossbar.position.y = barBottom + barH / 2;
@@ -548,5 +603,35 @@ export function buildTracker(M: Materials): TrackerRig {
   azimuthGroup.add(elAxisGroup);
   axes.userData.parts = [azAxisGroup, elAxisGroup];
 
-  return { root, azimuthGroup, elevationGroup, axes, motorPulley, shaftClamp, pivotWorldY: plateTop + pivotY };
+  // ---------- Limit switches of M2 + SK8 strikers ----------
+  // 2 SK8 shaft supports hang under the crossbar at the MOTOR-1 end: "left" 2 cm from the end (CT2), "right" 6.5 cm (CT1),
+  // in the two bottom slots of the 2040. Turning to M2 = 0 the right SK8 presses CT1; to M2 = 180 the left one presses CT2.
+  const barEnd = armZ - P / 2;
+  for (const [fromEnd, slotX] of [[0.02, 0.01], [0.065, -0.01]] as const) {   // slot side chosen so each SK8 passes over rail A when it reaches its switch
+    const sk = sk8(M);
+    sk.position.set(slotX, barBottom, barEnd - fromEnd);
+    azimuthGroup.add(sk);
+  }
+  // Both switches on rail A (x = -0.03). Gap from the inside of the X frame bar to the holder edge: CT1 3 cm, CT2 1.5 cm.
+  // CT1 sits where the motor-1 end of the crossbar points at M2 = 0 (same rotation as TrackerScene: -(az + offset)).
+  const az0 = CONFIG.azimuthSign > 0 ? 0 : 180;          // model azimuth at M2 = 0 (TrackerScene: az = sign>0 ? M2 : 180 - M2)
+  const phi0 = -(az0 + CONFIG.azimuthOffsetDeg) * Math.PI / 180;
+  const sgnCt1 = Math.cos(phi0) >= 0 ? 1 : -1;
+  const frameIn = BZ / 2 - P;
+  const switchHolders: THREE.Group[] = [];
+  for (const [sigma, gap, name] of [[sgnCt1, 0.03, 'CT1'], [-sgnCt1, 0.015, 'CT2']] as const) {
+    const h = new THREE.Group();
+    h.name = name;
+    // STL frame: rail along +Y (switch end), Z up, rail top z = 0, mm. +Y points outwards to the frame.
+    h.setRotationFromMatrix(new THREE.Matrix4().makeBasis(
+      new THREE.Vector3(-sigma, 0, 0), new THREE.Vector3(0, 0, sigma), new THREE.Vector3(0, 1, 0)));
+    h.scale.setScalar(0.001);
+    h.position.set(-0.03, railTop, sigma * (frameIn - gap - 0.012));
+    h.add(switchFallback(M));
+    h.add(kwSwitch());
+    rig.add(h);
+    switchHolders.push(h);
+  }
+
+  return { root, azimuthGroup, elevationGroup, axes, motorPulley, shaftClamp, switchHolders, pivotWorldY: plateTop + pivotY };
 }

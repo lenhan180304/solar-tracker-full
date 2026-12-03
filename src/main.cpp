@@ -96,6 +96,8 @@ WebSocketsServer ws(81);
 // NÚT NHẤN VẬT LÝ RỜI, RELAY QUẠT & ĐÈN BÁO NGUỒN
 #define PIN_BTN_RESTART 35 // GPIO 35 (INPUT ONLY, cần trở kéo ngoài 10k lên 3.3V) - Nút khởi động lại mềm (Soft Reset)
 #define PIN_ESTOP       34 // GPIO 34 (INPUT ONLY, cần trở kéo ngoài 10k lên 3.3V) - Nút dừng khẩn cấp (Emergency Stop)
+#define ESTOP_NC        true // true: E-STOP dùng tiếp điểm THƯỜNG ĐÓNG (NC) GPIO34-GND: nhấn HOẶC đứt dây -> HIGH -> DỪNG (an toàn khi hỏng)
+                             // false: tiếp điểm THƯỜNG HỞ (NO) như cũ: nhấn -> LOW -> DỪNG
 #define PIN_RELAY_FAN   12 // GPIO 12 - Điều khiển Module Relay 1 kênh 5VDC bật quạt làm mát 12V
 #define PIN_LED_POWER   0  // GPIO 0  - Đèn báo nguồn (Active-LOW: Anode nối 3.3V, kéo LOW để SÁNG -> chống kẹt Bootloader)
 
@@ -180,33 +182,38 @@ void checkPhysicalButtons() {
     lastRestartBtnPress = 0;
   }
 
-  // 2. Kiểm tra Nút Dừng Khẩn Cấp (E-Stop - GPIO 34):
-  // GPIO 34 là Input-only có trở kéo ngoài 10k lên 3.3V
-  if (digitalRead(PIN_ESTOP) == HIGH) {
-    btnEstopReady = true;
-  }
+  // 2. Nút Dừng Khẩn Cấp (E-Stop - GPIO 34, input-only, trở kéo ngoài 10k lên 3.3V)
+  //    NC (ESTOP_NC = true): bình thường tiếp điểm đóng -> LOW; nhấn nút hoặc đứt dây -> HIGH -> DỪNG.
+  //    NO (ESTOP_NC = false): nhấn -> LOW -> DỪNG (chỉ kích hoạt sau khi đã đọc thấy HIGH một lần, chống chân thả nổi lúc khởi động).
+  //    Lọc nhiễu: mức phải giữ ổn định 30 ms mới được chấp nhận (nhiễu từ dây motor không gây dừng giả).
+  static bool estopRaw = false, estopStable = false, estopByHw = false;
+  static unsigned long estopChangeMs = 0;
+  bool level = digitalRead(PIN_ESTOP) == HIGH;
+  if (!ESTOP_NC && level) btnEstopReady = true;
+  bool pressedNow = ESTOP_NC ? level : (btnEstopReady && !level);
+  if (pressedNow != estopRaw) { estopRaw = pressedNow; estopChangeMs = millis(); }
+  if (estopRaw != estopStable && millis() - estopChangeMs >= 30) estopStable = estopRaw;
 
-  if (btnEstopReady) {
-    if (digitalRead(PIN_ESTOP) == LOW) { // Nút E-Stop đang bị nhấn
-      if (!isEmergencyStop) {
-        isEmergencyStop = true;
-        stopMotors();
-        disableDrivers();
-        digitalWrite(PIN_RELAY_FAN, RELAY_FAN_OFF);
-        fanRelayState = false;
-        // keep led on
-        systemPowerLed = false;
-        Serial.println(F("[ESTOP] !!! KÍCH HOẠT DỪNG KHẨN CẤP PHẦN CỨNG (E-STOP) !!!"));
-        screenNeedsRedraw = true;
-      }
-    } else { // Nút E-Stop ở trạng thái nhả
-      if (isEmergencyStop) {
-        isEmergencyStop = false;
-        digitalWrite(PIN_LED_POWER, LED_POWER_ON);
-        systemPowerLed = true;
-        Serial.println(F("[ESTOP] Đã giải phóng E-Stop. Hệ thống sẵn sàng hoạt động trở lại."));
-        screenNeedsRedraw = true;
-      }
+  if (estopStable) {                       // nút đang nhấn (hoặc đứt dây ở chế độ NC): luôn giữ E-STOP, lệnh web không gỡ được
+    if (!estopByHw) Serial.println(F("[ESTOP] !!! KÍCH HOẠT DỪNG KHẨN CẤP PHẦN CỨNG (E-STOP) !!!"));
+    estopByHw = true;
+    if (!isEmergencyStop) {
+      isEmergencyStop = true;
+      stopMotors();
+      disableDrivers();
+      digitalWrite(PIN_RELAY_FAN, RELAY_FAN_OFF);
+      fanRelayState = false;
+      systemPowerLed = false;
+      screenNeedsRedraw = true;
+    }
+  } else if (estopByHw) {                  // vừa nhả nút: chỉ gỡ E-STOP do CHÍNH NÚT gây ra (E-STOP bật từ web vẫn giữ nguyên)
+    estopByHw = false;
+    if (isEmergencyStop) {
+      isEmergencyStop = false;
+      digitalWrite(PIN_LED_POWER, LED_POWER_ON);
+      systemPowerLed = true;
+      Serial.println(F("[ESTOP] Đã giải phóng E-Stop. Hệ thống sẵn sàng hoạt động trở lại."));
+      screenNeedsRedraw = true;
     }
   }
 }

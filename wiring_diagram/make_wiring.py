@@ -13,7 +13,7 @@ P = {}
 
 C = dict(pv="#e8590c", v12="#d62828", gnd="#1b1b1b", v33="#e0489b", v5="#f08c00",
          scl="#c9a400", sda="#1c7ed6", spi="#0b8a6a", spi2="#12b886", spi3="#5c940d",
-         step="#7048e8", ldr="#2f9e44", btn="#8d5524", dht="#0c8599", rly="#c2255c", bl="#868e96")
+         step="#7048e8", ldr="#2f9e44", btn="#8d5524", dht="#0c8599", rly="#c2255c", bl="#868e96", ct="#b35c00")
 
 
 def img(name, x, y, w, h):
@@ -130,8 +130,8 @@ def label(x, y, s, color):
 
 wire(C["v12"], [(110, R12), (T12, R12), (T12, BR12), (d1x + 130, BR12)], 5); label(150, R12 - 7, "+12 V (sau INA219 #2)", C["v12"])
 wire(C["gnd"], [(XGt, RG), (TG, RG), (TG, BRG), (XG, BRG)], 5); label(430, RG - 7, "GND chung", C["gnd"])
-wire(C["v33"], [(XV, R33), (T33, R33), (T33, BR33), (d2x + 30, BR33)], 5); label(560, R33 - 7, "3,3 V (từ ESP32)", C["v33"])
-wire(C["v5"], [(382, R5), (T5, R5)], 5); label(740, R5 - 7, "5 V (từ LM2596)", C["v5"])
+wire(C["v33"], [(XV, R33), (T33, R33), (T33, BR33), (d2x + 30, BR33)], 5); label(230, R33 - 7, "3,3 V (từ ESP32)", C["v33"])
+wire(C["v5"], [(382, R5), (T5, R5)], 5); label(960, R5 - 7, "5 V (từ LM2596)", C["v5"])
 label(60, BR33 - 7, "3,3 V", C["v33"]); label(1420, BRG - 7, "GND", C["gnd"]); label(T12 - 330, BR12 - 7, "+12 V", C["v12"])
 
 # day nguon hang tren
@@ -210,10 +210,10 @@ def resistor(name, x, y):
     P[name + "a"] = (x, y); P[name + "b"] = (x + 56, y)
 
 
-# Nut dung khan cap (tiep diem thuong ho NO: nhan = noi GND)
+# Nut dung khan cap: tiep diem THUONG DONG (NC) GPIO34-GND. Nhan nut HOAC dut day -> GPIO34 len HIGH (tro keo 10k) -> DUNG
 img("estop", 100, 736, 100, 168)
-title(150, 922, "NÚT DỪNG KHẨN CẤP", "dùng tiếp điểm thường hở (NO)")
-pin("es1", 196, 780, "R", "NO"); pin("es2", 104, 830, "L", "NO", "#ced4da")
+title(150, 922, "NÚT DỪNG KHẨN CẤP", "tiếp điểm thường đóng (NC): nhấn hoặc đứt dây = dừng")
+pin("es1", 196, 780, "R", "NC", "#ffd43b"); pin("es2", 104, 830, "L", "NC", "#ffd43b")
 wire(C["btn"], [P["es1"], P["eL34"]])
 wire(C["gnd"], [P["es2"], (TG, 830)], 3); dot(TG, 830, C["gnd"])
 resistor("r1", 130, 958)
@@ -321,13 +321,48 @@ wire(C["v12"], [P["rno"], (rcx - 48, 1350), (fx + 40, 1350), P["f+"]], 4)
 wire(C["v12"], [P["rcom"], (rcx, 1368), (T12, 1368)], 4); dot(T12, 1368, C["v12"])
 wire(C["gnd"], [P["f-"], (fx + 110, 1400), (XG, 1400)], 3); dot(XG, 1400, C["gnd"])
 
+# ======================= PCF8574T + 2 CONG TAC HANH TRINH M2 =======================
+# Dat trong vung trong ben trai duong 5 V doc (x 815); 4 chan tren noi thang len cac thanh cai 3,3 V / GND / I2C.
+img("pcf8574", 660, 606, 140, 50)
+text(730, 682, "PCF8574T · I2C 0x20", 14, "middle", "700", "#0b3d91")
+text(730, 698, "song song bus I2C với 2 INA219", 11.5, "middle", "400", "#555")
+pin("pVCC", 675, 606, "T", "VCC", "#fcc2d7", 34); pin("pGND", 710, 606, "T", "GND", "#ced4da", 34)
+pin("pSCL", 745, 606, "T", "SCL", "#ffec99", 34); pin("pSDA", 780, 606, "T", "SDA", "#a5d8ff", 34)
+pin("pP0", 660, 618, "L", "P0", "#ffd8a8", 40); pin("pP1", 660, 648, "L", "P1", "#ffd8a8", 40)
+wire(C["v33"], [P["pVCC"], (675, R33)], 3); dot(675, R33, C["v33"])
+wire(C["gnd"], [P["pGND"], (710, RG)], 3); dot(710, RG, C["gnd"])
+wire(C["scl"], [P["pSCL"], (745, SCLY), (835, SCLY)], 3); dot(835, SCLY, C["scl"])
+wire(C["sda"], [P["pSDA"], (780, SDAY), (785, SDAY)], 3); dot(785, SDAY, C["sda"])
+
+
+def kw_switch(name, x, y, lab):
+    """Cong tac hanh trinh KW can gat dai (ve vector): COM ben trai, NC + NO ben phai (NO de trong)."""
+    out.append(f'<line x1="{x + 6}" y1="{y + 3}" x2="{x + 74}" y2="{y - 12}" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>')
+    out.append(f'<rect x="{x}" y="{y}" width="80" height="22" rx="3" fill="#d8302a" stroke="#7a1612" stroke-width="1.2"/>')
+    out.append(f'<rect x="{x}" y="{y + 22}" width="80" height="16" rx="3" fill="#1b1d21"/>')
+    text(x + 40, y + 16, lab, 12.5, "middle", "700", "#fff")
+    pin(name + "com", x, y + 20, "L", "COM", "#ced4da", 40)
+    pin(name + "nc", x + 80, y + 10, "R", "NC", "#ffd8a8", 40)
+    pin(name + "no", x + 80, y + 30, "R", "NO", "#f1f3f5", 40)
+    P.pop(name + "no")                       # chan NO de trong (khong noi), chi ve de nhan biet
+
+
+kw_switch("ct1", 486, 602, "CT1 · 0°")
+kw_switch("ct2", 486, 656, "CT2 · 180°")
+text(526, 716, "KW cần gạt dài · dùng COM–NC (NO để trống)", 11.5, "middle", "400", "#555")
+wire(C["ct"], [P["ct1nc"], (613, 612), (613, 618), P["pP0"]], 3)
+wire(C["ct"], [P["ct2nc"], (613, 666), (613, 648), P["pP1"]], 3)
+wire(C["gnd"], [P["ct1com"], (432, 622), (432, RG)], 3); dot(432, RG, C["gnd"])
+wire(C["gnd"], [P["ct2com"], (432, 676), (432, 622)], 3); dot(432, 622, C["gnd"])
+
 # ======================= BANG MAU DAY =======================
-box(440, 560, 365, 190)
-text(456, 584, "MÀU DÂY", 15, "start", "700", "#0b3d91")
+LGY = 1236
+box(440, LGY, 365, 200)
+text(456, LGY + 24, "MÀU DÂY", 15, "start", "700", "#0b3d91")
 leg = [("pv", "PV+ (tấm pin → MPPT)"), ("v12", "+12 V ắc quy / tải"), ("gnd", "GND / cực âm"), ("v5", "5 V"), ("v33", "3,3 V"),
-       ("scl", "I2C SCL"), ("sda", "I2C SDA"), ("spi", "SPI màn hình"), ("step", "STEP / DIR motor"), ("ldr", "LDR (AO)"), ("btn", "Nút nhấn"), ("rly", "Relay IN")]
+       ("scl", "I2C SCL"), ("sda", "I2C SDA"), ("spi", "SPI màn hình"), ("step", "STEP / DIR motor"), ("ldr", "LDR (AO)"), ("btn", "Nút nhấn"), ("rly", "Relay IN"), ("ct", "CT hành trình → PCF")]
 for i, (k, s) in enumerate(leg):
-    xx = 456 + (i % 2) * 175; yy = 606 + (i // 2) * 23
+    xx = 456 + (i % 2) * 175; yy = LGY + 46 + (i // 2) * 23
     out.append(f'<line x1="{xx}" y1="{yy}" x2="{xx + 34}" y2="{yy}" stroke="{C[k]}" stroke-width="5" stroke-linecap="round"/>')
     text(xx + 42, yy + 5, s, 12.5)
 
@@ -337,10 +372,11 @@ NETS = {
     "PV− pin→CB1": ["pv-", "cb1i-"], "PV− CB1→MPPT": ["cb1o-", "mi-"],
     "+12V": ["mo+", "i2vm", "lin+", "dvm1", "dvm2", "rcom"],
     "BAT+ INA2→CB2": ["i2vp", "cb2o+"], "BAT+ CB2→acquy": ["cb2i+", "b+"], "BAT− acquy→CB2": ["b-", "cb2i-"],
-    "GND": ["cb2o-", "mo-", "i1gnd", "i2gnd", "lin-", "lout-", "eRGND", "es2", "rs2", "dgnd", "lgTL", "lgTR", "lgBL", "lgBR", "dg1", "dg2", "tGND", "rdc-", "f-"],
-    "3V3": ["eL3V3", "i1vcc", "i2vcc", "r1a", "r2a", "dvcc", "lvTL", "lvTR", "lvBL", "lvBR", "dvio1", "dvio2", "tVCC"],
+    "GND": ["cb2o-", "mo-", "i1gnd", "i2gnd", "lin-", "lout-", "eRGND", "es2", "rs2", "dgnd", "lgTL", "lgTR", "lgBL", "lgBR", "dg1", "dg2", "tGND", "rdc-", "f-", "pGND", "ct1com", "ct2com"],
+    "3V3": ["eL3V3", "i1vcc", "i2vcc", "r1a", "r2a", "dvcc", "lvTL", "lvTR", "lvBL", "lvBR", "dvio1", "dvio2", "tVCC", "pVCC"],
     "5V": ["lout+", "eL5V", "rdc+"],
-    "SCL GPIO22": ["i1scl", "i2scl", "eR22"], "SDA GPIO21": ["i1sda", "i2sda", "eR21"],
+    "SCL GPIO22": ["i1scl", "i2scl", "eR22", "pSCL"], "SDA GPIO21": ["i1sda", "i2sda", "eR21", "pSDA"],
+    "CT1 -> P0": ["ct1nc", "pP0"], "CT2 -> P1": ["ct2nc", "pP1"],
     "MOSI GPIO23": ["eR23", "tMOSI", "tT_DIN"], "MISO GPIO19": ["eR19", "tMISO", "tT_DO"], "SCK GPIO18": ["eR18", "tSCK", "tT_CLK"],
     "TFT CS GPIO5": ["eR5", "tCS"], "T_CS GPIO17": ["eR17", "tT_CS"], "TFT RST GPIO16": ["eR16", "tRESET"], "TFT DC GPIO2": ["eR2", "tDC"],
     "TFT LED GPIO27": ["eL27", "tLED"],

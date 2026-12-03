@@ -1,3 +1,9 @@
+% FILE: sun_position.m  -  VI TRI MAT TROI theo vi do, ngay, gio
+%
+%   Cong thuc xap xi: tra ve phuong vi (la ban), do cao va vector don vi [Dong Bac Len].
+%
+%   Duoc dung boi: SolarTrackerSim, run_headless_test, compare_mppt
+% ============================================================================
 function [az,el,sun] = sun_position(latDeg, doy, hour)
 % Vi tri mat troi (cong thuc xap xi). az: la ban (do, tu Bac theo chieu kim dong ho), el: do cao (do)
 % sun: vector don vi [Dong Bac Len]
