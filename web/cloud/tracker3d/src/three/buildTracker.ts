@@ -277,8 +277,8 @@ function kwSwitch(): THREE.Group {
   bottom.position.set(0, -1.2, z0 + 13.9);
   const top = mesh(new THREE.BoxGeometry(15.9, 5.1, 27.8), red);
   top.position.set(0, 3.95, z0 + 13.9);
-  const lever = mesh(new THREE.BoxGeometry(5, 0.6, 55), steel);
-  lever.position.set(6, 6.8, z0 + 27.8 + 27.5);
+  const lever = mesh(new THREE.BoxGeometry(5, 0.6, 50), steel);   // lever 0.5 cm wide, 5 cm long
+  lever.position.set(6, 6.8, z0 + 27.8 + 25);
   g.add(bottom, top, lever);
   return g;
 }
@@ -619,14 +619,17 @@ export function buildTracker(M: Materials): TrackerRig {
   const sgnCt1 = Math.cos(phi0) >= 0 ? 1 : -1;
   const frameIn = BZ / 2 - P;
   const switchHolders: THREE.Group[] = [];
-  for (const [sigma, gap, name] of [[sgnCt1, 0.03, 'CT1'], [-sgnCt1, 0.015, 'CT2']] as const) {
+  // Both holders face the SAME way (as on the real machine): their screw end (STL -Y) points to the motor-1 end at M2 = 0.
+  const sigma = -sgnCt1;                                   // STL +Y -> world sigma*Z
+  for (const [end, gap, name] of [[sgnCt1, 0.03, 'CT1'], [-sgnCt1, 0.015, 'CT2']] as const) {
     const h = new THREE.Group();
     h.name = name;
-    // STL frame: rail along +Y (switch end), Z up, rail top z = 0, mm. +Y points outwards to the frame.
+    // STL frame: rail along Y, Z up, rail top z = 0, mm (base spans y = -35 ... +12, screws at the -Y end).
     h.setRotationFromMatrix(new THREE.Matrix4().makeBasis(
       new THREE.Vector3(-sigma, 0, 0), new THREE.Vector3(0, 0, sigma), new THREE.Vector3(0, 1, 0)));
     h.scale.setScalar(0.001);
-    h.position.set(-0.03, railTop, sigma * (frameIn - gap - 0.012));
+    const edgeY = end * sigma > 0 ? 12 : -35;              // holder edge nearest to this end of the frame
+    h.position.set(-0.03, railTop, end * (frameIn - gap) - sigma * edgeY * 0.001);
     h.add(switchFallback(M));
     h.add(kwSwitch());
     rig.add(h);
