@@ -1,0 +1,4 @@
+Cach_dieu_khien,Nang_luong_Wh,So_ly_tuong_pct,Hon_co_dinh_pct,Goc_lech_TB_deg,So_lan_motor_khoi_dong,Thoi_gian_motor_chay_s
+"Cố định (Nam, nghiêng 10,8°)",137.6,70.72,0,44.97,0,0
+"Chỉ LDR (giai đoạn 1)",192.78,99.08,40.1,7.94,46,127.5
+"LDR + MPPT (như firmware)",192.79,99.09,40.1,7.92,79,162

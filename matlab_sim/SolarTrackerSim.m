@@ -1,4 +1,4 @@
-% FILE: SolarTrackerSim.m  -  CHUONG TRINH CHINH cua mo phong MATLAB
+    % FILE: SolarTrackerSim.m  -  CHUONG TRINH CHINH cua mo phong MATLAB
 %
 %   Giao dien 3D + do thi mo phong he thong bam nang 2 truc: mat troi ao (theo ngay / Az-El / chuot),
 %   bo dieu khien tam pin giong firmware, va (tuy chon) lien ket voi he thong THAT qua Wi-Fi.
@@ -27,13 +27,14 @@ headless = ~isempty(o.Snapshot);
 
 % ---------------- trang thai ----------------
 playSpeed = o.Speed; mode = o.Mode; running = true; cloud = 0;   % mode 1 = theo ngay, 2 = Az/El, 3 = CHUOT
-speedList = [1 10 60 300]; speedIdx = find(speedList == o.Scale,1); if isempty(speedIdx), speedIdx = 3; end
+speedList = [1 10 60 300 600]; speedIdx = find(speedList == o.Scale,1); if isempty(speedIdx), speedIdx = 3; end
 hMin = 5.0; hMax = 19.0; hour = o.Hour;
 [manAz,manEl] = sun_position(P.lat,P.doy,o.Hour); if manEl < 10, manEl = 40; end   % vi tri mat troi ban dau
 S = []; sunAz = manAz; sunEl = manEl; sun = sun_from_azel(sunAz,sunEl); G = 0;
 HN = 8000; Hh = nan(HN,8); hc = 0; stepCount = 0;
 appliedAz = manAz; appliedEl = manEl; idleT = 10; ignoredCnt = 0; lockOn = true; progSet = false; hGhost = []; dragging = false;
 lastLim = [0 1]; frames = 0;
+rotating = false; rotStart = [0 0]; viewStart = [-38 24];   % xoay goc nhin 3D bang chuot
 % lien ket he thong that
 link = ESP32Link(); linked = false; devAlive = false; devSim = false; wasSim = false; realA = [NaN NaN]; isRun = [false false];
 tLost = []; tRetry = tic;   % tu noi lai khi mat lien lac
@@ -49,10 +50,11 @@ resetSim();
 fig = figure('Name','Solar Tracker Sim','NumberTitle','off','Color','w','Position',[40 40 1500 900], ...
     'Visible',onoff(~headless),'CloseRequestFcn',@(~,~)closeReq());
 set(fig,'GraphicsSmoothing','off');
-ax = axes('Parent',fig,'Position',[0.02 0.375 0.52 0.595],'SortMethod','childorder','Clipping','off'); hold(ax,'on'); daspect(ax,[1 1 1]); grid(ax,'on');
+ax = axes('Parent',fig,'Position',[0.02 0.375 0.52 0.565],'SortMethod','childorder','Clipping','off'); hold(ax,'on'); daspect(ax,[1 1 1]); grid(ax,'on');
 zlabel(ax,'Len'); view(ax,[-38 24]);   % bo nhan truc Dong/Bac: da co nhan la ban N/E/S/W tren mat dat
 xlim(ax,[-0.9 0.9]); ylim(ax,[-0.9 0.9]); zlim(ax,[0 1.2]);
-title(ax,'Solar Tracker - mo hinh AO (dac) va mo hinh THAT (ban trong suot, cam)');
+title(ax,{'Solar Tracker - mo hinh AO (dac) va mo hinh THAT (ban trong suot, cam)', ...
+    'Keo chuot: xoay 3D (che do CHUOT: chuot phai) | Cuon: phong to | Nhap dup: dat lai'},'FontSize',9);
 drawScene();
 
 a1 = axes('Parent',fig,'Position',[0.60 0.82 0.37 0.15]); hold(a1,'on'); grid(a1,'on');
@@ -75,7 +77,7 @@ pn = uipanel(fig,'Units','normalized','Position',[0.01 0.005 0.575 0.325],'Title
 uic('text',[0.01 0.87 0.09 0.10],'Che do:');
 modePop = uic('popupmenu',[0.10 0.87 0.27 0.11],{'Mat troi theo ngay (tu chay)','Huong mat troi (Az/El)','CHUOT: bam/keo trong hinh 3D'},@(s,~)setMode(s.Value),mode);
 uic('text',[0.39 0.87 0.08 0.10],'Toc do:');
-uic('popupmenu',[0.47 0.87 0.13 0.11],{'x1','x10','x60','x300'},@(s,~)setSpeed(s.Value),speedIdx);
+uic('popupmenu',[0.47 0.87 0.13 0.11],{'x1','x10','x60','x300','x600'},@(s,~)setSpeed(s.Value),speedIdx);
 uic('checkbox',[0.62 0.87 0.37 0.11],'Khoa: bo qua lenh moi khi chua xong',@(s,~)lockCb(s),1);
 [~,hSl] = slider(0.73,'Gio trong ngay (h)',hMin,hMax,hour,@(v)setHour(v),'%.1f h');
 [~,aSl] = slider(0.59,'Huong Az (do la ban)',0,360,manAz,@(v)setAz(v),'%.0f deg');
@@ -97,7 +99,8 @@ if ~isempty(o.AutoLink)
     if strcmpi(o.AutoLink,'auto'), set(netPop,'Value',1); else, set(ipEdit,'String',o.AutoLink); set(netPop,'Value',3); set(ipEdit,'Enable','on'); end
     if doLink(true), set(lnkBtn,'Value',1); end
 end
-set(fig,'WindowButtonDownFcn',@(~,~)mouseDown(),'WindowButtonMotionFcn',@(~,~)mouseMove(),'WindowButtonUpFcn',@(~,~)mouseUp());
+set(fig,'WindowButtonDownFcn',@(~,~)mouseDown(),'WindowButtonMotionFcn',@(~,~)mouseMove(),'WindowButtonUpFcn',@(~,~)mouseUp(), ...
+    'WindowScrollWheelFcn',@(~,e)zoomWheel(e));
 
 % ---------------- vong lap ----------------
 frames = 0; tm = zeros(0,3);
@@ -105,7 +108,8 @@ tLast = tic; acc = 0; tTest = tic; testStage = 0; testLog = {}; tAccept = []; ac
 while isvalid(fig)
     tA = tic;
     % mo phong chay theo DONG HO THAT: giat/lag khi ve hinh khong lam cham mo phong
-    acc = acc + min(toc(tLast),0.25)*playSpeed; tLast = tic;
+    ps = playSpeed; if linked && devSim, ps = 1; end      % noi he that: mo hinh ao chay DUNG thoi gian that de motor ao = motor that
+    acc = acc + min(toc(tLast),0.25)*ps; tLast = tic;
     nSteps = min(floor(acc/P.dt),40); acc = acc - nSteps*P.dt;
     if running
         for k = 1:nSteps, advance(); end
@@ -162,7 +166,7 @@ end
     end
     function sc = effScale()
         sc = speedList(speedIdx);
-        if linked && devSim, sc = min(sc,10); end          % motor that khong theo kip mat troi tang toc qua x10
+        if linked && devSim, sc = min(sc,600); end         % x600 = mat troi 2.5 do/s: motor that van theo kip (M1 ~6 do/s, M2 ~22 do/s)
     end
     function advance()
         if mode == 1                                       % mat troi tu chay theo ngay
@@ -289,6 +293,20 @@ end
         % duong chan troi (vong tron ban kinh R0 = noi nguon sang di chuyen)
         th = linspace(0,2*pi,120);
         plot3(ax,R0*cos(th),R0*sin(th),0.002+0*th,'--','Color',[.85 .65 .2]);
+        % quy dao mat troi trong ngay (net dut) + moc gio: tinh theo vi do / ngay trong nam cua mo phong
+        c0 = [0 0 zYaw+P.uUpright]; hh = 4:0.05:20; pth = nan(numel(hh),3);
+        for kp = 1:numel(hh)
+            [aK,eK] = sun_position(P.lat,P.doy,hh(kp));
+            if eK >= 0, pth(kp,:) = c0 + R0*sun_from_azel(aK,eK); end
+        end
+        plot3(ax,pth(:,1),pth(:,2),pth(:,3),'--','Color',[.95 .55 0],'LineWidth',1.4);
+        for hk = 6:2:18
+            [aK,eK] = sun_position(P.lat,P.doy,hk);
+            if eK < 0, continue; end
+            q = c0 + R0*sun_from_azel(aK,eK);
+            plot3(ax,q(1),q(2),q(3),'.','Color',[.9 .45 0],'MarkerSize',12);
+            text(ax,q(1),q(2),q(3)+0.04,sprintf('%dh',hk),'Color',[.75 .35 0],'FontSize',8,'HorizontalAlignment','center');
+        end
         [hYaw,hTilt,hSens] = buildArm(false);
         [hYawR,hTiltR] = buildArm(true);  set(hYawR,'Visible','off');
         hSun = plot3(ax,0,0,1,'o','MarkerSize',18,'MarkerFaceColor',[1 .85 0],'MarkerEdgeColor',[.9 .5 0]);
@@ -362,15 +380,31 @@ end
         inAx = fp(1) >= ap(1) && fp(1) <= ap(1)+ap(3) && fp(2) >= ap(2) && fp(2) <= ap(2)+ap(4);
     end
     function mouseDown()
-        if mode ~= 3 || ~overAxes(), return; end
-        if ~strcmp(get(fig,'SelectionType'),'normal'), return; end
-        dragging = true; pickSun();
+        if ~overAxes(), return; end
+        st = get(fig,'SelectionType');
+        if strcmp(st,'open')                                   % nhap dup: dat lai goc nhin va do phong to
+            rotating = false; view(ax,[-38 24]); set(ax,'CameraViewAngleMode','auto'); return
+        end
+        if mode == 3 && strcmp(st,'normal')                    % che do CHUOT: chuot trai dat mat troi
+            dragging = true; pickSun(); return
+        end
+        if any(strcmp(st,{'normal','alt'}))                    % keo chuot (trai, hoac phai o che do CHUOT): xoay 3D
+            rotating = true; rotStart = get(fig,'CurrentPoint'); [va,ve] = view(ax); viewStart = [va ve];
+        end
     end
     function mouseMove()
-        if dragging, pickSun(); end
+        if dragging, pickSun(); return; end
+        if rotating
+            d = get(fig,'CurrentPoint') - rotStart;            % do dich con tro (pixel)
+            view(ax, viewStart(1) - 0.4*d(1), min(max(viewStart(2) - 0.4*d(2), -5), 90));
+        end
     end
     function mouseUp()
-        dragging = false;
+        dragging = false; rotating = false;
+    end
+    function zoomWheel(e)
+        if ~overAxes(), return; end
+        camzoom(ax, 1.12^(-e.VerticalScrollCount));            % cuon len: phong to, cuon xuong: thu nho
     end
     function pickSun()
         % tia tu con tro chuot cat mat cau ban kinh R0 quanh tam tam pin -> huong mat troi
@@ -466,10 +500,9 @@ end
         if strcmp(devOwner,'LOCAL'), return; end              % co nguoi dang bam tay: tam dung goto
         if toc(tGoto) < P.real.pollEvery, return; end
         tGoto = tic;
-        order = [1 2]; if alt, order = [2 1]; end
-        for q2 = order                                       % moi chu ky chi gui 1 lenh, luan phien 2 truc
-            if ~isRun(q2) && abs(lnkTgt(q2)-realA(q2)) > P.real.deadband
-                link.gotoAxis(q2, lnkTgt(q2)); alt = ~alt; break
+        for q2 = 1:2                                         % gui dich moi cho ca 2 truc, ke ca khi motor that DANG CHAY:
+            if abs(lnkTgt(q2)-realA(q2)) > P.real.deadband   % firmware noi dai quang duong neu cung chieu (chay lien tuc, khong dung giat)
+                link.gotoAxis(q2, lnkTgt(q2));
             end
         end
     end

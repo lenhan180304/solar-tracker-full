@@ -14,8 +14,8 @@ P.doy   = 80;       % ngay trong nam (80 = 21/3)
 P.baseSize   = 0.50;   % khung de co dinh 50 x 50 cm
 P.uBar       = 0.50;   % thanh ngang khung xoay (khung chu U) 50 cm
 P.uUpright   = 0.25;   % 2 thanh dung 25 cm (truc nghieng nam tren dinh)
-P.panelAxle  = 0.65;   % canh DAI tam pin // truc M1 (theo anh thuc te: tam nam ngang kieu "landscape")
-P.panelLen   = 0.53;   % canh ngan vuong goc truc M1
+P.panelAxle  = 0.45;   % canh DAI tam pin 45 cm // truc M1 (theo anh thuc te: tam nam ngang kieu "landscape")
+P.panelLen   = 0.35;   % canh ngan 35 cm vuong goc truc M1 (tam pin 45 x 35 cm)
 % ---- Quy uoc goc (GIA THIET - sua neu lap dat khac) ----
 % M2 = xoay ngang (yaw): huong ngang cua tam = az0 + m2Sign*M2  (la ban, theo chieu kim dong ho tu Bac)
 % M1 = nghieng: 0 = tam dung thang dung (huong ngang), 90 = nam ngang huong len troi, 180 = dung thang huong nguoc lai
@@ -56,7 +56,8 @@ P.dt = 0.05;   % chu ky bam huong 50 ms
 % Doi chieu bang lenh nho truoc: neu he that quay nguoc chieu thi doi sign = -1 (khi do nen dat offset phu hop)
 % Vi tri RESET / khoi dong cua he that: ca 2 motor o 90 do (ESP32 bao M1 = M2 = 90 luc khoi dong)
 P.home1 = 90; P.home2 = 90;
-P.nightHome1 = 20; P.nightHome2 = 0;   % vi tri ban dem = MOTOR1_HOME_ANGLE / MOTOR2_HOME_ANGLE cua firmware
+P.nightHome1 = 20; P.nightHome2 = 0;   % (khong con dung trong mo phong) tu the dem/don nang sang chon theo mua trong night_home.m:
+                                        % mat troi trua o phia Nam -> M1 160, M2 180; o phia Bac (mua he) -> M1 20, M2 0
 % QUY UOC GOC THAT: M1 = 90 do la tam pin NAM NGANG; M1 > 90 nghieng ve huong dang quay toi, M1 < 90 nghieng nguoc lai (+-75 do khi AUTO).
 P.m1Zero = 90;    % goc M1 ung voi tam pin nam ngang; M2 = 90 la giua hanh trinh xoay (Dong - Nam - Tay)
 P.real.m1Offset = 0; P.real.m1Sign = +1;

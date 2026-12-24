@@ -64,30 +64,32 @@ S.incDeg = acosd(min(1,max(-1,dot(n,sun))));
 S.pv = max(0, P.pmax*G*max(0,dot(n,sun)));
 S.energyWh = S.energyWh + S.pv*dt/3600;
 
-% ---------- 4. Ban dem: ve vi tri ban dem (M1 20 deg, M2 0 deg) ----------
+% ---------- 4. Ban dem: ve tu the don nang sang hom sau (chon theo mua, xem night_home.m) ----------
 if S.night
     S.stg1 = 0; S.stg2 = 0; S.stage2on = false; S.holdChecks = 0; S.drift = 0;
-    at1 = S.m1 <= P.nightHome1 + 0.2; at2 = S.m2 <= P.nightHome2 + 0.2;
+    [h1, h2] = night_home(P);
+    e1 = h1 - S.m1; e2 = h2 - S.m2;
+    at1 = abs(e1) <= 0.2; at2 = abs(e2) <= 0.2;
     if at1 && at2
         S.nightState = 2; S.status = 'NIGHT_HOLD'; S.tf1 = 0; S.tf2 = 0;
     else
-        S.nightState = 1; S.status = 'NIGHT HOMING (20/0)';
+        S.nightState = 1; S.status = sprintf('NIGHT HOMING (%g/%g)', h1, h2);
         if ~at1
-            S.want1 = false;
-            if S.m1 - P.nightHome1 <= P.slow1
+            S.want1 = e1 > 0;                          % quay ve phia tu the dem (len hoac xuong)
+            if abs(e1) <= P.slow1
                 S.tf1 = P.fmin1;
             else
-                S.tf1 = min(max(P.fmin1 + (P.fmax1*0.5-P.fmin1)*((S.m1-P.nightHome1)/90), P.fmin1), P.fmax1*0.6);
+                S.tf1 = min(max(P.fmin1 + (P.fmax1*0.5-P.fmin1)*(abs(e1)/90), P.fmin1), P.fmax1*0.6);
             end
         else
             S.tf1 = 0;
         end
         if ~at2
-            S.want2 = false;
-            if S.m2 - P.nightHome2 <= P.slow2
+            S.want2 = e2 > 0;
+            if abs(e2) <= P.slow2
                 S.tf2 = P.fmin2;
             else
-                S.tf2 = min(max(P.fmin2 + (P.fmax2*0.5-P.fmin2)*((S.m2-P.nightHome2)/90), P.fmin2), P.fmax2*0.6);
+                S.tf2 = min(max(P.fmin2 + (P.fmax2*0.5-P.fmin2)*(abs(e2)/90), P.fmin2), P.fmax2*0.6);
             end
         else
             S.tf2 = 0;
@@ -149,7 +151,9 @@ else
 end
 % Motor 2 (xoay ngang)
 if S.stg2 ~= 0
-    S.want2 = S.err2 < 0;
+    % Tam pin nga ra SAU (M1 > 90: phap tuyen nghieng ve phia nguoc huong h) thi chieu sua cua M2 dao nguoc:
+    % mat troi o Dong Nam / Tay Nam chi toi duoc bang cach nga ra sau, neu khong dao chieu M2 se chay nguoc ra gioi han 0/180.
+    S.want2 = xor(S.err2 < 0, S.m1 > P.m1Zero);
     S.tf2 = min(max(P.k2*a2, P.fmin2), P.fmax2);
     if S.want2
         if S.m2 >= P.autoMax2
